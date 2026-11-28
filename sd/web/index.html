@@ -2380,9 +2380,12 @@ function closeLocWizard(later = true)
   if (later) try { localStorage.setItem('domovyk-loc-later', '1'); } catch (e) {}
 }
 
-// Після входу за PIN: часовий пояс ще не задавали (немає id 7) — запропонувати майстер один раз
+// Часовий пояс ще не задавали (немає id 7) — запропонувати майстер (при відкритті сторінки й після входу).
+// Поки PIN не створено, майстер відкриє вікно створення PIN після себе
 async function maybeOpenLocWizard()
 {
+  if (document.getElementById('setupPinModal').classList.contains('show')) return;
+  if (document.getElementById('setupLocModal').classList.contains('show')) return;
   try { if (localStorage.getItem('domovyk-loc-later')) return; } catch (e) {}
   try {
     const s = await fetch('/api/settings').then(r => r.json());
@@ -2437,6 +2440,17 @@ async function saveLocWizard()
 
   let tz;
   try { tz = posixTz(locTzName); } catch (e) { return fail('Не вдалося визначити часовий пояс'); }
+
+  // Збереження — під PIN: спершу вхід, потім те саме збереження з уже введеними даними
+  if (!uiToken) {
+    document.getElementById('setupLocModal').classList.remove('show');
+    afterPinAction = async () => {
+      document.getElementById('setupLocModal').classList.add('show');
+      await saveLocWizard();
+    };
+    openPinModal(null);
+    return;
+  }
   try {
     const res = await fetch('/api/setup/location?token=' + encodeURIComponent(uiToken), {
       method: 'POST',
@@ -2470,6 +2484,7 @@ async function init()
 {
 
 await checkFirstRun();
+maybeOpenLocWizard();   // часовий пояс і координати ще не задавали — майстер (PIN — під час збереження)
 
 const d = await fetch('/api/info').then(r => r.json());
 
