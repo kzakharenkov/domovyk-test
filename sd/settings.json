@@ -25,12 +25,6 @@
       "value": 30.52
     },
     {
-      "id": 5,
-      "name": "Ім'я в мережі (адреса ім'я.local)",
-      "type": "text",
-      "value": "domovyk"
-    },
-    {
       "id": 6,
       "name": "Мова (uk / en)",
       "type": "text",

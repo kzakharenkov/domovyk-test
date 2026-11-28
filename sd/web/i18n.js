@@ -33,7 +33,10 @@
     "padding:2px 7px;border-radius:6px;cursor:pointer;font:inherit;line-height:1.4;margin:0}" +
     ".i18n-switch button[aria-pressed=true]{background:rgba(255,255,255,.25)}" +
     ".i18n-switch.i18n-float{position:fixed;top:8px;right:10px;z-index:9999;margin:0;color:#fff;" +
-    "background:rgba(0,0,0,.55);padding:3px;border-radius:8px}";
+    "background:rgba(0,0,0,.55);padding:3px;border-radius:8px}" +
+    ".i18n-switch.i18n-inline{float:right;font-size:12px;font-weight:normal}" +
+    ".i18n-switch.i18n-inline button{border-color:rgba(0,0,0,.3)}" +
+    ".i18n-switch.i18n-inline button[aria-pressed=true]{background:rgba(0,0,0,.12)}";
   document.head.appendChild(st);
 
   function esc(s) { return s.replace(/[.*+?^$()|[\]\\]/g, "\\$&"); }
@@ -106,12 +109,7 @@
     });
   }
 
-  function addSwitch() {
-    if (document.querySelector(".i18n-switch")) return;
-    // у шапці сторінки; де шапки немає (головна) — у правому верхньому куті
-    var header = document.querySelector("header");
-    var box = document.createElement("span");
-    box.className = header ? "i18n-switch" : "i18n-switch i18n-float";
+  function fillSwitch(box) {
     box.setAttribute("data-i18n-skip", "");
     LANGS.forEach(function (l) {
       var b = document.createElement("button");
@@ -121,6 +119,21 @@
       b.onclick = function () { setLang(l); };
       box.appendChild(b);
     });
+  }
+
+  function addSwitch() {
+    // окремі перемикачі там, де шапку закриває вікно (майстер першого входу): <span data-i18n-switch>
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-switch]"), function (box) {
+      if (box.firstChild) return;
+      box.className = "i18n-switch i18n-inline";
+      fillSwitch(box);
+    });
+    if (document.querySelector(".i18n-switch:not(.i18n-inline)")) return;
+    // у шапці сторінки; де шапки немає (головна) — у правому верхньому куті
+    var header = document.querySelector("header");
+    var box = document.createElement("span");
+    box.className = header ? "i18n-switch" : "i18n-switch i18n-float";
+    fillSwitch(box);
     (header || document.body).appendChild(box);
   }
 
