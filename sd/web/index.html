@@ -826,6 +826,37 @@
     </div>
   </div>
 </div>
+<!-- ===== МАЙСТЕР ПЕРШОГО ВХОДУ: ДЕ СТОЇТЬ КОНТРОЛЕР ===== -->
+<div class="modal-backdrop" id="setupLocModal">
+  <div class="modal">
+    <h3>
+      <i class="fas fa-map-marker-alt"></i>
+      Де стоїть контролер
+    </h3>
+    <p style="font-size:.9em;margin:0 0 10px">
+      Часовий пояс потрібен для розкладів і нічного режиму, координати — для погоди й прогнозу сонця.
+      Досить назви міста: координати округлюються приблизно до кілометра.
+    </p>
+    <div style="display:flex;gap:6px">
+      <input id="locCity" placeholder="Місто" style="flex:1" autocomplete="off"/>
+      <button class="btn-yes" style="margin:0" onclick="searchLocCity()">Знайти</button>
+    </div>
+    <div id="locResults" style="margin:6px 0"></div>
+    <div style="font-size:.85em;margin-top:6px">Широта і довгота</div>
+    <div style="display:flex;gap:6px">
+      <input id="locLat" inputmode="decimal" placeholder="Широта" style="flex:1"/>
+      <input id="locLon" inputmode="decimal" placeholder="Довгота" style="flex:1"/>
+    </div>
+    <div style="font-size:.85em;margin-top:8px">Часовий пояс</div>
+    <input id="locTz" readonly data-i18n-skip style="width:100%"/>
+    <div id="locTime" style="font-size:.8em;opacity:.75;margin-top:2px"></div>
+    <div id="locError" style="color:#f44336;font-size:.85em;display:none"></div>
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn-no" onclick="closeLocWizard()">Пізніше</button>
+      <button class="btn-yes" onclick="saveLocWizard()">Зберегти</button>
+    </div>
+  </div>
+</div>
 <!-- ===== CHARGER MODAL ===== -->
 <div class="modal-backdrop" id="chargerModal">
   <div class="modal">
@@ -1864,6 +1895,8 @@ await Promise.allSettled(
 	await fn();
 	}
 
+	maybeOpenLocWizard();
+
 
   } catch (e) {
     error.style.display = 'block';
@@ -2262,10 +2295,163 @@ async function submitSetupPin()
     uiToken = token;
     controllerTokens[localControllerIp] = token;
     document.getElementById('setupPinModal').classList.remove('show');
+    openLocWizard();
   } catch (e) {
     fail('Контролер не відповідає, спробуйте ще раз');
   }
 }
+
+// ---------- Майстер: де стоїть контролер (часовий пояс + координати) ----------
+let locTzName = '';
+
+// Зсув зони від UTC у хвилинах на мить d
+function tzOffsetMin(zone, d)
+{
+  const p = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric',
+    day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).forEach(x => p[x.type] = x.value);
+  const asUtc = Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute);
+  return Math.round((asUtc - Math.floor(d.getTime() / 60000) * 60000) / 60000);
+}
+
+// Зона IANA (Europe/Kyiv) → рядок POSIX TZ для ESP32 (STD-2DST,M3.5.0/3,M10.5.0/4).
+// Правила переходу вираховуються з браузера на поточний рік
+function posixTz(zone)
+{
+  const fmtOff = m => {               // POSIX: знак навпаки (UTC+2 → -2)
+    const s = m > 0 ? '-' : '';
+    const a = Math.abs(m);
+    return s + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : '');
+  };
+  const year = new Date().getUTCFullYear();
+  const t0 = Date.UTC(year, 0, 1);
+  const changes = [];
+  let prev = tzOffsetMin(zone, new Date(t0));
+  for (let day = 1; day <= 366; day++) {
+    const t = t0 + day * 86400000;
+    const off = tzOffsetMin(zone, new Date(t));
+    if (off === prev) continue;
+    let lo = t - 86400000, hi = t;   // точна мить переходу — пошуком по хвилинах
+    while (hi - lo > 60000) {
+      const mid = lo + Math.floor((hi - lo) / 120000) * 60000;
+      if (tzOffsetMin(zone, new Date(mid)) === prev) lo = mid; else hi = mid;
+    }
+    changes.push({ at: hi, from: prev, to: off });
+    prev = off;
+  }
+  if (changes.length !== 2) return 'STD' + fmtOff(prev);   // без переходу на літній час
+  const std = Math.min(changes[0].from, changes[0].to);
+  const dst = Math.max(changes[0].from, changes[0].to);
+  const rule = c => {
+    const local = new Date(c.at + c.from * 60000);         // місцевий час до переходу
+    const d = local.getUTCDate();
+    const dim = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth() + 1, 0)).getUTCDate();
+    const week = d + 7 > dim ? 5 : Math.ceil(d / 7);
+    const mins = local.getUTCHours() * 60 + local.getUTCMinutes();
+    return 'M' + (local.getUTCMonth() + 1) + '.' + week + '.' + local.getUTCDay() + '/' +
+      Math.floor(mins / 60) + (mins % 60 ? ':' + String(mins % 60).padStart(2, '0') : '');
+  };
+  const toDst = changes.find(c => c.to === dst);
+  const toStd = changes.find(c => c.to === std);
+  return 'STD' + fmtOff(std) + 'DST' + (dst - std === 60 ? '' : fmtOff(dst)) + ',' + rule(toDst) + ',' + rule(toStd);
+}
+
+function setLocTz(zone)
+{
+  try { new Intl.DateTimeFormat('en-US', { timeZone: zone }); } catch (e) { return; }
+  locTzName = zone;
+  document.getElementById('locTz').value = zone;
+  const now = new Date().toLocaleTimeString([], { timeZone: zone, hour: '2-digit', minute: '2-digit' });
+  document.getElementById('locTime').textContent = 'Місцевий час: ' + now;
+}
+
+function openLocWizard()
+{
+  setLocTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Kyiv');
+  document.getElementById('locError').style.display = 'none';
+  document.getElementById('locResults').innerHTML = '';
+  document.getElementById('setupLocModal').classList.add('show');
+  setTimeout(() => document.getElementById('locCity').focus(), 50);
+}
+
+function closeLocWizard(later = true)
+{
+  document.getElementById('setupLocModal').classList.remove('show');
+  if (later) try { localStorage.setItem('domovyk-loc-later', '1'); } catch (e) {}
+}
+
+// Після входу за PIN: часовий пояс ще не задавали (немає id 7) — запропонувати майстер один раз
+async function maybeOpenLocWizard()
+{
+  try { if (localStorage.getItem('domovyk-loc-later')) return; } catch (e) {}
+  try {
+    const s = await fetch('/api/settings').then(r => r.json());
+    if ((s.settings || []).some(x => x.id === 7)) return;
+  } catch (e) {
+    return;
+  }
+  openLocWizard();
+}
+
+// Пошук міста — геокодер Open-Meteo (без ключа); дає координати й часовий пояс
+async function searchLocCity()
+{
+  const q = document.getElementById('locCity').value.trim();
+  const box = document.getElementById('locResults');
+  if (q.length < 2) return;
+  box.textContent = 'Шукаю…';
+  try {
+    const lang = (document.documentElement.lang || 'uk').slice(0, 2);
+    const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=' + lang +
+                          '&name=' + encodeURIComponent(q));
+    const j = await r.json();
+    box.innerHTML = '';
+    if (!j.results || !j.results.length) { box.textContent = 'Нічого не знайдено — введіть координати вручну'; return; }
+    j.results.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-no';
+      b.style.cssText = 'display:block;width:100%;text-align:left;margin:3px 0';
+      b.setAttribute('data-i18n-skip', '');
+      b.textContent = [c.name, c.admin1, c.country].filter(Boolean).join(', ');
+      b.onclick = () => {
+        document.getElementById('locLat').value = c.latitude.toFixed(2);
+        document.getElementById('locLon').value = c.longitude.toFixed(2);
+        if (c.timezone) setLocTz(c.timezone);
+        box.innerHTML = '';
+      };
+      box.appendChild(b);
+    });
+  } catch (e) {
+    box.textContent = 'Пошук недоступний (немає інтернету?) — введіть координати вручну';
+  }
+}
+
+async function saveLocWizard()
+{
+  const err = document.getElementById('locError');
+  const fail = msg => { err.textContent = msg; err.style.display = 'block'; };
+  const lat = parseFloat(document.getElementById('locLat').value.replace(',', '.'));
+  const lon = parseFloat(document.getElementById('locLon').value.replace(',', '.'));
+  if (!(lat >= -90 && lat <= 90) || !(lon >= -180 && lon <= 180)) return fail('Вкажіть місто або координати');
+
+  let tz;
+  try { tz = posixTz(locTzName); } catch (e) { return fail('Не вдалося визначити часовий пояс'); }
+  try {
+    const res = await fetch('/api/setup/location?token=' + encodeURIComponent(uiToken), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tz, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 })
+    });
+    if (!res.ok) return fail('Не вдалося зберегти, спробуйте ще раз');
+    closeLocWizard(false);
+  } catch (e) {
+    fail('Контролер не відповідає, спробуйте ще раз');
+  }
+}
+
+document.getElementById('locCity')
+  .addEventListener('keydown', e => { if (e.key === 'Enter') searchLocCity(); });
 
 document.getElementById('setupPin2')
   .addEventListener('keydown', e => { if (e.key === 'Enter') submitSetupPin(); });
