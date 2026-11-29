@@ -1,0 +1,5780 @@
+// Domovyk — хмарна частина, пакет 1.1.1. Згенеровано build_cloud_bundle.py — не правити.
+// Виконується оболонкою через new Function(); глобальні лише функції оболонки.
+const __HTML = {"appStoreGoogle": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\"\n      content=\"width=device-width, initial-scale=1.0\">\n<base target=\"_top\">\n\n<title>Магазин застосунків</title>\n<link rel=\"stylesheet\"\n      href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n\n<style>\n\n    /* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n\n\n.store-toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 12px;\n}\n\n.folder-link {\n  font-size: .85em;\n  color: #009688;\n  text-decoration: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.folder-link:hover { text-decoration: underline; }\n\n.apps-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 12px;\n}\n\n.app-card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 14px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.app-card-head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n\n.app-card-head i {\n  font-size: 1.6em;\n  color: #009688;\n  width: 28px;\n  text-align: center;\n}\n\n.app-card-title {\n  font-weight: 600;\n}\n\n.app-card-sub {\n  font-size: .8em;\n  color: #777;\n}\n\n.instance-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  padding: 8px;\n  background: #f8fafc;\n  border-radius: 8px;\n}\n\n.instance-row .instance-name {\n  font-size: .9em;\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.instance-actions {\n  display: flex;\n  gap: 6px;\n  flex-shrink: 0;\n}\n\n.instance-actions button {\n  background: none;\n  border: none;\n  cursor: pointer;\n  color: #667;\n  font-size: 1em;\n  padding: 4px;\n  width: auto;\n}\n\n.instance-actions button:hover { color: #009688; }\n\n.empty-hint {\n  font-size: .85em;\n  color: #999;\n  text-align: center;\n  padding: 20px;\n}\n\n.conflict-warning {\n  font-size: .78em;\n  color: #e65100;\n  background: #fff3e0;\n  border-radius: 8px;\n  padding: 6px 8px;\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n}\n\n.manual-buttons {\n  display: flex;\n  gap: 6px;\n}\n\n.manual-buttons .btn {\n  flex: 1;\n  padding: 6px 8px;\n  font-size: .85em;\n}\n\n.field textarea {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 14px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n  resize: vertical;\n}\n\n.field textarea:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n#customAppPrompt,\n[data-field=\"code\"] {\n  font-family: 'Consolas', 'Courier New', monospace;\n  font-size: 12.5px;\n  background: #f8fafc;\n}\n\n.field-label-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 6px;\n}\n\n.field-label-row .icon-btn {\n  width: 28px;\n  height: 28px;\n  font-size: 13px;\n}\n\n</style>\n\n</head>\n\n<body>\n\n<header>\n  <button class=\"header-back\" onclick=\"history.back()\">\n    <i class=\"fas fa-arrow-left\"></i>\n  </button>\n  <i class=\"fas fa-store\"></i>\n  Магазин застосунків\n</header>\n\n<div class=\"container\">\n\n  <div class=\"store-toolbar\">\n\n    <div class=\"field\" style=\"margin-bottom:0; min-width:220px; flex:1;\">\n      <label>Контролер</label>\n      <select id=\"controllerSelect\"></select>\n    </div>\n\n    <a class=\"folder-link\" id=\"folderLink\" href=\"#\" target=\"_blank\">\n      <i class=\"fas fa-folder-open\"></i>\n      Папка скриптів застосунків\n    </a>\n\n    <a class=\"folder-link\" href=\"#\" onclick=\"refreshDashboard(); return false;\" title=\"Оновити всі картки на дешборді негайно, не чекаючи тригера\">\n      <i class=\"fas fa-rotate\"></i>\n      Оновити дешборд\n    </a>\n\n  </div>\n\n  <div id=\"appsGrid\" class=\"apps-grid\"></div>\n\n  <div id=\"emptyHint\" class=\"empty-hint hidden\">\n    Застосунків поки немає — покладіть скрипт-проєкт застосунку\n    в папку вище, і після його першого запуску він з'явиться тут.\n  </div>\n\n</div>\n\n<!-- ===== Генерик-форма інстансу ===== -->\n<div class=\"modal-backdrop\" id=\"instanceModal\">\n  <div class=\"modal\">\n\n    <button class=\"modal-close\" onclick=\"closeInstanceModal()\">✕</button>\n\n    <h3 id=\"instanceModalTitle\">Налаштування</h3>\n\n    <div class=\"field\">\n      <label>Назва</label>\n      <input type=\"text\" id=\"instanceName\" placeholder=\"Назва інстансу\">\n    </div>\n\n    <div class=\"field\">\n      <label style=\"display:flex; align-items:center; justify-content:space-between;\">\n        Увімкнено\n        <label class=\"switch\">\n          <input type=\"checkbox\" id=\"instanceEnabled\" checked>\n          <span class=\"slider\"></span>\n        </label>\n      </label>\n    </div>\n\n    <div id=\"instanceFields\"></div>\n\n    <div class=\"modal-actions\">\n      <button class=\"btn btn-secondary\" onclick=\"closeInstanceModal()\">Скасувати</button>\n      <button class=\"btn btn-primary\" onclick=\"saveInstanceFromModal()\">Зберегти</button>\n    </div>\n\n  </div>\n</div>\n\n<div class=\"toast\" id=\"toast\"></div>\n\n<script>\n\nconst APP_URL = <?!= JSON.stringify(APP_URL) ?>;\n\n// Apps Script рендерить сторінку у вкладеному iframe\n// (userCodeAppPanel) — window.location.href навігує лише цей\n// iframe і зовні виглядає так, ніби клік нічого не робить.\n// top.location.href навігує весь браузерний таб.\nfunction navigateTop(url) {\n  try {\n    top.location.href = url;\n  } catch (e) {\n    window.location.href = url;\n  }\n}\n\nlet apps = [];\nlet currentControllerId = <?!= JSON.stringify(controllerId || \"\") ?>;\nlet valuesList = [];\nlet controlsList = [];\n\nlet modalAppId = null;\nlet modalInstance = null;\n\nfunction call(fn, ...args) {\n  return new Promise((resolve, reject) => {\n    __gsr\n      .withSuccessHandler(resolve)\n      .withFailureHandler(reject)\n      [fn](...args);\n  });\n}\n\nfunction showToast(text, isError) {\n  const toast = document.getElementById('toast');\n  toast.textContent = text;\n  toast.classList.toggle('error', !!isError);\n  toast.classList.add('show');\n  clearTimeout(showToast._t);\n  showToast._t = setTimeout(() => toast.classList.remove('show'), 2500);\n}\n\n// ===== КОНТРОЛЕРИ =====\n\nfunction fillControllers(controllers) {\n\n  const select = document.getElementById('controllerSelect');\n\n  try {\n    select.innerHTML = '';\n\n    if (!controllers.length) {\n      select.innerHTML = '<option value=\"\">Немає доступних контролерів</option>';\n      return;\n    }\n\n    controllers.forEach(c => {\n      const opt = document.createElement('option');\n      opt.value = c.id;\n      opt.textContent = `${c.name} (v${c.fwVersion})`;\n      select.appendChild(opt);\n    });\n\n    if (currentControllerId) {\n      select.value = currentControllerId;\n    }\n\n    if (!select.value) {\n      currentControllerId = select.value = controllers[0].id;\n    } else {\n      currentControllerId = select.value;\n    }\n\n    select.onchange = () => {\n      currentControllerId = select.value;\n      refreshAll();\n    };\n\n  } catch (e) {\n    console.error(e);\n    select.innerHTML = '<option value=\"\">Помилка завантаження</option>';\n  }\n}\n\n// ===== ДАНІ КОНТРОЛЕРА =====\n// Значення, керування й інстанси — одним викликом\n\nfunction applyControllerData(data) {\n  valuesList = data.values || [];\n  controlsList = data.controls || [];\n  appInstancesCache = data.instances || {};\n}\n\nasync function loadControllerData() {\n\n  if (!currentControllerId) {\n    applyControllerData({});\n    return;\n  }\n\n  applyControllerData(\n    await call('serverGetStoreControllerData', currentControllerId)\n  );\n}\n\nasync function refreshDashboard() {\n  try {\n    await call('serverRefreshAllPublishedStatuses');\n    showToast('Дешборд оновлено');\n  } catch (e) {\n    console.error(e);\n    showToast('Помилка оновлення дешборда', true);\n  }\n}\n\n// ===== РЕНДЕР =====\n\nfunction renderApps() {\n\n  const grid = document.getElementById('appsGrid');\n  const emptyHint = document.getElementById('emptyHint');\n\n  grid.innerHTML = '';\n\n  emptyHint.classList.toggle('hidden', apps.length > 0);\n\n  apps.forEach(app => {\n\n    const instances =\n      currentControllerId\n        ? appInstancesCache[app.id] || []\n        : [];\n\n    const card = document.createElement('div');\n    card.className = 'app-card';\n\n    card.innerHTML = `\n      <div class=\"app-card-head\">\n        <i class=\"fa-solid ${app.icon}\"></i>\n        <div>\n          <div class=\"app-card-title\">${app.name}</div>\n          <div class=\"app-card-sub\">${app.singleton ? 'Один інстанс на контролер' : 'Декілька інстансів'}</div>\n        </div>\n      </div>\n      ${app.conflictRisk ? `\n        <div class=\"conflict-warning\">\n          <i class=\"fas fa-triangle-exclamation\"></i>\n          <span>Ця автоматика керує реле сама. Не вмикайте її для того ж\n          control-ключа, що вже займає локальний застосунок на пристрої —\n          обидва можуть смикати те саме реле незалежно.</span>\n        </div>\n      ` : ''}\n      ${app.driveMoveError ? `\n        <div class=\"conflict-warning\">\n          <i class=\"fas fa-triangle-exclamation\"></i>\n          <span>Не вдалося перемістити файл застосунку в папку магазину: ${app.driveMoveError}</span>\n        </div>\n      ` : ''}\n      <div class=\"instances-container\"></div>\n      <div class=\"card-buttons\"></div>\n    `;\n\n    const instancesContainer = card.querySelector('.instances-container');\n    const buttonsContainer = card.querySelector('.card-buttons');\n\n    if (app.singleton) {\n\n      const inst = instances.find(i => i.id === 'default');\n\n      const btn = document.createElement('button');\n      btn.className = 'btn btn-primary btn-full';\n      btn.innerHTML = '<i class=\"fas fa-gear\"></i> Налаштування';\n      btn.onclick = () => app.hasCustomUI\n        ? openCustomApp(app)\n        : openInstanceModal(app, inst || { id: 'default', enabled: true });\n      buttonsContainer.appendChild(btn);\n\n      if (!app.hasCustomUI && inst) {\n        const row = document.createElement('div');\n        row.className = 'instance-row';\n        row.innerHTML = `\n          <span class=\"instance-name\">\n            ${inst.enabled === false ? '⏸ Вимкнено' : '✅ Увімкнено'}\n          </span>\n        `;\n        instancesContainer.appendChild(row);\n      }\n\n      if (app.manualControlField && inst && inst[app.manualControlField]) {\n        buttonsContainer.appendChild(\n          buildManualButtons(inst[app.manualControlField])\n        );\n      }\n\n    } else {\n\n      instances.forEach(inst => {\n\n        const row = document.createElement('div');\n        row.className = 'instance-row';\n\n        row.innerHTML = `\n          <span class=\"instance-name\">\n            ${inst.enabled === false ? '⏸' : '✅'} ${inst.name || inst.id}\n          </span>\n          <span class=\"instance-actions\">\n            <button title=\"Редагувати\"><i class=\"fas fa-pen\"></i></button>\n            <button title=\"Видалити\"><i class=\"fas fa-trash\"></i></button>\n          </span>\n        `;\n\n        const [editBtn, deleteBtn] = row.querySelectorAll('button');\n\n        editBtn.onclick = () => openInstanceModal(app, inst);\n        deleteBtn.onclick = () => deleteInstance(app, inst);\n\n        instancesContainer.appendChild(row);\n\n        if (app.manualControlField && inst[app.manualControlField]) {\n          instancesContainer.appendChild(\n            buildManualButtons(inst[app.manualControlField])\n          );\n        }\n      });\n\n      const addBtn = document.createElement('button');\n      addBtn.className = 'btn btn-secondary btn-full';\n      addBtn.innerHTML = '<i class=\"fas fa-plus\"></i> Додати';\n      addBtn.onclick = () => openInstanceModal(app, { enabled: true });\n      buttonsContainer.appendChild(addBtn);\n    }\n\n    grid.appendChild(card);\n  });\n}\n\n// ===== ІНСТАНСИ: ЗАВАНТАЖЕННЯ =====\n\nlet appInstancesCache = {};\n\nasync function loadAllInstances() {\n\n  if (!currentControllerId) {\n    appInstancesCache = {};\n    return;\n  }\n\n  // усі застосунки одним викликом (раніше — по виклику на кожен)\n  appInstancesCache =\n    await call('serverGetAllAppInstances', currentControllerId);\n}\n\n// ===== РУЧНЕ КЕРУВАННЯ (напр. device_control, charger) =====\n\nfunction buildManualButtons(controlKey) {\n\n  const wrap = document.createElement('div');\n  wrap.className = 'manual-buttons';\n\n  const onBtn = document.createElement('button');\n  onBtn.className = 'btn btn-primary';\n  onBtn.textContent = 'Увімк';\n  onBtn.onclick = () => sendManualControl(controlKey, 1);\n\n  const offBtn = document.createElement('button');\n  offBtn.className = 'btn btn-secondary';\n  offBtn.textContent = 'Вимк';\n  offBtn.onclick = () => sendManualControl(controlKey, 0);\n\n  wrap.appendChild(onBtn);\n  wrap.appendChild(offBtn);\n\n  return wrap;\n}\n\nasync function sendManualControl(controlKey, state) {\n\n  try {\n    // контролер читає payload.value.state — голе число давало state = 0\n    await call('serverqueueControl', currentControllerId, controlKey, { state: state });\n    showToast('Команду відправлено в чергу');\n  } catch (e) {\n    console.error(e);\n    showToast('Помилка відправлення команди', true);\n  }\n}\n\n// ===== КАСТОМНА СТОРІНКА (напр. energyGoogle) =====\n\nfunction openCustomApp(app) {\n\n  if (!currentControllerId) {\n    showToast('Оберіть контролер', true);\n    return;\n  }\n\n  const url =\n    APP_URL + '?page=' + encodeURIComponent(app.customPage) +\n    '&controllerId=' + encodeURIComponent(currentControllerId);\n\n  navigateTop(url);\n}\n\n// ===== ГЕНЕРИК-ФОРМА ІНСТАНСУ =====\n\nfunction fieldInputHtml(field, currentValue) {\n\n  const name = field.name;\n\n  if (field.kind === 'checkbox') {\n    const checked = currentValue !== undefined ? !!currentValue : !!field.default;\n    return `\n      <div class=\"field\">\n        <label style=\"display:flex; align-items:center; justify-content:space-between;\">\n          ${field.label || name}\n          <label class=\"switch\">\n            <input type=\"checkbox\" data-field=\"${name}\" ${checked ? 'checked' : ''}>\n            <span class=\"slider\"></span>\n          </label>\n        </label>\n      </div>\n    `;\n  }\n\n  if (field.kind === 'valueKey' || field.kind === 'controlKey') {\n\n    const options = field.kind === 'valueKey' ? valuesList : controlsList;\n    const selected = currentValue !== undefined ? currentValue : field.default;\n\n    const optionsHtml = ['<option value=\"\">— не обрано —</option>']\n      .concat(options.map(o => {\n        const label = o.label || o.key;\n        const isSelected = String(o.key) === String(selected) ? 'selected' : '';\n        return `<option value=\"${o.key}\" ${isSelected}>${label}</option>`;\n      }))\n      .join('');\n\n    return `\n      <div class=\"field\">\n        <label>${field.label || name}</label>\n        <select data-field=\"${name}\">${optionsHtml}</select>\n      </div>\n    `;\n  }\n\n  if (field.kind === 'textarea') {\n    const value = currentValue !== undefined ? currentValue : (field.default ?? '');\n    return `\n      <div class=\"field\">\n        <label>${field.label || name}</label>\n        <textarea data-field=\"${name}\" rows=\"4\">${value}</textarea>\n      </div>\n    `;\n  }\n\n  const type = field.kind === 'number' ? 'number' : 'text';\n  const value = currentValue !== undefined ? currentValue : (field.default ?? '');\n\n  return `\n    <div class=\"field\">\n      <label>${field.label || name}</label>\n      <input type=\"${type}\" ${type === 'number' ? 'step=\"any\"' : ''} data-field=\"${name}\" value=\"${value}\">\n    </div>\n  `;\n}\n\n// --------------------------------------------------\n// Конструктор додатків: живий промпт для AI-агента + перевірка\n// синтаксису вставленого коду перед збереженням.\n// --------------------------------------------------\n\nconst CUSTOM_APP_PROMPT_TEMPLATE_HEADER =\n`Напиши Google Apps Script функцію для розумного дому. Вимоги:\n\n1. Функція повинна називатись рівно так: function runCustomApp(ctx) { ... }\n2. Використовуй ЛИШЕ методи об'єкта ctx, наведені нижче.\n3. Без нескінченних циклів і без Utilities.sleep — функція виконується в спільному тригері раз на кілька хвилин.\n\nДоступний контекст (ctx):\n- ctx.controllerId: string — id контролера\n- ctx.instance: object — поточний конфіг цього інстансу (усі поля форми)\n- ctx.getValues(): [{key, label, value, valid}] — усі виміряні значення на цьому контролері\n- ctx.getControls(): [{key, label}] — усі доступні реле/control-ключі на цьому контролері\n- ctx.queueControl(key, state): ставить команду на реле в чергу (state — 0 або 1)\n- ctx.sendTelegram(text): надсилає повідомлення в Telegram\n- ctx.getState(): object|null — стан, збережений попереднім запуском (для пам'яті між тіками)\n- ctx.setState(obj): зберігає довільний JSON-стан до наступного запуску\n- ctx.publishStatus({value, status, online}): показує статус на дешборді (status: \"OK\"|\"WARN\"|\"ERROR\")\n\nКнопка \"Тест\" у магазині виконує цю саму функцію з живими поточними\nзначеннями, але queueControl/sendTelegram/setState/publishStatus лише\nлогуються (нічого не відправляється насправді) — це нормально, окремої\nтестової функції писати не потрібно.`;\n\nfunction buildCustomAppPrompt(instance) {\n\n  const valuesText = valuesList.length\n    ? valuesList.map(v =>\n        `- ${v.key} — ${v.label}` + (v.valid ? ` (поточне: ${v.value})` : ' (офлайн)')\n      ).join('\\n')\n    : '(немає даних — оберіть контролер)';\n\n  const controlsText = controlsList.length\n    ? controlsList.map(c => `- ${c.key} — ${c.label}`).join('\\n')\n    : '(немає даних — оберіть контролер)';\n\n  const description = (instance.description || '').trim() || '(опис ще не вказано)';\n\n  return CUSTOM_APP_PROMPT_TEMPLATE_HEADER + `\n\nЩо повинен робити додаток:\n${description}\n\nДоступні виміряні значення на цьому контролері:\n${valuesText}\n\nДоступні реле/control-параметри на цьому контролері:\n${controlsText}\n\nПоверни ЛИШЕ код функції runCustomApp, без пояснень.`;\n}\n\nfunction customAppFieldsHtml(instance) {\n  return `\n    <div class=\"field\">\n      <label>Опис: що повинен робити додаток</label>\n      <textarea data-field=\"description\" rows=\"3\"\n        placeholder=\"Напр.: якщо температура на вулиці нижче 2°C, вмикати реле підігріву труби\">${instance.description || ''}</textarea>\n    </div>\n\n    <div class=\"field\">\n      <div class=\"field-label-row\">\n        <label style=\"margin-bottom:0\">Промпт для AI-агента</label>\n        <button type=\"button\" class=\"icon-btn\" id=\"copyPromptBtn\" title=\"Копіювати\">\n          <i class=\"fas fa-copy\"></i>\n        </button>\n      </div>\n      <textarea id=\"customAppPrompt\" rows=\"10\" readonly></textarea>\n    </div>\n\n    <div class=\"field\">\n      <label>Код (вставте відповідь AI)</label>\n      <textarea data-field=\"code\" rows=\"8\"\n        placeholder=\"function runCustomApp(ctx) { ... }\">${instance.code || ''}</textarea>\n      <div id=\"customCodeError\" style=\"color:#e53935; font-size:.8em; margin-top:4px;\"></div>\n    </div>\n\n    <div class=\"field\">\n      <button type=\"button\" class=\"btn btn-secondary btn-full\" onclick=\"runCustomAppTest()\">\n        <i class=\"fas fa-flask\"></i> Тест (без реальних дій)\n      </button>\n      <div id=\"customAppTestResults\" style=\"\n        display:none; margin-top:8px; padding:8px; border-radius:8px;\n        background:#f8fafc; font-family:'Consolas','Courier New',monospace;\n        font-size:12px; white-space:pre-wrap;\"></div>\n    </div>\n  `;\n}\n\n// Сухий прогін коду прямо в браузері: ctx.queueControl/sendTelegram/\n// setState/publishStatus лише пишуть у лог, нічого реально не\n// відправляється — браузерний JS фізично не має доступу до\n// PropertiesService/UrlFetchApp тощо, тож це безпечно за визначенням.\nfunction runCustomAppTest() {\n\n  const resultsEl = document.getElementById('customAppTestResults');\n  resultsEl.style.display = 'block';\n\n  const code =\n    (document.querySelector('#instanceFields [data-field=\"code\"]').value || '').trim();\n\n  if (!code) {\n    resultsEl.textContent = 'Спершу вставте код.';\n    return;\n  }\n\n  const log = [];\n\n  const ctx = {\n    controllerId: currentControllerId,\n    instance: modalInstance,\n    getValues: () => valuesList,\n    getControls: () => controlsList,\n    queueControl: (key, state) => log.push(`🔌 queueControl(${JSON.stringify(key)}, ${JSON.stringify(state)})`),\n    sendTelegram: (text) => log.push(`💬 sendTelegram(${JSON.stringify(text)})`),\n    getState: () => null,\n    setState: (obj) => log.push(`💾 setState(${JSON.stringify(obj)})`),\n    publishStatus: (status) => log.push(`📊 publishStatus(${JSON.stringify(status)})`)\n  };\n\n  try {\n    const fn = new Function('ctx', code + '\\nreturn runCustomApp(ctx);');\n    const returnValue = fn(ctx);\n\n    log.push('✅ Виконано без помилок' +\n      (returnValue !== undefined ? ` (повернуто: ${JSON.stringify(returnValue)})` : ''));\n\n  } catch (e) {\n    log.push('❌ Помилка: ' + e.message);\n  }\n\n  resultsEl.textContent =\n    log.length ? log.join('\\n') : '(функція нічого не викликала з ctx)';\n}\n\nfunction wireCustomAppPromptPreview(instance) {\n\n  const descEl = document.querySelector('#instanceFields [data-field=\"description\"]');\n  const promptEl = document.getElementById('customAppPrompt');\n\n  function refresh() {\n    promptEl.value =\n      buildCustomAppPrompt(Object.assign({}, instance, { description: descEl.value }));\n  }\n\n  refresh();\n  descEl.addEventListener('input', refresh);\n\n  document.getElementById('copyPromptBtn').onclick = async () => {\n    try {\n      await navigator.clipboard.writeText(promptEl.value);\n    } catch (e) {\n      promptEl.removeAttribute('readonly');\n      promptEl.select();\n      document.execCommand('copy');\n      promptEl.setAttribute('readonly', 'true');\n    }\n    showToast('Промпт скопійовано');\n  };\n}\n\n// Спільні поля на кожній картці незалежно від типу (як\n// buildIconSettings/buildViewSettings/buildUnitSettings/\n// buildAlertSettings в локальному application.html).\nconst UNIT_OPTIONS = ['', '%', '°C', 'В', 'А', 'кВт', 'Вт'];\n\nfunction commonFieldsHtml(app, instance) {\n\n  const icon = instance.icon || app.icon || 'fa-circle';\n  const view = instance.view || app.defaultView || 'icon';\n  const unit = instance.unit || '';\n\n  let html = `\n    <div class=\"field\">\n      <label>Іконка (FontAwesome)</label>\n      <input type=\"text\" data-common=\"icon\" value=\"${icon}\" placeholder=\"fa-circle\">\n    </div>\n\n    <div class=\"field\">\n      <label>Відображення на дешборді</label>\n      <select data-common=\"view\">\n        <option value=\"card\"    ${view === 'card' ? 'selected' : ''}>Card</option>\n        <option value=\"icon\"    ${view === 'icon' ? 'selected' : ''}>Icon</option>\n        <option value=\"value\"   ${view === 'value' ? 'selected' : ''}>Value</option>\n        <option value=\"alert\"   ${view === 'alert' ? 'selected' : ''}>Alert</option>\n        <option value=\"weather\" ${view === 'weather' ? 'selected' : ''}>Weather</option>\n      </select>\n    </div>\n\n    <div class=\"field\">\n      <label>Одиниці виміру</label>\n      <select data-common=\"unit\">\n        ${UNIT_OPTIONS.map(u =>\n          `<option value=\"${u}\" ${u === unit ? 'selected' : ''}>${u || 'Без одиниць'}</option>`\n        ).join('')}\n      </select>\n    </div>\n  `;\n\n  if (app.hasAlert) {\n\n    const defaults = app.alertDefaults || {};\n\n    const alertText  = instance.alertText  !== undefined ? instance.alertText  : (defaults.alertText  || '');\n    const normalText = instance.normalText !== undefined ? instance.normalText : (defaults.normalText || '');\n    const night      = instance.night !== undefined ? instance.night : !!defaults.night;\n\n    html += `\n      <div class=\"field\">\n        <label>Текст алерта</label>\n        <input type=\"text\" data-common=\"alertText\" value=\"${alertText}\">\n      </div>\n\n      <div class=\"field\">\n        <label>Текст нормалізації</label>\n        <input type=\"text\" data-common=\"normalText\" value=\"${normalText}\">\n      </div>\n\n      <div class=\"field\">\n        <label style=\"display:flex; align-items:center; justify-content:space-between;\">\n          Дозволити вночі\n          <label class=\"switch\">\n            <input type=\"checkbox\" data-common=\"night\" ${night ? 'checked' : ''}>\n            <span class=\"slider\"></span>\n          </label>\n        </label>\n      </div>\n    `;\n  }\n\n  return html;\n}\n\nfunction openInstanceModal(app, instance) {\n\n  if (!currentControllerId) {\n    showToast('Оберіть контролер', true);\n    return;\n  }\n\n  modalAppId = app.id;\n  modalInstance = instance;\n\n  document.getElementById('instanceModalTitle').textContent = app.name;\n  document.getElementById('instanceName').value = instance.name || '';\n  document.getElementById('instanceName').closest('.field').style.display =\n    app.singleton ? 'none' : '';\n  document.getElementById('instanceEnabled').checked = instance.enabled !== false;\n\n  const fieldsContainer = document.getElementById('instanceFields');\n\n  if (app.id === 'custom_app') {\n\n    fieldsContainer.innerHTML =\n      customAppFieldsHtml(instance) + commonFieldsHtml(app, instance);\n\n    wireCustomAppPromptPreview(instance);\n\n  } else {\n\n    fieldsContainer.innerHTML =\n      (app.settingsSchema || [])\n        .filter(f => f.name !== 'enabled')\n        .map(f => fieldInputHtml(f, instance[f.name]))\n        .join('')\n      + commonFieldsHtml(app, instance);\n  }\n\n  document.getElementById('instanceModal').classList.add('show');\n}\n\nfunction closeInstanceModal() {\n  document.getElementById('instanceModal').classList.remove('show');\n  modalAppId = null;\n  modalInstance = null;\n}\n\nasync function saveInstanceFromModal() {\n\n  if (!modalAppId)\n    return;\n\n  const app = apps.find(a => a.id === modalAppId);\n\n  const instance = Object.assign({}, modalInstance, {\n    id: app.singleton ? 'default' : (modalInstance.id || undefined),\n    enabled: document.getElementById('instanceEnabled').checked\n  });\n\n  if (!app.singleton) {\n    instance.name = document.getElementById('instanceName').value.trim();\n  }\n\n  document.querySelectorAll('#instanceFields [data-field]').forEach(el => {\n\n    const name = el.dataset.field;\n    let value;\n\n    if (el.type === 'checkbox') {\n      value = el.checked;\n    } else if (el.tagName === 'SELECT') {\n      value = el.value ? Number(el.value) || el.value : null;\n    } else if (el.type === 'number') {\n      value = el.value === '' ? null : Number(el.value);\n    } else {\n      value = el.value;\n    }\n\n    instance[name] = value;\n  });\n\n  document.querySelectorAll('#instanceFields [data-common]').forEach(el => {\n\n    const name = el.dataset.common;\n\n    instance[name] = el.type === 'checkbox' ? el.checked : el.value;\n  });\n\n  if (app.id === 'custom_app') {\n\n    const errorEl = document.getElementById('customCodeError');\n    errorEl.textContent = '';\n\n    const code = (instance.code || '').trim();\n\n    if (code) {\n      try {\n        new Function('ctx', code + '\\nreturn runCustomApp(ctx);');\n      } catch (e) {\n        errorEl.textContent = 'Помилка синтаксису в коді: ' + e.message;\n        showToast('Виправте помилку в коді перед збереженням', true);\n        return;\n      }\n    }\n  }\n\n  try {\n    await call('serverSaveAppInstance', app.id, currentControllerId, instance);\n    showToast('Збережено');\n    closeInstanceModal();\n    await loadAllInstances();\n    renderApps();\n  } catch (e) {\n    console.error(e);\n    showToast('Помилка збереження', true);\n  }\n}\n\nasync function deleteInstance(app, instance) {\n\n  try {\n    await call('serverDeleteAppInstance', app.id, currentControllerId, instance.id);\n    showToast('Видалено');\n\n    // Оптимістично прибираємо з локального кешу одразу — не\n    // чекаємо мережевий round-trip, щоб рядок не \"висів\" на\n    // картці до наступного перезавантаження.\n    if (appInstancesCache[app.id]) {\n      appInstancesCache[app.id] =\n        appInstancesCache[app.id].filter(i => i.id !== instance.id);\n    }\n\n    renderApps();\n\n    await loadAllInstances();\n    renderApps();\n  } catch (e) {\n    console.error(e);\n    showToast('Помилка видалення', true);\n  }\n}\n\n// ===== ІНІЦІАЛІЗАЦІЯ =====\n\nasync function refreshAll() {\n\n  await loadControllerData();\n  renderApps();\n}\n\n// Deep-link з дешборда (\"Налаштування\" на картці): ?openApp=<appId>\n// &openInstance=<instanceId> одразу відкриває модалку цього інстансу.\nasync function openFromUrlParams() {\n\n  const params = new URLSearchParams(window.location.search);\n\n  const openAppId = params.get('openApp');\n  const openInstanceId = params.get('openInstance');\n\n  if (!openAppId)\n    return;\n\n  const app = apps.find(a => a.id === openAppId);\n\n  if (!app) {\n    showToast('Застосунок не знайдено в каталозі', true);\n    return;\n  }\n\n  if (app.hasCustomUI) {\n    openCustomApp(app);\n    return;\n  }\n\n  const instances = appInstancesCache[app.id] || [];\n\n  const instance =\n    instances.find(i => i.id === openInstanceId) ||\n    { id: openInstanceId || 'default', enabled: true };\n\n  openInstanceModal(app, instance);\n}\n\n// Усе для першого показу — одним викликом serverGetStoreBundle\nasync function init() {\n\n  try {\n    const bundle = await call('serverGetStoreBundle', currentControllerId);\n\n    currentControllerId = bundle.controllerId;\n    fillControllers(bundle.controllers);\n\n    apps = bundle.apps || [];\n    applyControllerData(bundle);\n\n    if (bundle.folderUrl)\n      document.getElementById('folderLink').href = bundle.folderUrl;\n\n  } catch (e) {\n    console.error(e);\n\n    const opt = document.createElement('option');\n    opt.value = '';\n    opt.textContent = 'Помилка завантаження: ' + (e && e.message ? e.message : e);\n\n    const select = document.getElementById('controllerSelect');\n    select.innerHTML = '';\n    select.appendChild(opt);\n  }\n\n  renderApps();\n  await openFromUrlParams();\n}\n\ninit();\n\n</script>\n\n</body>\n</html>\n", "assistantGoogle": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\"\n      content=\"width=device-width, initial-scale=1.0\">\n\n<title>Доступ до помічника</title>\n<link rel=\"stylesheet\"\n      href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n\n<style>\n\n    /* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n\n.container-narrow {\n  max-width: 640px;\n}\n\n.section-title {\n  font-weight: 600;\n  margin: 4px 0 10px;\n}\n\n.hint {\n  color: #666;\n  font-size: .85em;\n  margin: 4px 0 10px;\n}\n\n.field {\n  margin-bottom: 12px;\n}\n\n.field label {\n  display: block;\n  font-size: .95em;\n  margin-bottom: 4px;\n}\n\n.field input {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  font-size: 1em;\n}\n\nbutton {\n  background: #009688;\n  color: #fff;\n  border: none;\n  padding: 10px 16px;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: 1em;\n}\n\nbutton.danger {\n  background: #e53935;\n  padding: 6px 12px;\n  font-size: .9em;\n}\n\n.status {\n  margin-top: 10px;\n  color: #009688;\n  font-size: .9em;\n}\n\n.key-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px 0;\n  border-bottom: 1px solid #eee;\n}\n\n.key-row .name {\n  flex: 1;\n}\n\n.key-row .meta {\n  color: #888;\n  font-size: .8em;\n}\n\n.newlink {\n  background: #e0f2f1;\n  border-radius: 8px;\n  padding: 12px;\n  margin-top: 12px;\n  word-break: break-all;\n  font-size: .9em;\n}\n\n.log-row {\n  font-size: .85em;\n  padding: 4px 0;\n  border-bottom: 1px solid #f0f0f0;\n}\n</style>\n\n</head>\n\n<body>\n\n<header>\n  <button class=\"header-back\" onclick=\"history.back()\">\n    <i class=\"fas fa-arrow-left\"></i>\n  </button>\n  <i class=\"fas fa-comments\"></i>\n  Доступ до помічника\n</header>\n\n<div class=\"container container-narrow\">\n\n  <div class=\"card\">\n    <div class=\"section-title\">Люди з доступом</div>\n    <div class=\"hint\">\n      Кожна людина отримує власне посилання на чат-помічник. Відкрийте його на телефоні\n      й додайте на головний екран. Ім'я видно в журналі й у повідомленнях Telegram.\n    </div>\n\n    <div id=\"keys\">Завантаження…</div>\n\n    <div class=\"field\" style=\"margin-top:14px\">\n      <label>Нова людина</label>\n      <input id=\"newName\" maxlength=\"40\" placeholder=\"Наприклад: Дружина\">\n    </div>\n    <button onclick=\"addKey()\">Видати посилання</button>\n\n    <div id=\"newLink\"></div>\n  </div>\n\n  <div class=\"card\">\n    <div class=\"section-title\">Модель</div>\n    <div class=\"hint\">\n      Помічник працює через OpenRouter (openrouter.ai). Створіть там ключ і вставте його нижче.\n      Безкоштовні моделі мають денний ліміт запитів; запасна модель використовується,\n      коли основна недоступна.\n    </div>\n\n    <div class=\"field\">\n      <label>Ключ OpenRouter <span id=\"keyMask\" class=\"hint\"></span></label>\n      <input id=\"apiKey\" type=\"password\" autocomplete=\"off\" placeholder=\"sk-or-… (порожньо — лишити поточний)\">\n    </div>\n\n    <div class=\"field\">\n      <label>Модель</label>\n      <input id=\"model\">\n    </div>\n\n    <div class=\"field\">\n      <label>Запасна модель (порожньо — без запасної)</label>\n      <input id=\"fallbackModel\">\n    </div>\n\n    <div class=\"field\">\n      <label>Адреса хмари для посилань (/exec)</label>\n      <input id=\"baseUrl\" placeholder=\"Визначається автоматично після першого відкриття чату\">\n      <div class=\"hint\" id=\"detectedUrl\"></div>\n    </div>\n\n    <button onclick=\"saveConfig()\">Зберегти</button>\n    <div class=\"status\" id=\"cfgStatus\"></div>\n  </div>\n\n  <div class=\"card\">\n    <div class=\"section-title\">Журнал дій через помічника</div>\n    <div id=\"log\">Завантаження…</div>\n  </div>\n\n</div>\n\n<script>\n\nfunction call(fn, ...args) {\n  return new Promise((resolve, reject) => {\n    __gsr.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args);\n  });\n}\n\nfunction esc(s) {\n  return String(s == null ? '' : s).replace(/[&<>\"]/g,\n    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\n}\n\nfunction when(iso) {\n  return iso ? new Date(iso).toLocaleString('uk-UA') : 'ще не користувався';\n}\n\nasync function loadKeys() {\n  const el = document.getElementById('keys');\n  try {\n    const keys = await call('serverAssistantListKeys');\n    if (!keys.length) {\n      el.innerHTML = '<div class=\"hint\">Посилань ще немає.</div>';\n      return;\n    }\n    el.innerHTML = keys.map(k =>\n      '<div class=\"key-row\"><div class=\"name\"><b>' + esc(k.name) + '</b>' +\n      '<div class=\"meta\">видано ' + esc(when(k.created)) + ' · востаннє: ' + esc(when(k.lastUsed)) + '</div></div>' +\n      '<button class=\"danger\" data-id=\"' + esc(k.id) + '\" data-name=\"' + esc(k.name) + '\">Відкликати</button></div>'\n    ).join('');\n    el.querySelectorAll('button[data-id]').forEach(b =>\n      b.onclick = () => revokeKey(b.dataset.id, b.dataset.name));\n  } catch (e) {\n    el.textContent = 'Помилка: ' + e.message;\n  }\n}\n\nasync function addKey() {\n  const name = document.getElementById('newName').value.trim();\n  if (!name) return;\n\n  const out = document.getElementById('newLink');\n  out.innerHTML = '';\n\n  try {\n    const r = await call('serverAssistantAddKey', name);\n    document.getElementById('newName').value = '';\n\n    out.innerHTML = r.url\n      ? '<div class=\"newlink\"><b>Посилання для «' + esc(r.name) + '»</b> — збережіть зараз, ' +\n        'повторно його не показати:<br><br><a href=\"' + esc(r.url) + '\" target=\"_blank\">' + esc(r.url) + '</a>' +\n        '<br><br><button id=\"copyBtn\">Скопіювати</button></div>'\n      : '<div class=\"newlink\">Ключ створено, але адреса хмари ще невідома. Вкажіть її в полі ' +\n        '«Адреса хмари» нижче й додайте до неї <b>?k=' + esc(r.key) + '</b></div>';\n\n    const cb = document.getElementById('copyBtn');\n    if (cb) cb.onclick = () => copyLink(r.url);\n\n    loadKeys();\n  } catch (e) {\n    out.textContent = 'Помилка: ' + e.message;\n  }\n}\n\nfunction copyLink(url) {\n  navigator.clipboard.writeText(url).then(\n    () => alert('Скопійовано'),\n    () => prompt('Скопіюйте посилання:', url));\n}\n\nasync function revokeKey(id, name) {\n  if (!confirm('Відкликати доступ для «' + name + '»? Посилання перестане працювати.')) return;\n  await call('serverAssistantRevokeKey', id);\n  loadKeys();\n}\n\nasync function loadConfig() {\n  try {\n    const c = await call('serverAssistantGetConfig');\n    document.getElementById('keyMask').textContent = c.hasApiKey ? '(задано: ' + c.apiKeyMask + ')' : '(не задано)';\n    document.getElementById('model').value = c.model;\n    document.getElementById('fallbackModel').value = c.fallbackModel;\n    document.getElementById('baseUrl').value = c.baseUrl;\n    document.getElementById('detectedUrl').textContent =\n      c.detectedUrl ? 'Визначено автоматично: ' + c.detectedUrl : '';\n  } catch (e) {\n    document.getElementById('cfgStatus').textContent = 'Помилка: ' + e.message;\n  }\n}\n\nasync function saveConfig() {\n  const st = document.getElementById('cfgStatus');\n  try {\n    await call('serverAssistantSaveConfig', {\n      apiKey: document.getElementById('apiKey').value.trim(),\n      model: document.getElementById('model').value.trim(),\n      fallbackModel: document.getElementById('fallbackModel').value.trim(),\n      baseUrl: document.getElementById('baseUrl').value.trim()\n    });\n    document.getElementById('apiKey').value = '';\n    st.textContent = 'Збережено';\n    loadConfig();\n  } catch (e) {\n    st.textContent = 'Помилка: ' + e.message;\n  }\n}\n\nasync function loadLog() {\n  const el = document.getElementById('log');\n  try {\n    const log = await call('serverAssistantGetLog');\n    el.innerHTML = log.length\n      ? log.map(l => '<div class=\"log-row\">' + esc(new Date(l.t).toLocaleString('uk-UA')) + ' · <b>' +\n          esc(l.who) + '</b>: ' + esc(l.text) + (l.result ? ' — ' + esc(l.result) : '') + '</div>').join('')\n      : '<div class=\"hint\">Дій ще не було.</div>';\n  } catch (e) {\n    el.textContent = 'Помилка: ' + e.message;\n  }\n}\n\nloadKeys();\nloadConfig();\nloadLog();\n\n</script>\n\n</body>\n</html>\n", "chart": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Графік</title>\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\"\n      href=\"https://cdn-icons-png.flaticon.com/512/1946/1946488.png\">\n<link rel=\"stylesheet\"\n      href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n<style>\n\n/* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n\n.toolbar {\n  display: flex;\n  gap: 10px;\n  margin-bottom: 12px;\n  align-items: center;\n  flex-wrap: wrap;\n}\n\ninput[type=\"date\"] {\n  width: auto;\n  padding: 8px 10px;\n}\n\ncanvas {\n  width: 100%;\n  height: 70vh;\n}\n</style>\n</head>\n\n<body>\n\n<header>\n  <button class=\"header-back\" onclick=\"history.back()\">\n    <i class=\"fas fa-arrow-left\"></i>\n  </button>\n  <i class=\"fas fa-chart-line\"></i>\n  <span id=\"title\">Графік</span>\n</header>\n\n<div class=\"container\">\n\n  <div class=\"toolbar\">\n    <label style=\"font-size:.9em;color:#555;\">Дата:</label>\n    <input type=\"date\" id=\"datePicker\" onchange=\"loadChart()\">\n  </div>\n\n  <div class=\"card\">\n    <canvas id=\"chart\"></canvas>\n  </div>\n\n</div>\n\n<script>\n\nconst key = \"<?= key ?>\";\nconst label = \"<?= label ?>\";\n\ndocument.getElementById('title').textContent = label;\ndocument.title = label;\n\nfunction todayString() {\n  return new Date().toISOString().split('T')[0];\n}\n\nconst datePicker = document.getElementById('datePicker');\ndatePicker.value = todayString();\n\nconst ctx = document.getElementById('chart');\n\nconst chart = new Chart(ctx, {\n  type: 'line',\n  data: {\n    labels: [],\n    datasets: [{\n      label,\n      data: [],\n      borderWidth: 2,\n      tension: 0.2,\n      borderColor: '#009688',\n      backgroundColor: 'rgba(0,150,136,.08)',\n      fill: true\n    }]\n  },\n  options: {\n    responsive: true,\n    maintainAspectRatio: false,\n    scales: {\n      x: {\n        ticks: { maxTicksLimit: 10 }\n      }\n    }\n  }\n});\n\nasync function loadChart(usePickerDate = true)\n{\n  if (!key)\n    return;\n\n  let date = null;\n\n  if (usePickerDate)\n  {\n    date =\n      datePicker.value;\n  }\n\n  __gsr\n\n    .withSuccessHandler(points =>\n    {\n\n      chart.data.labels =\n        points.map(p =>\n          new Date(p.ts * 1000)\n            .toLocaleTimeString(\n              [],\n              {\n                hour: \"2-digit\",\n                minute: \"2-digit\"\n              }\n            )\n        );\n\n      chart.data.datasets[0].data =\n        points.map(p => p.value);\n\n      chart.update();\n\n    })\n\n    .withFailureHandler(err =>\n    {\n      alert(err);\n    })\n    .serverGetHistory(key, date);\n}\n\nloadChart(false);\n\n</script>\n\n</body>\n</html>\n", "chat": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n<base target=\"_top\">\n<meta charset=\"utf-8\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n<style>\n  :root {\n    --bg: #f4f6f8; --card: #fff; --text: #1d2329; --muted: #6b7680;\n    --me: #1f6feb; --me-text: #fff; --line: #e3e7eb; --warn: #b54708; --ok: #1a7f37; --brand: #009688;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root { --bg: #0f1419; --card: #1b2229; --text: #e6edf3; --muted: #8b98a5; --line: #2b343d; --me: #2f81f7; }\n  }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);\n    font: 16px/1.45 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }\n  .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 720px; margin: 0 auto; }\n  header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--card);\n    border-bottom: 1px solid var(--line); }\n  header h1 { font-size: 18px; margin: 0; flex: 1; display: flex; align-items: center; gap: 10px; }\n  header .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;\n    display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }\n  header .who { color: var(--muted); font-size: 13px; }\n  header button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px;\n    padding: 6px 10px; font-size: 13px; }\n  #log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }\n  .msg { max-width: 85%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; word-wrap: break-word; }\n  .msg.user { align-self: flex-end; background: var(--me); color: var(--me-text); border-bottom-right-radius: 4px; }\n  .msg.assistant { align-self: flex-start; background: var(--card); border: 1px solid var(--line);\n    border-bottom-left-radius: 4px; }\n  .msg.note { align-self: center; background: none; color: var(--muted); font-size: 13px; padding: 2px 8px; }\n  .confirm { align-self: flex-start; max-width: 85%; background: var(--card); border: 2px solid var(--me);\n    border-radius: 14px; padding: 12px 14px; }\n  .confirm .warn { color: var(--warn); font-size: 14px; margin-top: 6px; }\n  .confirm .row { display: flex; gap: 8px; margin-top: 10px; }\n  .confirm button { flex: 1; padding: 10px; border-radius: 10px; font-size: 16px; border: 1px solid var(--line);\n    background: var(--bg); color: var(--text); }\n  .confirm button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }\n  .confirm.done { border-color: var(--line); opacity: .75; }\n  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: auto 0; }\n  .chips button { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 18px;\n    padding: 8px 14px; font-size: 15px; }\n  .typing { align-self: flex-start; color: var(--muted); font-size: 14px; padding: 4px 8px; }\n  footer { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));\n    background: var(--card); border-top: 1px solid var(--line); }\n  /* поле вводу: два рядки, росте з текстом, тягнеться за куток (до 45% екрана) */\n  textarea { flex: 1; resize: vertical; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px;\n    font: inherit; background: var(--bg); color: var(--text); min-height: 64px; max-height: 45vh; }\n  footer button { width: 44px; height: 44px; border-radius: 50%; border: none; font-size: 20px;\n    background: var(--me); color: #fff; flex-shrink: 0; }\n  footer button.mic { background: var(--bg); color: var(--text); border: 1px solid var(--line); }\n  footer button.mic.on { background: #d1242f; color: #fff; border-color: #d1242f; }\n  footer button:disabled { opacity: .5; }\n</style>\n</head>\n<body>\n<div class=\"app\">\n  <header>\n    <h1><span class=\"logo\"><i class=\"fas fa-house-signal\"></i></span>Будинок</h1>\n    <span class=\"who\" id=\"who\"></span>\n    <button onclick=\"newChat()\">Нова розмова</button>\n  </header>\n\n  <div id=\"log\"></div>\n\n  <footer>\n    <button class=\"mic\" id=\"mic\" title=\"Сказати голосом\" onclick=\"toggleMic()\"><i class=\"fas fa-microphone\"></i></button>\n    <textarea id=\"input\" rows=\"2\" placeholder=\"Запитайте про будинок…\"></textarea>\n    <button id=\"send\" title=\"Надіслати\" onclick=\"send()\"><i class=\"fas fa-paper-plane\"></i></button>\n  </footer>\n</div>\n\n<script>\nconst KEY = <?!= JSON.stringify(key).replace(/</g, '\\\\u003c') ?>;\nconst WHO = <?!= JSON.stringify(who).replace(/</g, '\\\\u003c') ?>;\nconst STORE = 'cloudless_chat_' + KEY.slice(0, 8);\nconst HISTORY_KEEP = 40;\n\nconst SUGGESTIONS = [\n  'Що зараз у будинку?',\n  'Щось не працює?',\n  'Яка була температура вчора?',\n  'Як увімкнути полив?',\n  'Постав зарядку машини на ніч з 23:00'\n];\n\nlet history = [];      // [{role, content}] — те, що бачить модель\nlet items = [];        // те, що на екрані: повідомлення, примітки, картки підтвердження\nlet busy = false;\n\ndocument.getElementById('who').textContent = WHO;\n\nfunction load() {\n  try { items = JSON.parse(localStorage.getItem(STORE) || '[]'); } catch (e) { items = []; }\n  history = items.filter(i => i.role === 'user' || i.role === 'assistant')\n                 .map(i => ({ role: i.role, content: i.text }));\n}\n\nfunction save() {\n  try { localStorage.setItem(STORE, JSON.stringify(items.slice(-HISTORY_KEEP))); } catch (e) { /* приватний режим */ }\n}\n\nfunction esc(s) {\n  return String(s).replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\n}\n\n// мінімальна розмітка відповіді: **жирний**\nfunction fmt(s) {\n  return esc(s).replace(/\\*\\*(.+?)\\*\\*/g, '<b>$1</b>');\n}\n\nfunction render() {\n  const log = document.getElementById('log');\n  log.innerHTML = '';\n\n  if (!items.length) {\n    const hello = document.createElement('div');\n    hello.className = 'msg note';\n    hello.textContent = 'Вітаю, ' + WHO + '! Запитайте, що відбувається в будинку, або попросіть щось зробити.';\n    log.appendChild(hello);\n\n    const chips = document.createElement('div');\n    chips.className = 'chips';\n    SUGGESTIONS.forEach(s => {\n      const b = document.createElement('button');\n      b.textContent = s;\n      b.onclick = () => { document.getElementById('input').value = s; send(); };\n      chips.appendChild(b);\n    });\n    log.appendChild(chips);\n  }\n\n  items.forEach((it, idx) => {\n    if (it.role === 'confirm') {\n      const c = document.createElement('div');\n      c.className = 'confirm' + (it.state ? ' done' : '');\n      c.innerHTML = '<div><b>' + esc(it.text) + '</b>?</div>' +\n        (it.warn ? '<div class=\"warn\">⚠️ ' + esc(it.warn) + '</div>' : '') +\n        (it.state ? '<div class=\"warn\" style=\"color:var(--muted)\">' +\n           (it.state === 'yes' ? 'Підтверджено' : it.state === 'no' ? 'Скасовано' : 'Застаріло') + '</div>'\n         : '<div class=\"row\"><button class=\"yes\">Так</button><button class=\"no\">Ні</button></div>');\n      if (!it.state) {\n        c.querySelector('.yes').onclick = () => confirmAction(idx, true);\n        c.querySelector('.no').onclick = () => confirmAction(idx, false);\n      }\n      log.appendChild(c);\n      return;\n    }\n    const d = document.createElement('div');\n    d.className = 'msg ' + it.role;\n    if (it.role === 'assistant') d.innerHTML = fmt(it.text); else d.textContent = it.text;\n    log.appendChild(d);\n  });\n\n  if (busy) {\n    const t = document.createElement('div');\n    t.className = 'typing';\n    t.textContent = 'Думаю…';\n    log.appendChild(t);\n  }\n\n  log.scrollTop = log.scrollHeight;\n  document.getElementById('send').disabled = busy;\n}\n\nfunction push(item) {\n  items.push(item);\n  if (item.role === 'user' || item.role === 'assistant')\n    history.push({ role: item.role, content: item.text });\n  save();\n  render();\n}\n\nfunction call(fn, ...args) {\n  return new Promise((resolve, reject) => {\n    __gsr.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args);\n  });\n}\n\nasync function send() {\n  const input = document.getElementById('input');\n  const text = input.value.trim();\n  if (!text || busy) return;\n  input.value = '';\n  autosize();\n\n  // непідтверджені картки — застарілі: людина пішла далі\n  items.forEach(i => { if (i.role === 'confirm' && !i.state) i.state = 'stale'; });\n\n  push({ role: 'user', text: text });\n  busy = true; render();\n\n  try {\n    const r = await call('assistantChat', KEY, history);\n    busy = false;\n    if (r.error) { push({ role: 'note', text: r.error }); return; }\n    if (r.reply) push({ role: 'assistant', text: r.reply });\n    if (r.confirm) push({ role: 'confirm', token: r.confirm.token, text: r.confirm.text, warn: r.confirm.warn });\n  } catch (e) {\n    busy = false;\n    push({ role: 'note', text: 'Немає зв\\'язку з будинком. Спробуйте ще раз.' });\n  }\n}\n\nasync function confirmAction(idx, accept) {\n  const it = items[idx];\n  if (!it || it.state || busy) return;\n  it.state = accept ? 'yes' : 'no';\n  busy = true; save(); render();\n\n  try {\n    const r = await call('assistantConfirm', KEY, it.token, accept);\n    busy = false;\n    // результат іде і в історію — модель знатиме, що дію виконано / скасовано\n    push({ role: 'assistant', text: r.reply || r.error || '' });\n  } catch (e) {\n    busy = false;\n    it.state = '';\n    push({ role: 'note', text: 'Немає зв\\'язку з будинком — натисніть ще раз.' });\n  }\n}\n\nfunction newChat() {\n  if (busy) return;\n  items = []; history = []; save(); render();\n}\n\n// ---------------------------------------------------------------- поле вводу\n\nconst inputEl = document.getElementById('input');\n\n// росте разом із текстом, але не стискає поле, розтягнуте вручну; після надсилання — назад\nfunction autosize() {\n  if (!inputEl.value) { inputEl.style.height = ''; return; }\n  const maxH = window.innerHeight * 0.45;\n  if (inputEl.scrollHeight > inputEl.clientHeight)\n    inputEl.style.height = Math.min(inputEl.scrollHeight + 2, maxH) + 'px';\n}\ninputEl.addEventListener('input', autosize);\ninputEl.addEventListener('keydown', e => {\n  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }\n});\n\n// ---------------------------------------------------------------- голос\n\nlet rec = null;\n\n// Apps Script віддає сторінку у вбудованому фреймі без дозволу на мікрофон — у такому разі\n// кнопку ховаємо: голос працює через мікрофон на клавіатурі телефона (Gboard / iOS)\nfunction hideMic() {\n  document.getElementById('mic').style.display = 'none';\n  inputEl.placeholder = 'Запитайте про будинок… (можна голосом — мікрофон на клавіатурі)';\n}\n(function () {\n  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;\n  const policy = document.permissionsPolicy || document.featurePolicy;\n  let allowed = true;\n  try { if (policy && policy.allowsFeature) allowed = policy.allowsFeature('microphone'); } catch (e) { /* немає API */ }\n  if (!SR || !allowed) hideMic();\n})();\n\nfunction toggleMic() {\n  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;\n  const btn = document.getElementById('mic');\n\n  if (!SR) { hideMic(); return; }\n  if (rec) { rec.stop(); return; }\n\n  rec = new SR();\n  rec.lang = 'uk-UA';\n  rec.interimResults = true;\n  rec.onresult = e => {\n    inputEl.value = Array.from(e.results).map(r => r[0].transcript).join('');\n    autosize();\n  };\n  rec.onerror = e => {\n    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {\n      hideMic();\n      push({ role: 'note', text: 'Тут мікрофон недоступний — натисніть мікрофон на клавіатурі телефона.' });\n    }\n  };\n  rec.onend = () => {\n    btn.classList.remove('on');\n    rec = null;\n    if (inputEl.value.trim()) send();\n  };\n  btn.classList.add('on');\n  rec.start();\n}\n\nload();\nrender();\n</script>\n</body>\n</html>\n", "common": "<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n/* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n", "energyGoogle": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\"\n      content=\"width=device-width, initial-scale=1.0\">\n\n<title>Енергоменеджер</title>\n<link rel=\"stylesheet\"\n      href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n\n<style>\n\n    /* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n\n.container-narrow {\n  max-width: 600px;\n}\n\n.field label {\n  font-size: 1em;\n}\n\n.status {\n  margin-top: 12px;\n  color: #009688;\n  font-size: .9em;\n}\n\nbutton {\n  margin-top: 20px;\n  background: #009688;\n  color: #fff;\n  border: none;\n  padding: 12px 18px;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: 1em;\n}\n\n.setting-row select {\n  max-width: 220px;\n}\n\n.decision-panel {\n  margin: 10px 0 20px;\n  padding: 10px 12px;\n  border-radius: 8px;\n  background: #f2f2f2;\n  font-size: .9em;\n  white-space: pre-line;\n}\n\n.arrays-hint {\n  font-size: .85em;\n  color: #666;\n  margin: 4px 0 8px;\n}\n\n.array-row {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;\n  gap: 6px;\n  align-items: end;\n  margin-bottom: 8px;\n}\n\n.array-row label {\n  display: block;\n  font-size: .75em;\n  color: #666;\n}\n\n.array-row input {\n  width: 100%;\n  box-sizing: border-box;\n}\n\n.array-row button,\n.btn-add-array {\n  margin-top: 0;\n  padding: 8px 10px;\n  font-size: .9em;\n}\n\n.btn-add-array {\n  background: #e0e0e0;\n  color: #333;\n}\n\n.setting-row.checkbox {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n</style>\n\n</head>\n\n<body>\n\n<header>\n  <button class=\"header-back\" onclick=\"history.back()\">\n    <i class=\"fas fa-arrow-left\"></i>\n  </button>\n  <i class=\"fas fa-bolt\"></i>\n  Енергоменеджер\n</header>\n\n<div class=\"container container-narrow\">\n  <div class=\"card\">\n\n<div class=\"decision-panel\" id=\"decisionPanel\">\n  Завантаження стану...\n</div>\n\n<div class=\"settings-container\">\n\n  <div class=\"setting-row checkbox\">\n    <label>Увімкнено</label>\n    <input id=\"enabled\" type=\"checkbox\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Параметр SOC батареї</label>\n    <select id=\"socKey\"></select>\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Реле зарядки від мережі</label>\n    <select id=\"controlKey\"></select>\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Ємність батареї, кВт·год</label>\n    <input id=\"batteryCapacityKWh\" type=\"number\" step=\"0.1\" min=\"0\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Середнє споживання, кВт</label>\n    <input id=\"avgConsumptionKW\" type=\"number\" step=\"0.01\" min=\"0\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Загальна потужність сонячних панелей, Вт</label>\n    <input id=\"solarDesignPowerW\" type=\"number\" step=\"1\" min=\"0\">\n    <div class=\"arrays-hint\">\n      Сума потужностей усіх панелей. Напрямок, нахил і затінення вказувати не треба:\n      енергоменеджер щодня порівнює прогноз із реальною генерацією й сам підлаштовує\n      прогноз під ваш дах — погодинно (за 1–2 тижні).\n    </div>\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Цільовий SOC зупинки зарядки, %</label>\n    <input id=\"targetSocPercent\" type=\"number\" step=\"1\" min=\"0\" max=\"100\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Резерв SOC на відключення, %</label>\n    <input id=\"reserveSocPercent\" type=\"number\" step=\"1\" min=\"0\" max=\"100\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Батарея «повна» (для калібрування), %</label>\n    <input id=\"fullSocPercent\" type=\"number\" step=\"1\" min=\"50\" max=\"100\">\n  </div>\n\n  <button onclick=\"saveConfig()\">\n    Зберегти\n  </button>\n\n</div>\n\n    <div class=\"status\" id=\"status\"></div>\n\n  </div>\n\n  <div class=\"card\">\n\n    <h3><i class=\"fas fa-solar-panel\"></i> SmartESS</h3>\n\n    <div class=\"arrays-hint\" id=\"essInfo\">Завантаження...</div>\n\n    <div class=\"arrays-hint\">\n      Порожнє поле — не змінювати. Пароль хешується в браузері,\n      на сервер іде лише хеш. Збережені значення сторінка не показує.\n    </div>\n\n    <div class=\"settings-container\">\n\n      <div class=\"setting-row\">\n        <label>Логін</label>\n        <input id=\"essUser\" type=\"text\" autocomplete=\"off\">\n      </div>\n\n      <div class=\"setting-row\">\n        <label>Пароль</label>\n        <input id=\"essPassword\" type=\"password\" autocomplete=\"new-password\">\n      </div>\n\n      <div class=\"setting-row\">\n        <label>company-key</label>\n        <input id=\"essCompanyKey\" type=\"password\" autocomplete=\"off\">\n      </div>\n\n      <div class=\"setting-row\">\n        <label>Адреса API</label>\n        <input id=\"essUrl\" type=\"text\" autocomplete=\"off\"\n               placeholder=\"https://web.dessmonitor.com/public/\">\n      </div>\n\n      <button type=\"button\" onclick=\"saveEssCreds()\">\n        Зберегти облікові дані\n      </button>\n\n      <button type=\"button\" class=\"btn-add-array\" onclick=\"testEss()\">\n        <i class=\"fas fa-plug\"></i> Перевірити з'єднання\n      </button>\n\n      <button type=\"button\" class=\"btn-add-array\" onclick=\"deleteEssCreds()\">\n        <i class=\"fas fa-trash\"></i> Видалити облікові дані\n      </button>\n\n    </div>\n\n    <div class=\"status\" id=\"essStatus\"></div>\n\n    <div class=\"decision-panel\" id=\"essResult\" style=\"display:none\"></div>\n\n  </div>\n\n</div>\n\n<script>\n\nconst CONTROLLER_ID =\n  <?!= JSON.stringify(controllerId) ?>;\n\nfunction call(fn, ...args)\n{\n  return new Promise((resolve, reject) => {\n\n    __gsr\n      .withSuccessHandler(resolve)\n      .withFailureHandler(reject)\n      [fn](...args);\n  });\n}\n\nfunction renderDecisionPanel(status)\n{\n  const panel =\n    document.getElementById('decisionPanel');\n\n  if (!status)\n  {\n    panel.textContent =\n      'Рішень ще не приймалося (недостатньо даних або вимкнено).';\n    return;\n  }\n\n  const calib = status.calibration;\n  const rates = status.rates;\n\n  const updated =\n    (calib\n      ? '\\n\\nКалібрування прогнозу: ' +\n        (calib.active\n          ? 'коефіцієнт ' + calib.k.toFixed(2) + ' (за ' + calib.days + ' дн.)'\n          : 'накопичуємо дані, ' + calib.days + ' з 7 дн.')\n      : '') +\n    (rates\n      ? '\\nСпоживання для рішень: ніч ' + rates.nightKW.toFixed(2) +\n        ' кВт, день ' + rates.dayKW.toFixed(2) + ' кВт (' + rates.source + ')'\n      : '') +\n    '\\nОновлено: ' + new Date(status.updatedAt).toLocaleString('uk-UA');\n\n  // щоденний звіт (той самий текст, що йде в Telegram)\n  if (status.report)\n  {\n    panel.textContent =\n      (status.immediate ? '🔌 Зараз іде негайний заряд від мережі\\n\\n' : '') +\n      status.report + updated;\n    return;\n  }\n\n  const labels = {\n    immediate: '🔌 Зарядка від мережі: негайно',\n    night: '🌙 Заплановано зарядку по нічному тарифу',\n    solar: '☀️ Зарядка не потрібна — вистачить сонця'\n  };\n\n  panel.textContent =\n    (labels[status.decision] || status.decision) +\n    '\\nSOC: ' + status.socPercent.toFixed(0) + '%' +\n    ' · запас: ' + status.runwayHours.toFixed(1) + ' год' +\n    ' · прогноз сонця завтра: ' + status.forecastKWh.toFixed(1) + ' кВт·год' +\n    updated;\n}\n\nfunction arrayField(label, cls, value)\n{\n  return '<div><label>' + label + '</label>' +\n    '<input class=\"' + cls + '\" type=\"number\" step=\"1\" min=\"0\" value=\"' +\n    (value ?? '') + '\"></div>';\n}\n\n// Старі налаштування з масивами (нахил/азимут) лишаються в конфігу, поки користувач не\n// змінить загальну потужність: так прогноз і накопичене калібрування не зсуваються\nlet loadedArraysPowerW = null;\n\nfunction fillSelect(select, items, selectedKey, formatLabel)\n{\n  select.innerHTML = '';\n\n  const emptyOption =\n    document.createElement('option');\n\n  emptyOption.value = '';\n  emptyOption.textContent = '— не обрано —';\n  select.appendChild(emptyOption);\n\n  items.forEach(item => {\n\n    const opt =\n      document.createElement('option');\n\n    opt.value = item.key;\n    opt.textContent = formatLabel(item);\n\n    if (String(item.key) === String(selectedKey))\n      opt.selected = true;\n\n    select.appendChild(opt);\n  });\n}\n\nasync function saveConfig()\n{\n  const config = {\n    enabled:\n      document.getElementById('enabled').checked,\n\n    socKey:\n      document.getElementById('socKey').value || null,\n\n    controlKey:\n      document.getElementById('controlKey').value || null,\n\n    controlLabel:\n      (() => {\n        const select = document.getElementById('controlKey');\n        const opt = select.options[select.selectedIndex];\n        return opt ? opt.textContent : '';\n      })(),\n\n    batteryCapacityKWh:\n      Number(document.getElementById('batteryCapacityKWh').value),\n\n    avgConsumptionKW:\n      Number(document.getElementById('avgConsumptionKW').value),\n\n    solarDesignPowerW:\n      Number(document.getElementById('solarDesignPowerW').value),\n\n    targetSocPercent:\n      Number(document.getElementById('targetSocPercent').value),\n\n    reserveSocPercent:\n      Number(document.getElementById('reserveSocPercent').value),\n\n    fullSocPercent:\n      Number(document.getElementById('fullSocPercent').value)\n  };\n\n  // потужність змінили — старі масиви з нахилом/азимутом більше не діють\n  if (loadedArraysPowerW !== null && config.solarDesignPowerW !== loadedArraysPowerW)\n    config.solarArrays = [];\n\n  try\n  {\n    await call('serverSaveEnergyConfig', CONTROLLER_ID, config);\n\n    document.getElementById('status').textContent =\n      'Збережено';\n  }\n  catch (err)\n  {\n    console.error(err);\n\n    document.getElementById('status').textContent =\n      'Помилка';\n  }\n}\n\nasync function init()\n{\n  try\n  {\n    const [cfg, values, controls, status] =\n      await Promise.all([\n        call('serverGetEnergyConfig', CONTROLLER_ID),\n        call('serverGetValuesList', CONTROLLER_ID),\n        call('serverGetControlsListForEnergy', CONTROLLER_ID),\n        call('serverGetEnergyStatus', CONTROLLER_ID)\n      ]);\n\n    document.getElementById('enabled').checked =\n      !!cfg.enabled;\n\n    fillSelect(\n      document.getElementById('socKey'),\n      values,\n      cfg.socKey,\n      v => v.label + (v.valid ? ' (' + v.value + ')' : ' (offline)')\n    );\n\n    fillSelect(\n      document.getElementById('controlKey'),\n      controls,\n      cfg.controlKey,\n      c => c.label\n    );\n\n    document.getElementById('batteryCapacityKWh').value =\n      cfg.batteryCapacityKWh;\n\n    document.getElementById('avgConsumptionKW').value =\n      cfg.avgConsumptionKW || '';\n\n    const arrays = (cfg.solarArrays || []).filter(a => Number(a.powerW) > 0);\n    loadedArraysPowerW = arrays.length ? arrays.reduce((s, a) => s + Number(a.powerW), 0) : null;\n\n    document.getElementById('solarDesignPowerW').value =\n      loadedArraysPowerW ?? (cfg.solarDesignPowerW || '');\n\n    document.getElementById('targetSocPercent').value =\n      cfg.targetSocPercent;\n\n    document.getElementById('reserveSocPercent').value =\n      cfg.reserveSocPercent ?? 30;\n\n    document.getElementById('fullSocPercent').value =\n      cfg.fullSocPercent ?? 98;\n\n\n    renderDecisionPanel(status);\n  }\n  catch (err)\n  {\n    console.error(err);\n    document.getElementById('status').textContent =\n      'Помилка завантаження';\n  }\n}\n\ninit();\n\n// ================== SmartESS ==================\n\nfunction renderEssInfo(info)\n{\n  const ready = info.user && info.hasPassword && info.hasCompanyKey;\n\n  document.getElementById('essInfo').textContent =\n    ready\n      ? 'Облікові дані збережено ✓ — логін: ' + info.user\n      : 'Облікові дані не задано повністю' +\n        (info.user ? ' (логін: ' + info.user + ')' : '') +\n        (info.hasPassword ? '' : ' · немає пароля') +\n        (info.hasCompanyKey ? '' : ' · немає company-key');\n}\n\nfunction setEssStatus(text)\n{\n  document.getElementById('essStatus').textContent = text;\n}\n\nasync function sha1Hex(text)\n{\n  const buf =\n    await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));\n\n  return [...new Uint8Array(buf)]\n    .map(b => b.toString(16).padStart(2, '0'))\n    .join('');\n}\n\nasync function saveEssCreds()\n{\n  const password = document.getElementById('essPassword').value;\n\n  const update = {\n    user: document.getElementById('essUser').value,\n    pwdSha1: password ? await sha1Hex(password) : '',\n    companyKey: document.getElementById('essCompanyKey').value,\n    url: document.getElementById('essUrl').value\n  };\n\n  try\n  {\n    renderEssInfo(await call('serverSaveSmartEssCreds', update));\n\n    ['essUser', 'essPassword', 'essCompanyKey', 'essUrl']\n      .forEach(id => document.getElementById(id).value = '');\n\n    setEssStatus('Збережено');\n  }\n  catch (err)\n  {\n    console.error(err);\n    setEssStatus('Помилка: ' + (err.message || err));\n  }\n}\n\nasync function deleteEssCreds()\n{\n  if (!confirm('Видалити облікові дані SmartESS?'))\n    return;\n\n  try\n  {\n    renderEssInfo(await call('serverDeleteSmartEssCreds'));\n    setEssStatus('Видалено');\n  }\n  catch (err)\n  {\n    console.error(err);\n    setEssStatus('Помилка');\n  }\n}\n\nasync function testEss()\n{\n  const panel = document.getElementById('essResult');\n\n  setEssStatus('Перевіряю...');\n  panel.style.display = 'none';\n\n  try\n  {\n    const r = await call('serverTestSmartEss');\n\n    if (!r.ok)\n    {\n      setEssStatus('Не вдалося: ' + r.error);\n      return;\n    }\n\n    const lines = [\n      'Інвертори (' + r.devices.length + '):',\n      ...r.devices.map(d =>\n        '• ' + d.alias +\n        (d.offsetH ? ' — годинник зсунуто на ' + (d.offsetH > 0 ? '+' : '') + d.offsetH + ' год, враховую' : ''))\n    ];\n\n    if (r.today)\n      lines.push('', 'Сьогодні: ' + r.today);\n\n    panel.textContent = lines.join('\\n');\n    panel.style.display = '';\n    setEssStatus('З\\'єднання є');\n  }\n  catch (err)\n  {\n    console.error(err);\n    setEssStatus('Помилка: ' + (err.message || err));\n  }\n}\n\ncall('serverGetSmartEssInfo')\n  .then(renderEssInfo)\n  .catch(err => console.error(err));\n</script>\n\n</body>\n</html>\n", "indexGoogle": "<!DOCTYPE html>\n<html lang=\"uk\" class=\"gas-app\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n  <meta charset=\"UTF-8\">\n  <title>Статус системи</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <base target=\"_top\">\n  <link rel=\"stylesheet\"\n        href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n  <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\"\n        href=\"https://cdn-icons-png.flaticon.com/512/1946/1946488.png\">\n\n  <style>\n    /* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n\n\n    html {\n      font-size: 16px;\n      -webkit-text-size-adjust: 100%;\n      text-size-adjust: 100%;\n    }\n\n    body {\n      background: #f5f5f5;\n      width: 100%;\n      max-width: 100%;\n      overflow-x: hidden;\n    }\n\n    h1 {\n      margin: 12px;\n      font-size: 1.4em;\n      text-align: center;\n      color: inherit;\n    }\n\n    /* ===== STATUS BAR ===== */\n.status-bar {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 14px;\n  align-items: center;\n  padding: 6px 10px;\n  background: #ffffff;\n  border-bottom: 1px solid #ddd;\n  font-size: 1.2em;\n}\n\n/* sensor item */\n.status-sensor {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: #009688;\n}\n\n.status-sensor.error {\n  color: #f44336;\n}\n\n.status-sensor.offline {\n  color: #9e9e9e;\n}\n\n.status-sensor.offline,\n.status-sensor.offline i,\n.status-sensor.offline span {\n    color: #999 !important;\n}\n\n    .status-icon {\n      color: #009688;\n      cursor: default;\n    }\n\n    .status-icon.error {\n      color: #f44336;\n    }\n\t\n.weather-title {\n  color: #009688;\n  font-weight: 600;\n}\n\n.weather-panel {\n  background: #ffffff;\n  margin: 10px;\n  padding: 10px;\n  border-radius: 8px;\n  box-shadow: 0 1px 3px rgba(0,0,0,0.08);\n}\n\t\n.weather-panel h2 i {\n  color: #009688;\n  margin-right: 4px;\n}\n\n.weather-panel h2 span {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-weight: normal;\n  font-size: 0.9em;\n  color: #555;\n}\n\n\n/* hourly forecast */\n.weather-hours {\n  display: flex;\n  gap: 8px;\n  overflow-x: auto;\n  padding-bottom: 6px;\n  scrollbar-width: thin;\n}\n\n/* scrollbar for webkit */\n.weather-hours::-webkit-scrollbar {\n  height: 6px;\n}\n.weather-hours::-webkit-scrollbar-thumb {\n  background: #ccc;\n  border-radius: 3px;\n}\n\n.weather-hour {\n  min-width: 46px;\n  flex-shrink: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 2px;\n  font-size: 0.75em;\n}\n\n\n\n.weather-hour img {\n  width: 28px;\n  height: 28px;\n}\n\n\n/* sensor values */\n.sensor-values {\n  display: flex;\n  gap: 20px;\n  font-size: 1.1em;\n}\n\n.sensor-values i {\n  color: #009688;\n  margin-right: 4px;\n}\n\n.control-section {\n  padding: 10px;\n}\n\n.control-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n\n\n.control-card {\n  background: #fff;\n  border-radius: 10px;\n  padding: 10px;\n  text-align: center;\n  box-shadow: 0 1px 4px rgba(0,0,0,.1);\n  cursor: pointer;\n  transition: transform .1s, box-shadow .1s;\n}\n\n.control-card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 3px 8px rgba(0,0,0,.15);\n}\n\n.control-card i {\n  font-size: 1.8em;\n  color: #009688;\n}\n\n.control-card.active i {\n  color: #4caf50;\n}\n\n.control-card.off i {\n  color: #9e9e9e;\n}\n\n.control-label {\n  margin-top: 6px;\n  font-size: .9em;\n}\n\n.control-sub {\n  font-size: .8em;\n  color: #666;\n  margin-top: 4px;\n}\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.4);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show {\n  display: flex;\n}\n\n.modal {\n  position: relative; \n  box-sizing: border-box;   \n  background: #fff;\n  border-radius: 10px;\n  padding: 16px;\n  width: 90%;\n  max-width: 320px;\n  text-align: center;\n}\n\n\n.modal h3 {\n  margin: 0 0 14px;\n  font-size: 1em;\n}\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n}\n\n.modal-actions button {\n  flex: 1;\n  padding: 8px;\n  font-size: .9em;\n  border-radius: 6px;\n  border: none;\n  cursor: pointer;\n}\n\n.btn-no {\n  background: #e0e0e0;\n}\n\n.btn-no:focus {\n  outline: 2px solid #009688;\n}\n\n.btn-yes {\n  background: #009688;\n  color: #fff;\n}\n\n.btn-settings {\n  width: 100%;\n  padding: 8px;\n  font-size: .85em;\n  border-radius: 6px;\n  border: none;\n  cursor: pointer;\n  background: #009688;\n  color: #fff;               /* ← головна правка */\n  margin-bottom: 10px;\n}\n\n.btn-settings:hover {\n  background: #00796b;\n}\n\n.btn-settings:active {\n  background: #00695c;\n}\n\n\n.btn-settings i {\n  margin-right: 6px;\n}\n\n.apps-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));\n  gap: 10px;\n}\n\n\n\n.app-footer {\n  position: sticky;\n  bottom: 0;\n  z-index: 50;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 10px;\n  padding: 6px 10px;\n  background: #ffffff;\n  border-top: 1px solid #ddd;\n  font-size: 0.8em;\n  flex-wrap: wrap;\n  \n}\n\n\n\n.footer-update-btn {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 6px 10px;\n  font-size: 0.85em;\n  border: none;\n  border-radius: 6px;\n  background: #009688;\n  color: #fff;\n  cursor: pointer;\n}\n\n.footer-update-btn i {\n  font-size: 0.9em;\n}\n\n.hidden {\n  display: none !important;\n}\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,0.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: 0.85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n.tooltip.hidden {\n  display: none;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n\n  background: none;\n  border: none;\n  font-size: 22px;\n  font-weight: bold;\n  cursor: pointer;\n\n  color: #667;\n}\n\n.modal-close:hover {\n  color: #000;\n}\n\n.app-card {\n  background: #fff;\n  border-radius: 10px;\n  padding: 10px;\n  box-shadow: 0 1px 4px rgba(0,0,0,.1);\n  border-left: 4px solid #009688;\n}\n\n.app-card.offline {\n  opacity: 0.6;\n  border-left-color: #9e9e9e;\n}\n\n.app-card.warn {\n  border-left-color: #ff9800;\n}\n\n.app-card.error {\n  border-left-color: #f44336;\n}\n\n.app-card-title {\n  display:flex;\n  align-items:center;\n  gap:8px;\n  font-weight:600;\n  margin-bottom:8px;\n  color:#333;\n}\n\n.app-card-title i {\n  color:#009688;\n}\n\n.app-meta {\n  display:grid;\n  grid-template-columns:repeat(2,minmax(0,1fr));\n  gap:6px;\n}\n\n.app-meta-item {\n  background:#f5f7fa;\n  border-radius:6px;\n  padding:6px;\n}\n\n.app-meta-name {\n  font-size:.75em;\n  color:#666;\n}\n\n.app-meta-value {\n  font-size:1em;\n  font-weight:600;\n}\n\n.ud-setting {\n  margin-bottom: 12px;\n  text-align: left;\n}\n\n.ud-setting label {\n  display:block;\n  margin-bottom:4px;\n  font-size:.9em;\n  font-weight:600;\n}\n\n.ud-setting input {\n  width:100%;\n  box-sizing:border-box;\n}\n#appsGrid .app-card {\n  height: fit-content;\n}\n.app-meta-item.clickable {\n  cursor:pointer;\n  transition:background .15s;\n  border-radius:8px;\n}\n\n.app-meta-item.clickable:hover {\n  background:#f3f4f6;\n}\n/* Базовий стиль для великих екранів */\n.apps-section {\n  margin: 12px;\n  width: auto;\n}\n\n.apps-section h2 {\n  margin-bottom: 8px;\n  color: #009688;\n  font-size: 1.1em;\n}\n\n/* Перетворюємо контейнер на Flexbox */\nhtml body #appsGrid.apps-grid {\n  display: flex !important;\n  flex-wrap: wrap !important;\n  gap: 10px !important;\n  width: 100% !important;\n  box-sizing: border-box !important;\n}\n\n/* НАЛАШТУВАННЯ КАРТОК:\n   160px — це мінімальна ширина однієї картки.\n   calc(50% - 5px) — це ідеальна ширина для 2 карток в ряд.\n   Браузер автоматично обере 50% на телефоні, бо екран вузький, \n   і скине до 25% на комп'ютері, бо там екран широкий. */\nhtml body #appsGrid.apps-grid .app-card {\n  display: block !important;\n  flex: 1 1 calc(50% - 5px) !important;\n  box-sizing: border-box !important;\n  min-width: 150px !important; /* Не дає ставати 3 чи 4 карткам на мобільному */\n  max-width: 100% !important;\n}\n\n/* Спеціальне правило для великих екранів (моніторів комп'ютерів) */\n@media screen and (min-width: 1000px) {\n  html body #appsGrid.apps-grid .app-card {\n    flex: 1 1 calc(25% - 10px) !important; /* 4 картки в ряд на ПК */\n    max-width: calc(25% - 10px) !important;\n  }\n}\n\n\n\n.app-card.disabled {\n  opacity: 0.5;\n  border-left-color: #cfcfcf;\n  background: #f3f3f3;\n}\n\n.app-card.disabled .app-card-title i {\n  color: #b0b0b0;\n}\n\n.app-card.disabled .app-meta-item {\n  background: #ececec;\n}\n.controller-badge\n{\n    margin-top: 8px;\n\n    font-size: 11px;\n\n    color: #666;\n\n    text-align: right;\n}\n\n.footer-info {\n  display: flex;\n  flex-direction: column;\n  line-height: 1.2;\n  color: #555;\n}\n\n.app-footer > div {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  width: 100%;\n  box-sizing: border-box;\n}\n\n.footer-controller {\n  flex: 1 1 100%;\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.footer-controller select {\n  width: 100%;\n  max-width: 100%;\n  box-sizing: border-box;\n  font-size: 16px;\n}\n@media (max-width: 600px) {\n  .app-footer {\n    flex-direction: column;\n    align-items: stretch;\n  }\n\n}\n\n/* кнопки футера на телефоні (клас ставить fixMobileScale) — під палець:\n   рівна ширина, не менше 44 px. rem — бо fixMobileScale масштабує шрифт\n   кореня під ширину макета */\n.gas-mobile .footer-update-btn {\n  flex: 1 1 0;\n  justify-content: center;\n  min-height: 2.75rem;\n  font-size: 1.25rem;\n}\n\n.gas-mobile .footer-update-btn i {\n  font-size: 1em;\n}\n\n\n  </style>\n  <script>\n    (function () {\n      var isGas = /script\\.google\\.com|googleusercontent\\.com/i.test(location.hostname);\n      if (!isGas) return;\n\n      document.documentElement.classList.add('gas-app');\n\n      function fixMobileScale() {\n        var visualWidth = window.visualViewport\n          ? window.visualViewport.width\n          : window.innerWidth;\n        if (!visualWidth) return;\n\n        var screenWidth = window.screen && window.screen.width\n          ? window.screen.width\n          : visualWidth;\n        var layoutWidth = document.documentElement.clientWidth || visualWidth;\n\n        var meta = document.querySelector('meta[name=\"viewport\"]');\n        if (!meta) {\n          meta = document.createElement('meta');\n          meta.name = 'viewport';\n          document.head.appendChild(meta);\n        }\n        meta.content = 'width=device-width, initial-scale=1, maximum-scale=1';\n\n        var mobileWidth = Math.min(visualWidth, screenWidth);\n\n        // ширина макета в iframe Apps Script буває більшою за екран, тож\n        // @media (max-width) на телефоні може не спрацювати — клас надійніший\n        document.documentElement.classList.toggle('gas-mobile', mobileWidth <= 768);\n\n        if (mobileWidth <= 768) {\n          var compensate = layoutWidth / mobileWidth;\n          if (!isFinite(compensate) || compensate < 1) compensate = 1;\n          if (compensate > 1.8) compensate = 1.8;\n\n          var px = 16 * compensate;\n          document.documentElement.style.fontSize = px + 'px';\n          if (document.body) {\n            document.body.style.fontSize = px + 'px';\n          }\n        } else {\n          document.documentElement.style.fontSize = '16px';\n          if (document.body) {\n            document.body.style.fontSize = '16px';\n          }\n        }\n      }\n\n      fixMobileScale();\n      document.addEventListener('DOMContentLoaded', fixMobileScale);\n      window.addEventListener('resize', fixMobileScale);\n      window.addEventListener('orientationchange', function () {\n        setTimeout(fixMobileScale, 100);\n      });\n      if (window.visualViewport) {\n        window.visualViewport.addEventListener('resize', fixMobileScale);\n      }\n    })();\n  </script>\n  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n  <script src=\"https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns\"></script>\n</head>\n\n<body>\n\n<h1 id=\"pageTitle\">Поточний стан</h1>\n<div class=\"status-bar\" id=\"statusBar\"></div>\n<div id=\"tooltip\" class=\"tooltip hidden\"></div>\t\n<!-- ===== WEATHER PANEL ===== -->\n<div class=\"weather-panel\">\n  <h2 id=\"weatherTitle\">Погода</h2>\n  <div class=\"weather-hours\" id=\"weatherHours\"></div>\n</div>\n<div class=\"info-panel\" id=\"infoPanel\"></div>\n<section class=\"apps-section\">\n  <h2>Застосунки</h2>\n  <div class=\"apps-grid\" id=\"appsGrid\"></div>\n</section>\n\n<div class=\"modal-backdrop\" id=\"appModal\">\n\n  <div class=\"modal\">\n\n    <button class=\"modal-close\"\n            onclick=\"closeAppModal()\">✕</button>\n\n    <h3 id=\"appModalTitle\"></h3>\n\n    <div id=\"appModalUserDefined\"></div>\n\n    <div style=\"height:14px\"></div>\n\n    <div class=\"modal-actions\">\n  <button class=\"btn-settings\"\n          id=\"appModalSettings\">\n\n    <i class=\"fas fa-gear\"></i>\n    Налаштування\n\n  </button>\n</div>\n\n    <div style=\"height:12px\"></div>\n\n    <div class=\"modal-actions\"\n         id=\"appModalControls\">\n\n      <button class=\"btn-yes\"\n              id=\"appModalOn\">\n        Вкл\n      </button>\n\n      <button class=\"btn-no\"\n              id=\"appModalOff\">\n        Відкл\n      </button>\n\n    </div>\n\n  </div>\n</div>\n<footer class=\"app-footer\">\n\n  <div style=\"display:flex; gap:8px;\">\n\t<div class=\"footer-update-btn\" onclick=\"goToSettings()\" title=\"Налаштування\">\n\t<i class=\"fas fa-gear\"></i>\n\t<span></span>\n\t</div>\n\n\t<button class=\"footer-update-btn\" onclick=\"goToScheduler()\" title=\"Планувальник\">\n\t<i class=\"fas fa-clock\"></i>\n\t<!-- ===== Планувальник ===== -->\n\t</button>\n\n\t<button class=\"footer-update-btn\" onclick=\"goToStore()\" title=\"Магазин застосунків\">\n\t<i class=\"fas fa-store\"></i>\n\t<!-- ===== Магазин застосунків ===== -->\n\t</button>\n\n\t<button class=\"footer-update-btn\" onclick=\"goToAssistant()\" title=\"Помічник: доступ\">\n\t<i class=\"fas fa-comments\"></i>\n\t</button>\n\n  <div class=\"footer-controller\">\n    <label for=\"controllerSelect\">Оберіть контролер:</label>\n    <select id=\"controllerSelect\">\n      <option value=\"\">Завантаження списку...</option>\n    </select>\n  </div>\n\t\n  </div>\n</footer>\n\n<script>\nlet stastus_bar = [];\nlet localTimeInfo = null;\n\nasync function loadStatusFromGAS()\n{\n  return new Promise((resolve, reject) => {\n\n    __gsr\n      .withSuccessHandler(resolve)\n      .withFailureHandler(reject)\n      .serverGetStatus();\n\n  });\n}\n\n\n\n\n\n\n\nfunction isMobile() {\n  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);\n}\n\nconst tooltip = document.getElementById('tooltip');\nlet tooltipTimer = null;\n\nfunction showTooltip(text) {\n  tooltip.textContent = text;\n  tooltip.classList.remove('hidden');\n\n  clearTimeout(tooltipTimer);\n  tooltipTimer = setTimeout(() => {\n    tooltip.classList.add('hidden');\n  }, 2500);\n}\n \nfunction renderStatusBar() {\n\n  const bar = document.getElementById('statusBar');\n  const appsGrid = document.getElementById('appsGrid');\n\n  bar.innerHTML = '';\n  appsGrid.innerHTML = '';\n\n  stastus_bar.forEach(item => {\n\n    // ===== CARD VIEW =====\nif (item.view === 'card') {\n\nconst groupEnabled =!item.group ||item.group.enabled !== false;\n\nif (!groupEnabled) {\n  return;\n}\n\n  const card = document.createElement('div');\n\n  let cls = 'app-card';\n\tif (item.enabled === false)\n  cls += ' disabled';\n  else if (item.online === false)\n    cls += ' offline';\n  else if (item.status === 'WARN')\n    cls += ' warn';\n  else if (item.status === 'ERROR')\n    cls += ' error';\n\n  card.className = cls;\n\nconst metaHtml = (item.meta || []).map(m => {\n\n  const clickable = m.key !== undefined && m.key !== null;\n\n  return `\n    <div class=\"app-meta-item ${clickable ? 'clickable' : ''}\"\n         ${clickable\n           ? `onclick=\"event.stopPropagation(); openChart(${m.key}, '${m.name}')\"`\n           : ''}>\n\n      <div class=\"app-meta-name\">${m.name}</div>\n\n      <div class=\"app-meta-value\">\n        ${m.val} ${m.units || ''}\n      </div>\n\n    </div>\n  `;\n}).join('');\n\n  card.innerHTML = `\n    <div class=\"app-card-title\">\n      <i class=\"fas ${item.icon || 'fa-table-cells'}\"></i>\n      <span>${item.label || 'Application'}</span>\n\t  \n    </div>\n\n    <div class=\"app-meta\">\n      ${metaHtml}\n    </div>\n  `;\n\n  card.onclick = () => openAppModal(item);\n\n  appsGrid.appendChild(card);\n\n  return;\n}\n \n    // ===== STATUS BAR =====\n\n    const el = document.createElement('div');\n    el.classList.add('status-sensor');\n\n    const isWarn = item.status === 'WARN';\n    const isOffline = item.online === false;\n\n    if (isOffline) {\n      el.classList.add('offline');\n    } else if (isWarn) {\n      el.classList.add('error');\n    }\n\n    if (!isMobile()) {\n      el.title = item.label || '';\n    } else {\n      el.onclick = (e) => {\n        e.stopPropagation();\n        showTooltip(item.label || '');\n      };\n    }\n\n    const hasIcon =\n      item.icon &&\n      item.icon.trim() !== '' &&\n      item.icon.startsWith('fa-');\n\n    if (!hasIcon)\n      return;\n\n    const view = item.view || 'icon';\n\tif (view === 'weather') return;\n    // ============================================\n    // VIEW: ALERT\n    // показуємо лише при WARN\n    // ============================================\n\n    if (view === 'alert') {\n\n      if (!isWarn)\n        return;\n\n      el.innerHTML = `\n        <i class=\"fas ${item.icon}\"></i>\n      `;\n\n      bar.appendChild(el);\n      return;\n    }\n\n    // ============================================\n    // VIEW: VALUE\n    // іконка + value\n    // ============================================\n\n    if (view === 'value') {\n\n      el.innerHTML = `\n        <i class=\"fas ${item.icon}\"></i>\n        <span>\n          ${item.value ?? '-'}\n          ${item.unit || ''}\n        </span>\n      `;\n\n      bar.appendChild(el);\n      return;\n    }\n\n    // ============================================\n    // VIEW: ICON\n    // лише іконка\n    // ============================================\n\n    el.innerHTML = `\n      <i class=\"fas ${item.icon}\"></i>\n    `;\n\n    bar.appendChild(el);\n  });\n}\nfunction openChart(key, label)\n{\n  const params = new URLSearchParams();\n\n  params.set(\"page\", \"chart\");\n  params.set(\"key\", key);\n  params.set(\"label\", label);\n  params.set(\"date\", \"today\");\n\n  navigateTop(APP_URL + \"?\" + params.toString());\n}\n\n\n/* ----- page title with date/time ----- */\nfunction updateTitle() {\n  if (!localTimeInfo || !localTimeInfo.iso) return;\n\n  document.getElementById('pageTitle').textContent =\n    `Поточний стан на ${localTimeInfo.iso}`;\n}\n\nlet WEATHER_API_KEY = \"\";\nlet LAT = 0;\nlet LON = 0;\n\nasync function loadWeather() {\n  try {\n    const url = 'https://api.weatherapi.com/v1/forecast.json' +\n            '?key=' + WEATHER_API_KEY +\n            '&q=' + LAT + ',' + LON +\n            '&days=2' +\n            '&aqi=no&alerts=no';\n\n    const res = await fetch(url);\n    const data = await res.json();\n\n    const now = new Date();\n    const allHours = [\n      ...data.forecast.forecastday[0].hour,\n      ...data.forecast.forecastday[1].hour\n    ];\n\n    // 24 години від поточної\n    const next24h = allHours\n      .filter(h => new Date(h.time) >= now)\n      .slice(0, 24);\n\n    const container = document.getElementById('weatherHours');\n    container.innerHTML = '';\n\n    next24h.forEach(h => {\n      const hour = document.createElement('div');\n      hour.className = 'weather-hour';\n\n      const time = h.time.split(' ')[1];\n\n      hour.title = `${time} — ${h.temp_c}°C`;\n\n      hour.innerHTML = `\n        <div>${time}</div>\n        <img src=\"https:${h.condition.icon}\" alt=\"\">\n        <div>${Math.round(h.temp_c)}°</div>\n      `;\n\n      container.appendChild(hour);\n    });\n\n  } catch (e) {\n    console.error('Weather load error', e);\n  }\n}\n\nfunction updateOutdoorSensor() {\n\n  const title = document.getElementById('weatherTitle');\n  if (!title) return;\n\n  let weatherItems = '';\n\n  stastus_bar\n    .filter(item => item.view === 'weather')\n    .forEach(item => {\n\n      const cls =\n        item.online === false\n          ? 'offline'\n          : item.status === 'WARN'\n            ? 'error'\n            : '';\n\n\t\n      weatherItems += `\n        <span class=\"status-sensor ${cls}\"\n              title=\"${item.label || ''}\" onclick=\"openWeatherChart(${item.key}, '${(item.label || '').replace(/'/g, \"\\\\'\")}')\">\n          <i class=\"fas ${item.icon || 'fa-circle'}\"></i>\n          <span>\n            ${Number(item.value).toFixed(1) ?? '--'}\n            ${item.unit || ''}\n          </span>\n        </span>\n      `;\n    });\n\n  let modeIcon = '';\n  let modeTitle = '';\n\n  if (localTimeInfo && typeof localTimeInfo.night === 'boolean') {\n    if (localTimeInfo.night) {\n      modeIcon = 'fa-moon';\n      modeTitle = 'Нічний режим';\n    } else {\n      modeIcon = 'fa-sun';\n      modeTitle = 'Денний режим';\n    }\n  }\n\n  title.innerHTML = `\n    <span class=\"weather-title\">Погода</span>\n\n    ${weatherItems}\n\n    ${modeIcon ? `\n    <span title=\"${modeTitle}\">\n      <i class=\"fas ${modeIcon}\"></i>\n    </span>` : ''}\n  `;\n}\n\nfunction openWeatherChart(key, label)\n{\n    const url = new URL('chart.html', window.location.href);\n\n    url.searchParams.set('key', key);\n    url.searchParams.set('label', label);\n    url.searchParams.set('date', 'today');\n\n    navigateTop(url.toString());\n}\n\n\n\nlet pendingApp = null;\n\n\n\nfunction openAppModal(app) {\n\n  pendingApp = app;\n\n  document.getElementById('appModalTitle')\n    .textContent = app.label || 'Application';\n\n  const container =\n    document.getElementById('appModalUserDefined');\n\n  container.innerHTML = '';\n\n  // ===== USER_DEFINED =====\n  (app.user_defined || []).forEach(setting => {\n\n    const row = document.createElement('div');\n\n    row.className = 'ud-setting';\n\n    row.innerHTML = `\n      <label>\n        ${setting.label || setting.name}\n      </label>\n\n      <input\n        type=\"number\"\n        step=\"any\"\n        data-setting=\"${setting.name}\"\n        value=\"${setting.value ?? ''}\"\n      >\n    `;\n\n    container.appendChild(row);\n  });\n\n  // ===== CONTROLS =====\n  const controls =\n    document.getElementById('appModalControls');\n\n  controls.style.display =\n    app.control ? 'flex' : 'none';\n\n  document\n    .getElementById('appModal')\n    .classList.add('show');\n}\n\nfunction closeAppModal() {\n\n  document\n    .getElementById('appModal')\n    .classList.remove('show');\n\n  pendingApp = null;\n}\n\ndocument.getElementById('appModalSettings').onclick =\n() => {\n\n  if (!pendingApp)\n    return;\n\n  // Хмарні картки (публіковані з магазину застосунків) несуть\n  // appId/instanceId — ведемо прямо в редагування цього інстансу.\n  // Локальні картки з пристрою такого не мають — для них лишається\n  // старий шлях (не займаємось ним тут, поза межами цього фіксу).\n  if (pendingApp.appId && pendingApp.instanceId) {\n\n    const controllerId =\n      pendingApp.realControllerId || pendingApp.controllerId;\n\n    navigateTop(\n      APP_URL + '?page=store' +\n      '&controllerId=' + encodeURIComponent(controllerId) +\n      '&openApp=' + encodeURIComponent(pendingApp.appId) +\n      '&openInstance=' + encodeURIComponent(pendingApp.instanceId)\n    );\n\n    return;\n  }\n\n  window.location.href =\n    `/application.html?app=${encodeURIComponent(pendingApp.id)}`;\n};\n\n\ndocument.getElementById('appModalOn').onclick =\nasync () => {\n\n  if (!pendingApp)  return;\n\n  // ===== SETTINGS =====\n  const settingsPayload = {\n    id: pendingApp.id\n  };\n\n  document\n    .querySelectorAll('#appModal [data-setting]')\n    .forEach(inp => {\n\n      const key = inp.dataset.setting;\n\n      let val = inp.value;\n\n      if (!isNaN(val))\n        val = parseFloat(val);\n\n      settingsPayload[key] = val;\n    });\n\n  try {\n\n    // ===== CONTROL =====\n    if (!pendingApp.control) return;\n\n    \n    \n  await  new Promise((resolve, reject) => {\n    settingsPayload.state=1; \n    __gsr\n      .withSuccessHandler(result => {\n       resolve(result);\n        \n      })\n      .withFailureHandler(err => {\n        \n        reject(err);\n        \n      })\n      \n      .serverqueueControl(pendingApp.realControllerId || pendingApp.controllerId, pendingApp.control, settingsPayload);\n\n\n  });\n\n   showTooltip('Команда включення відправлена в чергу');\n\n    closeAppModal();\n\n    loadStatusBar();\n\n  } catch(e) {\n\n    console.error(e);\n\n    showTooltip('Помилка відправлення команди');\n  }\n};\n\ndocument.getElementById('appModalOff').onclick =\nasync () => {\n\n  if (!pendingApp?.control)  return;\n   const settingsPayload = {\n    id: pendingApp.id\n  };\n\n  try {\n\n   await  new Promise((resolve, reject) => {\n    settingsPayload.state=0; \n    __gsr\n      .withSuccessHandler(result => {\n       resolve(result);\n        \n      })\n      .withFailureHandler(err => {\n        \n        reject(err);\n        \n      })\n      \n      .serverqueueControl(pendingApp.realControllerId || pendingApp.controllerId, pendingApp.control, settingsPayload);\n\n\n  });\n\n    showTooltip('Команда відключення відправлена в чергу');\n\n  } catch(e) {\n\n    console.error(e);\n\n    showTooltip('Помилка відправлення команди');\n  }\n\n  closeAppModal();\n};\n\ndocument.getElementById('appModal')\n  .addEventListener('click', e => {\n\n    if (e.target.id === 'appModal')\n      closeAppModal();\n  });\n\nconst APP_URL = <?!= JSON.stringify(APP_URL) ?>;\n\n// Apps Script рендерить сторінку у вкладеному iframe\n// (userCodeAppPanel) — window.location.href навігує лише цей\n// iframe і зовні виглядає так, ніби клік нічого не робить.\n// top.location.href навігує весь браузерний таб.\nfunction navigateTop(url) {\n  try {\n    top.location.href = url;\n  } catch (e) {\n    window.location.href = url;\n  }\n}\n\nfunction goToScheduler() {\n const controllerId =\n    document.getElementById(\n      'controllerSelect'\n    ).value;\n\n  if (!controllerId)\n  {\n    showTooltip('Оберіть контролер');\n    return;\n  }\n\n  navigateTop(\n    APP_URL + '?page=scheduler' +\n    '&controllerId=' +\n    encodeURIComponent(\n      controllerId\n    )\n  );\n}\n\nfunction goToSettings()\n{\n  const controllerId =\n    document.getElementById(\n      'controllerSelect'\n    ).value;\n\n  if (!controllerId)\n  {\n    showTooltip('Оберіть контролер');\n    return;\n  }\n\n  navigateTop(\n    APP_URL +\n    '?page=settings' +\n    '&controllerId=' +\n    encodeURIComponent(\n      controllerId\n    )\n  );\n}\n\nfunction goToAssistant()\n{\n  navigateTop(APP_URL + '?page=assistant');\n}\n\nfunction goToStore()\n{\n  const controllerId =\n    document.getElementById(\n      'controllerSelect'\n    ).value;\n\n  if (!controllerId)\n  {\n    showTooltip('Оберіть контролер');\n    return;\n  }\n\n  navigateTop(\n    APP_URL +\n    '?page=store' +\n    '&controllerId=' +\n    encodeURIComponent(\n      controllerId\n    )\n  );\n}\n\n\nasync function loadStatusBar()\n{\n  try\n  {\n    const controllers =\n      await loadStatusFromGAS();\n\n    localTimeInfo = null;\n\n    stastus_bar = [];\n\n    controllers.forEach(controller => {\n           if (\n        !localTimeInfo &&\n        controller.localtime\n      )\n      {\n        localTimeInfo =\n          controller.localtime;\n      }\n\n\n      (controller.status || []).forEach(item => {\n\n        item.controllerId =\n          controller.controllerId;\n\n        item.fwVersion =\n          controller.fwVersion;\n\n        stastus_bar.push(item);\n      });\n\n    });\n\n    renderStatusBar();\n    updateTitle();\n    updateOutdoorSensor();\n  }\n  catch(e)\n  {\n    console.error(e);\n  }\n}\n\nasync function GetWeatherConfig()\n{\n  return new Promise((resolve, reject) => {\n\n    __gsr\n      .withSuccessHandler(resolve)\n      .withFailureHandler(reject)\n      .serverGetWeatherConfig();\n\n  });\n}\n// Функція для завантаження контролерів з сервера та заповнення списку <select>\nfunction loadControllers() {\n  __gsr\n    .withSuccessHandler(controllers => {\n      const select = document.getElementById('controllerSelect');\n      select.innerHTML = ''; // Очищаємо початковий текст\n\n      if (controllers.length === 0) {\n        select.innerHTML = '<option value=\"\">Немає доступних контролерів</option>';\n        return;\n      }\n\n      controllers.forEach(c => {\n        const option = document.createElement('option');\n        option.value = c.id;\n        option.textContent = `${c.name} (v${c.fwVersion})`;\n        select.appendChild(option);\n      });\n    })\n    .withFailureHandler(err => {\n      console.error(\"Помилка завантаження контролерів:\", err);\n      document.getElementById('controllerSelect').innerHTML = '<option value=\"\">Помилка завантаження</option>';\n    })\n    .serverGetControllers(); \n   \n}\n\n// Викликаємо завантаження списку відразу після завантаження сторінки\ndocument.addEventListener('DOMContentLoaded', loadControllers);\n\nasync function init()\n{  \nconst cfg =  await GetWeatherConfig();\n\nif (cfg.error)\n{\n  console.error(cfg.error);\n  return;\n}\n\nLAT =  cfg.lat;\n\nLON =  cfg.lon;\n\nWEATHER_API_KEY = cfg.weatherToken;\n\n  await loadWeather();\n\n  await loadStatusBar();\n\n  setInterval(\n    loadStatusBar,\n    10000\n  );\n}\n\n\n\ninit();\n\n</script>\n\n</body>\n</html>\n", "schedulerGoogle": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Планувальник</title>\n\n<link rel=\"stylesheet\"\n href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\"/>\n\n<style>\n  /* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n\n.toolbar {\n  display: flex;\n  justify-content: flex-start;\n  margin-bottom: 12px;\n}\n\n/* modal-actions override — sticky bottom with divider */\n.modal-actions {\n  position: sticky;\n  bottom: 0;\n  background: #fff;\n  padding-top: 10px;\n  border-top: 1px solid #eee;\n}\n\n.days-grid {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 6px;\n}\n\n.day-btn {\n  padding: 8px;\n  border-radius: 8px;\n  border: 1px solid #ccc;\n  text-align: center;\n  cursor: pointer;\n  background: #fff;\n  font-family: inherit;\n  font-size: .9em;\n}\n\n.day-btn.active {\n  background: #009688;\n  color: #fff;\n  border-color: #009688;\n}\n\n.duration-row {\n  display: flex;\n  gap: 8px;\n}\n\n.duration-row > div { flex: 1; }\n\n.schedule-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: flex-start;\n}\n\n.schedule-card {\n  background: #fff;\n  border-radius: 10px;\n  padding: 10px 12px;\n  border-left: 4px solid #009688;\n  box-shadow: 0 1px 3px rgba(0,0,0,.08);\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font-size: .9em;\n  width: 280px;\n  flex: 0 0 280px;\n}\n\n.schedule-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.schedule-title {\n  font-weight: 600;\n  flex: 1;\n}\n\n.schedule-row {\n  font-size: .88em;\n  color: #555;\n}\n\n.schedule-actions {\n  display: flex;\n  gap: 6px;\n  margin-top: 4px;\n}\n\n.schedule-actions button {\n  padding: 4px 8px;\n  font-size: .8em;\n}\n\n@media (max-height: 700px) {\n  .modal { max-height: 95vh; }\n}\n\n</style>\n</head>\n<body>\n\n<header>\n  <button class=\"header-back\" onclick=\"history.back()\">\n    <i class=\"fas fa-arrow-left\"></i>\n  </button>\n  <i class=\"fas fa-calendar-days\"></i>\n  Планувальник\n</header>\n\n<div class=\"container\">\n\n  <div class=\"toolbar\">\n    <button class=\"btn btn-primary\" onclick=\"openEditor()\">\n      <i class=\"fas fa-plus\"></i>\n      Додати подію\n    </button>\n  </div>\n\n  <div id=\"scheduleList\" class=\"schedule-list\"></div>\n\n</div>\n\n<div id=\"editorModal\" class=\"modal-backdrop\">\n  <div class=\"modal\">\n\n    <h3 id=\"editorTitle\">Нова подія</h3>\n\n    <div class=\"field\">\n      <label>Назва події</label>\n      <input id=\"eventName\" type=\"text\" placeholder=\"Наприклад: Полив городу\">\n    </div>\n\n  <div class=\"field\">\n  <label style=\"display:flex;align-items:center;gap:8px;\">\n    <input id=\"eventEnabled\" type=\"checkbox\" checked>\n    Подія активна\n  </label>\n</div>\n\n    <div class=\"field\">\n      <label>Контрол</label>\n      <select id=\"eventControl\"></select>\n    </div>\n\n    <div class=\"field\">\n      <label>Дія при старті</label>\n      <select id=\"eventStartAction\">\n        <option value=\"1\">Включити</option>\n        <option value=\"0\">Виключити</option>\n      </select>\n    </div>\n\n    <div class=\"field\">\n      <label>Дія при завершенні</label>\n      <select id=\"eventEndAction\">\n        <option value=\"0\">Виключити</option>\n        <option value=\"1\">Включити</option>\n      </select>\n    </div>\n\n    <div class=\"field\">\n      <label>Час початку</label>\n      <input id=\"startTime\" type=\"time\">\n    </div>\n\n    <div class=\"field\">\n      <label>Режим завершення</label>\n      <select id=\"timeMode\" onchange=\"updateTimeMode()\">\n        <option value=\"end\">Час завершення</option>\n        <option value=\"duration\">Тривалість</option>\n      </select>\n    </div>\n\n    <div id=\"endTimeBlock\" class=\"field\">\n      <label>Час завершення</label>\n      <input id=\"endTime\" type=\"time\">\n    </div>\n\n    <div id=\"durationBlock\" class=\"field\" style=\"display:none\">\n      <label>Тривалість</label>\n\n      <div class=\"duration-row\">\n        <div>\n          <input id=\"durationHours\" type=\"number\" min=\"0\" placeholder=\"Год\">\n        </div>\n\n        <div>\n          <input id=\"durationMinutes\" type=\"number\" min=\"0\" max=\"59\" placeholder=\"Хв\">\n        </div>\n      </div>\n    </div>\n\n    <div class=\"field\">\n      <label>Періодичність</label>\n\n      <select id=\"repeatMode\" onchange=\"updateRepeatMode()\">\n        <option value=\"daily\">Кожен день</option>\n        <option value=\"custom\">Вибрані дні</option>\n      </select>\n    </div>\n\n    <div id=\"daysBlock\" class=\"field\" style=\"display:none\">\n      <label>Дні тижня</label>\n\n      <div class=\"days-grid\">\n        <div class=\"day-btn\" data-day=\"1\">Пн</div>\n        <div class=\"day-btn\" data-day=\"2\">Вт</div>\n        <div class=\"day-btn\" data-day=\"3\">Ср</div>\n        <div class=\"day-btn\" data-day=\"4\">Чт</div>\n        <div class=\"day-btn\" data-day=\"5\">Пт</div>\n        <div class=\"day-btn\" data-day=\"6\">Сб</div>\n        <div class=\"day-btn\" data-day=\"0\">Нд</div>\n      </div>\n    </div>\n\n    <div class=\"modal-actions\">\n      <button class=\"btn btn-secondary\" onclick=\"closeEditor()\">\n        Скасувати\n      </button>\n\n      <button class=\"btn btn-primary\" onclick=\"saveEvent()\">\n        Зберегти\n      </button>\n    </div>\n\n  </div>\n</div>\n\n<div id=\"confirmDeleteModal\" class=\"modal-backdrop\">\n  <div class=\"modal\" style=\"max-width:320px;\">\n\n    <h3>\n      <i class=\"fas fa-trash\"></i>\n      Видалення\n    </h3>\n\n    <div style=\"margin-bottom:16px;\">\n      Видалити подію?\n    </div>\n\n    <div class=\"modal-actions\">\n      <button\n        class=\"btn btn-secondary\"\n        onclick=\"closeDeleteModal()\">\n\n        Скасувати\n      </button>\n\n      <button\n        class=\"btn btn-danger\"\n        onclick=\"confirmDeleteEvent()\">\n\n        Видалити\n      </button>\n    </div>\n\n  </div>\n</div>\n\n<script>\n\nconst CONTROLLER_ID =\n  <?!= JSON.stringify(controllerId) ?>;\n\nlet schedules = [];\nlet controls = [];\nlet editIndex = -1;\nlet pendingDeleteIndex = -1;\n\nfunction renderSchedules() {\n\n  const list = document.getElementById('scheduleList');\n  list.innerHTML = '';\n\n  schedules.forEach((ev, index) => {\n\n    const card = document.createElement('div');\n    card.className = 'schedule-card';\n\n    const daysText =\n      ev.repeat === 'daily'\n      ? 'Кожен день'\n      : formatDays(ev.days || []);\n\n    const endText =\n      ev.timeMode === 'duration'\n      ? `${ev.durationMinutes} хв`\n      : ev.endTime;\n\nconst enabledBadge = ev.enabled !== false\n  ? '<span style=\"color:#2e7d32\"><i class=\"fas fa-check-circle\"></i> Активна</span>'\n  : '<span style=\"color:#999\"><i class=\"fas fa-pause-circle\"></i> Вимкнена</span>';\n\n    card.innerHTML = `\n    <div class=\"schedule-row\">\n    ${enabledBadge}\n  </div>\n\n<div class=\"schedule-header\">\n\n  <div class=\"schedule-title\">\n    ${ev.name}\n  </div>\n\n  <label class=\"switch\">\n    <input\n      type=\"checkbox\"\n      ${ev.enabled !== false ? 'checked' : ''}\n      onchange=\"toggleEventEnabled(${index}, this.checked)\"\n    >\n    <span class=\"slider\"></span>\n  </label>\n\n</div>\n\n      <div class=\"schedule-row\">\n        <i class=\"fas fa-clock\"></i>\n        ${ev.startTime} → ${endText}\n      </div>\n\n      <div class=\"schedule-row\">\n        <i class=\"fas fa-repeat\"></i>\n        ${daysText}\n      </div>\n\n      <div class=\"schedule-row\">\n        <i class=\"fas fa-power-off\"></i>\n        ${ev.controlLabel}\n      </div>\n\n      <div class=\"schedule-actions\">\n\n        <button class=\"btn btn-primary\"\n          onclick=\"editEvent(${index})\">\n          <i class=\"fas fa-pen\"></i>\n        </button>\n\n        <button class=\"btn btn-danger\"\n          onclick=\"deleteEvent(${index})\">\n          <i class=\"fas fa-trash\"></i>\n        </button>\n\n      </div>\n    `;\n\n     // ===== DISABLED STYLE =====\n    if (ev.enabled === false) {\n\n      card.style.opacity = '0.55';\n      card.style.filter = 'grayscale(0.15)';\n    }\n\n    list.appendChild(card);\n  });\n\n}\n\nfunction openEditor() {\n\n  editIndex = -1;\n\n  document.getElementById('editorTitle').textContent =\n    'Нова подія';\n\n  document.getElementById('eventEnabled').checked = true;\n  document.getElementById('eventName').value = '';\n  document.getElementById('startTime').value = '08:00';\n  document.getElementById('endTime').value = '09:00';\n\n  document.getElementById('editorModal')\n    .classList.add('show');\n}\n\nfunction closeEditor() {\n  document.getElementById('editorModal')\n    .classList.remove('show');\n}\n\nfunction updateRepeatMode() {\n\n  const mode = document.getElementById('repeatMode').value;\n\n  document.getElementById('daysBlock').style.display =\n    mode === 'custom' ? 'block' : 'none';\n}\n\nfunction updateTimeMode() {\n\n  const mode = document.getElementById('timeMode').value;\n\n  document.getElementById('endTimeBlock').style.display =\n    mode === 'end' ? 'block' : 'none';\n\n  document.getElementById('durationBlock').style.display =\n    mode === 'duration' ? 'block' : 'none';\n}\n\nfunction getSelectedDays() {\n\n  return [...document.querySelectorAll('.day-btn.active')]\n    .map(el => Number(el.dataset.day));\n}\n\nasync function saveEvent() {\n\n  const controlKey = Number(\n    document.getElementById('eventControl').value\n  );\n\n  const controlObj = controls.find(c => c.key == controlKey);\n\n  const event = {\n\n    id: editIndex >= 0\n      ? schedules[editIndex].id\n      : Date.now(),\n\n  enabled: document.getElementById('eventEnabled').checked,\n    name: document.getElementById('eventName').value,\n\n    controlKey,\n\n    controlLabel: controlObj?.label || '',\n\n    startAction: Number(\n      document.getElementById('eventStartAction').value\n    ),\n\n    endAction: Number(\n      document.getElementById('eventEndAction').value\n    ),\n\n    startTime:\n      document.getElementById('startTime').value,\n\n    timeMode:\n      document.getElementById('timeMode').value,\n\n    endTime:\n      document.getElementById('endTime').value,\n\n    durationMinutes:\n      Number(document.getElementById('durationHours').value || 0) * 60 +\n      Number(document.getElementById('durationMinutes').value || 0),\n\n    repeat:\n      document.getElementById('repeatMode').value,\n\n    days: getSelectedDays()\n  };\n\n  if (editIndex >= 0)\n    schedules[editIndex] = event;\n  else\n    schedules.push(event);\n\n  await saveSchedulesToServer();\n\n  closeEditor();\n  renderSchedules();\n}\n\nfunction editEvent(index) {\n\n  const ev = schedules[index];\n\n  editIndex = index;\n\n  document.getElementById('eventEnabled').checked =\n   ev.enabled !== false;\n\n  document.getElementById('editorTitle').textContent =\n    'Редагування';\n\n  document.getElementById('eventName').value = ev.name;\n  document.getElementById('eventControl').value = ev.controlKey;\n  document.getElementById('eventStartAction').value = ev.startAction;\n  document.getElementById('eventEndAction').value = ev.endAction;\n  document.getElementById('startTime').value = ev.startTime;\n  document.getElementById('timeMode').value = ev.timeMode;\n  document.getElementById('endTime').value = ev.endTime || '00:00';\n\n  document.getElementById('durationHours').value =\n    Math.floor((ev.durationMinutes || 0) / 60);\n\n  document.getElementById('durationMinutes').value =\n    (ev.durationMinutes || 0) % 60;\n\n  document.getElementById('repeatMode').value = ev.repeat;\n\n  document.querySelectorAll('.day-btn')\n    .forEach(btn => btn.classList.remove('active'));\n\n  (ev.days || []).forEach(day => {\n\n    const btn = document.querySelector(\n      `.day-btn[data-day=\"${day}\"]`\n    );\n\n    if (btn)\n      btn.classList.add('active');\n  });\n\n  updateRepeatMode();\n  updateTimeMode();\n\n  document.getElementById('editorModal')\n    .classList.add('show');\n}\n\nfunction deleteEvent(index) {\n\n  pendingDeleteIndex = index;\n\n  document.getElementById('confirmDeleteModal')\n    .classList.add('show');\n}\n\nasync function toggleEventEnabled(index, enabled) {\n\n  schedules[index].enabled = enabled;\n\n  await saveSchedulesToServer();\n\n  renderSchedules();\n}\n\nfunction closeDeleteModal() {\n\n  document.getElementById('confirmDeleteModal')\n    .classList.remove('show');\n\n  pendingDeleteIndex = -1;\n}\n\nasync function confirmDeleteEvent() {\n\n  if (pendingDeleteIndex < 0)\n    return;\n\n  schedules.splice(pendingDeleteIndex, 1);\n\n  await saveSchedulesToServer();\n\n  renderSchedules();\n\n  closeDeleteModal();\n}\n\nasync function saveSchedulesToServer()\n{\n  return new Promise((resolve, reject) => {\n\n    __gsr\n      .withSuccessHandler(resolve)\n      .withFailureHandler(reject)\n      .serverqueueSaveScheduler(\n        CONTROLLER_ID,\n        schedules\n      );\n\n  });\n}\n\nfunction formatDays(days) {\n\n  const map = {\n    1:'Пн',\n    2:'Вт',\n    3:'Ср',\n    4:'Чт',\n    5:'Пт',\n    6:'Сб',\n    0:'Нд'\n  };\n\n  return days.map(d => map[d]).join(', ');\n}\n\ndocument.querySelectorAll('.day-btn')\n  .forEach(btn => {\n\n    btn.addEventListener('click', () => {\n      btn.classList.toggle('active');\n    });\n  });\n\nwindow.onclick = e => {\n\n  if (e.target.id === 'editorModal')\n    closeEditor();\n if (e.target.id === 'confirmDeleteModal')\n  closeDeleteModal();\n};\n\nasync function loadData()\n{\n  try\n  {\n    const data =\n      await new Promise((resolve, reject) => {\n\n        __gsr\n          .withSuccessHandler(resolve)\n          .withFailureHandler(reject)\n          .serverGetSchedulerData(\n            CONTROLLER_ID\n          );\n\n      });\n\n    controls =\n      data.controls || [];\n\n    schedules =\n      data.events || [];\n\n    fillControls();\n    renderSchedules();\n  }\n  catch(err)\n  {\n    console.error(err);\n\n    controls = [];\n    schedules = [];\n\n    renderSchedules();\n  }\n}\n\nfunction fillControls() {\n\n  const select =\n    document.getElementById('eventControl');\n\n  select.innerHTML = '';\n\n  controls.forEach(ctrl => {\n\n    const option =\n      document.createElement('option');\n\n    option.value =\n      ctrl.key;\n\n    option.textContent =\n      ctrl.label;\n\n    select.appendChild(option);\n\n  });\n\n}\nloadData();\n</script>\n\n</body>\n</html>\n", "settingsGoogle": "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n<script>\nwindow.__gsr = window.__gsr || (function () {\n  function mk(s, f, u) {\n    return new Proxy({}, { get: function (_, p) {\n      if (p === \"withSuccessHandler\") return function (h) { return mk(h, f, u); };\n      if (p === \"withFailureHandler\") return function (h) { return mk(s, h, u); };\n      if (p === \"withUserObject\")     return function (o) { return mk(s, f, o); };\n      return function () {\n        var r = google.script.run;\n        if (s) r = r.withSuccessHandler(s);\n        if (f) r = r.withFailureHandler(f);\n        if (u !== undefined) r = r.withUserObject(u);\n        r.api(String(p), Array.prototype.slice.call(arguments));\n      };\n    } });\n  }\n  return mk();\n})();\n</script>\n\n\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\"\n      content=\"width=device-width, initial-scale=1.0\">\n\n<title>Налаштування</title>\n<link rel=\"stylesheet\"\n      href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n\n<style>\n\n    /* ====================================================================\n   common.css — спільні стилі для всіх сторінок\n   ==================================================================== */\n\n*, *::before, *::after { box-sizing: border-box; }\n\n/* ===== BASE ===== */\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n  background: #f5f5f5;\n  color: #333;\n}\n\n/* ===== PAGE HEADER ===== */\n\nheader {\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  background: #009688;\n  color: #fff;\n  padding: 12px 16px;\n  font-size: 1.1em;\n  font-weight: 600;\n}\n\n.header-back {\n  background: none;\n  border: none;\n  color: #fff;\n  font-size: 1em;\n  cursor: pointer;\n  padding: 0;\n  width: auto;\n  display: flex;\n  align-items: center;\n  opacity: .85;\n}\n\n.header-back:hover { opacity: 1; }\n\n/* ===== CONTAINER ===== */\n\n.container {\n  padding: 12px;\n}\n\n.container-narrow {\n  padding: 12px;\n  max-width: 600px;\n  margin: 0 auto;\n}\n\n/* ===== CARD ===== */\n\n.card {\n  background: #fff;\n  border-radius: 12px;\n  padding: 16px;\n  box-shadow: 0 2px 6px rgba(0,0,0,.08);\n  margin-bottom: 12px;\n}\n\n.card h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n/* ===== BUTTONS ===== */\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 10px 14px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: .95em;\n  font-family: inherit;\n  transition: opacity .15s;\n  text-decoration: none;\n}\n\n.btn:hover    { opacity: .9; }\n.btn:active   { opacity: .8; }\n.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 1; }\n\n.btn-primary   { background: #009688; color: #fff; }\n.btn-danger    { background: #e53935; color: #fff; }\n.btn-secondary { background: #e0e0e0; color: #333; }\n.btn-full      { width: 100%; }\n\n/* ===== FORM FIELDS ===== */\n\n.field {\n  margin-bottom: 16px;\n}\n\n.field label {\n  display: block;\n  margin-bottom: 6px;\n  font-size: .9em;\n  font-weight: 600;\n  color: #444;\n}\n\ninput,\nselect {\n  width: 100%;\n  padding: 10px;\n  border: 1px solid #ccc;\n  border-radius: 8px;\n  box-sizing: border-box;\n  font-size: 15px;\n  font-family: inherit;\n  color: #333;\n  background: #fff;\n}\n\ninput:focus,\nselect:focus {\n  outline: 2px solid #009688;\n  border-color: #009688;\n}\n\n/* ===== TOGGLE SWITCH ===== */\n\n.switch {\n  position: relative;\n  display: inline-block;\n  width: 46px;\n  height: 24px;\n  flex-shrink: 0;\n}\n\n.switch input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  inset: 0;\n  background: #cfd8dc;\n  transition: .2s;\n  border-radius: 999px;\n}\n\n.slider::before {\n  position: absolute;\n  content: \"\";\n  height: 18px;\n  width: 18px;\n  left: 3px;\n  top: 3px;\n  background: #fff;\n  transition: .2s;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgba(0,0,0,.25);\n}\n\n.switch input:checked + .slider           { background: #009688; }\n.switch input:checked + .slider::before  { transform: translateX(22px); }\n\n/* ===== MODAL (show/hide via .show class) ===== */\n\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0,0,0,.45);\n  display: none;\n  align-items: center;\n  justify-content: center;\n  z-index: 200;\n}\n\n.modal-backdrop.show { display: flex; }\n\n.modal {\n  position: relative;\n  background: #fff;\n  border-radius: 12px;\n  padding: 20px;\n  width: 92%;\n  max-width: 420px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-sizing: border-box;\n  animation: modalIn .18s ease;\n}\n\n.modal h3 {\n  margin-top: 0;\n  color: #009688;\n}\n\n.modal-close {\n  position: absolute;\n  top: 8px;\n  right: 10px;\n  background: none;\n  border: none;\n  font-size: 20px;\n  cursor: pointer;\n  color: #667;\n  line-height: 1;\n  padding: 4px;\n  width: auto;\n}\n\n.modal-close:hover { color: #000; }\n\n.modal-actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 12px;\n}\n\n.modal-actions .btn { flex: 1; }\n\n@keyframes modalIn {\n  from { transform: translateY(12px); opacity: 0; }\n  to   { transform: translateY(0);    opacity: 1; }\n}\n\n/* ===== PIN INPUT ===== */\n\n.pin-wrapper {\n  position: relative;\n  margin: 10px 0;\n}\n\n.pin-wrapper input {\n  padding-right: 44px;\n}\n\n.pin-toggle {\n  position: absolute;\n  right: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  background: none;\n  border: none;\n  color: #777;\n  cursor: pointer;\n  font-size: 1.1em;\n  padding: 0;\n  width: auto;\n}\n\n.pin-toggle:hover { color: #009688; }\n\n/* ===== PROGRESS ===== */\n\n.progress {\n  height: 10px;\n  background: #e0e0e0;\n  border-radius: 6px;\n  overflow: hidden;\n  margin: 10px 0;\n}\n\n.progress-bar {\n  height: 100%;\n  width: 0%;\n  background: #009688;\n  transition: width .2s;\n}\n\n/* ===== TOOLTIP ===== */\n\n.tooltip {\n  position: fixed;\n  bottom: 70px;\n  left: 50%;\n  transform: translateX(-50%);\n  background: rgba(0,0,0,.85);\n  color: #fff;\n  padding: 8px 12px;\n  border-radius: 8px;\n  font-size: .85em;\n  max-width: 90%;\n  text-align: center;\n  z-index: 1000;\n  pointer-events: none;\n}\n\n/* ===== TOAST ===== */\n\n.toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%) translateY(20px);\n  background: #009688;\n  color: #fff;\n  padding: 12px 18px;\n  border-radius: 10px;\n  font-size: .95em;\n  opacity: 0;\n  pointer-events: none;\n  transition: all .4s ease;\n  z-index: 9999;\n}\n\n.toast.show {\n  opacity: 1;\n  transform: translateX(-50%) translateY(0);\n}\n\n.toast.error { background: #e53935; }\n\n/* ===== UTILITIES ===== */\n\n.hidden { display: none !important; }\n\n/* ===== RESPONSIVE ===== */\n\n@media (max-width: 600px) {\n  header { font-size: 1em; padding: 10px 14px; }\n  .container,\n  .container-narrow { padding: 8px; }\n}\n\n.container-narrow {\n  max-width: 600px;\n}\n\n.field label {\n  font-size: 1em;\n}\n\n.status {\n  margin-top: 12px;\n  color: #009688;\n  font-size: .9em;\n}\n\nbutton {\n  margin-top: 20px;\n  background: #009688;\n  color: #fff;\n  border: none;\n  padding: 12px 18px;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: 1em;\n}\n</style>\n\n</head>\n\n<body>\n\n<header>\n  <button class=\"header-back\" onclick=\"history.back()\">\n    <i class=\"fas fa-arrow-left\"></i>\n  </button>\n  <i class=\"fas fa-gear\"></i>\n  Налаштування\n</header>\n\n<div class=\"container container-narrow\">\n  <div class=\"card\">\n\n<div class=\"settings-container\">\n\n  <div class=\"setting-row\">\n    <label>Початок нічного режиму</label>\n    <input id=\"night_start\" type=\"number\" min=\"0\" max=\"23\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Початок денного режиму</label>\n    <input id=\"night_end\" type=\"number\" min=\"0\" max=\"23\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Широта</label>\n    <input id=\"lat\" type=\"number\" step=\"0.000001\">\n  </div>\n\n  <div class=\"setting-row\">\n    <label>Довгота</label>\n    <input id=\"lon\" type=\"number\" step=\"0.000001\">\n\n  </div>\n\n  <button onclick=\"saveSettings()\">\n    Зберегти\n  </button>\n\n</div>\n\n    <div class=\"status\" id=\"status\"></div>\n\n  </div>\n\n</div>\n\n<script>\n\nconst CONTROLLER_ID =\n  <?!= JSON.stringify(controllerId) ?>;\n\nfunction saveSettings()\n{\n  const settings =\n  {\n    night_start:\n      Number(document.getElementById(\"night_start\").value),\n\n    night_end:\n      Number(document.getElementById(\"night_end\").value),\n\n    lat:\n      Number(document.getElementById(\"lat\").value),\n\n    lon:\n      Number(document.getElementById(\"lon\").value)\n  };\n\n  return new Promise((resolve, reject) => {\n\n    __gsr\n      .withSuccessHandler(result => {\n\n        document.getElementById('status').textContent =\n          'Збережено в чергу';\n\n        resolve(result);\n      })\n      .withFailureHandler(err => {\n\n        document.getElementById('status').textContent =\n          'Помилка';\n\n        reject(err);\n      })\n      .serverqueueSaveSettings(\n        CONTROLLER_ID,\n        settings\n      );\n\n  });\n}\n\nasync function loadSettings()\n{\n  try\n  {\n    const cfg =\n      await new Promise((resolve, reject) =>\n      {\n        __gsr\n          .withSuccessHandler(resolve)\n          .withFailureHandler(reject)\n          .serverGetSettingsData(CONTROLLER_ID);\n      });\n\n    document.getElementById(\"night_start\").value =\n      cfg.night_start;\n\n    document.getElementById(\"night_end\").value =\n      cfg.night_end;\n\n    document.getElementById(\"lat\").value =\n      cfg.lat;\n\n    document.getElementById(\"lon\").value =\n      cfg.lon;\n  }\n  catch(err)\n  {\n    console.error(err);\n  }\n}\n\nloadSettings();\n</script>\n\n</body>\n</html>"};
+function bundleTemplate_(name) {
+  if (!(name in __HTML)) throw new Error('Немає сторінки ' + name);
+  return HtmlService.createTemplate(__HTML[name]);
+}
+
+// ===== version.js =====
+// Версія хмарної частини: її показує «Оновити» (збирач кладе версію й список змін у підписаний маніфест).
+// DOMOVYK_CHANGES — JSON-масив рядків: що нового в цій версії, для підтвердження оновлення.
+const DOMOVYK_VERSION = "1.1.1";
+const DOMOVYK_CHANGES = ["Сповіщення Telegram — у кілька чатів одразу (вибір у майстрі «Налаштувати»)"];
+
+
+// ===== appStore.js =====
+// ============================================================
+// Магазин застосунків: реєстр типів (каталог) + інстанси
+// налаштувань на контролер.
+//
+// Зберігається у властивостях цієї бібліотеки (cloudless), бо
+// PropertiesService застосунку, що викликає бібліотечну функцію,
+// тут недоступний — властивості завжди належать скрипту, який
+// їх реально читає/пише, а не тому, хто його покликав.
+//
+// Кожен застосунок магазину — окремий standalone Apps Script
+// проєкт (свій scriptId), що залежить від бібліотеки cloudless і
+// фізично лежить у папці Drive, яку повертає ensureAppsFolder().
+// Проєкт реєструє себе викликом registerApp() на початку свого
+// тіка, передаючи driveFileId: ScriptApp.getScriptId() (для
+// standalone-скрипта id проєкту збігається з id файлу на Drive).
+// ============================================================
+
+const APPS_FOLDER_PROPERTY    = "apps_folder_id";
+const APPS_CATALOG_PROPERTY   = "app_catalog";
+const APPS_INSTANCES_PROPERTY = "app_instances";
+const APPS_STATE_PROPERTY     = "app_state";
+const APPS_INSTANCE_STATE_PROPERTY = "app_instance_state";
+
+const APPS_FOLDER_NAME = "Cloudless Apps";
+
+// --------------------------------------------------
+// Допоміжне: JSON-властивість зі значенням за замовчуванням
+// --------------------------------------------------
+
+function loadJsonProperty_(key, fallback) {
+
+  const json =
+    PropertiesService
+      .getScriptProperties()
+      .getProperty(key);
+
+  if (!json)
+    return fallback;
+
+  try {
+    return JSON.parse(json);
+  } catch (e) {
+    console.error("loadJsonProperty_(" + key + "): " + e);
+    return fallback;
+  }
+}
+
+function saveJsonProperty_(key, value) {
+  PropertiesService
+    .getScriptProperties()
+    .setProperty(key, JSON.stringify(value));
+}
+
+// --------------------------------------------------
+// Папка на Google Drive для скриптів застосунків
+// --------------------------------------------------
+
+function ensureAppsFolder() {
+
+  const props = PropertiesService.getScriptProperties();
+
+  const existingId = props.getProperty(APPS_FOLDER_PROPERTY);
+
+  if (existingId) {
+    try {
+      const folder = DriveApp.getFolderById(existingId);
+
+      if (!folder.isTrashed())
+        return existingId;
+
+    } catch (e) {
+      // папку видалили або вона недоступна — створимо нову нижче
+    }
+  }
+
+  const folder = DriveApp.createFolder(APPS_FOLDER_NAME);
+
+  props.setProperty(APPS_FOLDER_PROPERTY, folder.getId());
+
+  return folder.getId();
+}
+
+function getAppsFolderUrl() {
+  return "https://drive.google.com/drive/folders/" + ensureAppsFolder();
+}
+
+// --------------------------------------------------
+// Каталог зареєстрованих застосунків
+// --------------------------------------------------
+
+function loadAppCatalog() {
+  return loadJsonProperty_(APPS_CATALOG_PROPERTY, {});
+}
+
+function saveAppCatalog(catalog) {
+  saveJsonProperty_(APPS_CATALOG_PROPERTY, catalog);
+}
+
+// Викликається кожним застосунком-проєктом на початку його тіка.
+// meta.driveFileId — зазвичай ScriptApp.getScriptId() застосунку,
+// що реєструється; для застосунків, вбудованих прямо в цю
+// бібліотеку (напр. енергоменеджер), driveFileId лишають
+// порожнім — їх ніщо не "прибирає" через pruneMissingApps().
+function registerApp(meta) {
+
+  if (!meta || !meta.id) {
+    throw new Error("registerApp: потрібен meta.id");
+  }
+
+  const catalog = loadAppCatalog();
+
+  const existing = catalog[meta.id] || {};
+
+  catalog[meta.id] = {
+    id:                 meta.id,
+    name:               meta.name || existing.name || meta.id,
+    icon:               meta.icon || existing.icon || "fa-puzzle-piece",
+    singleton:          meta.singleton !== undefined ? !!meta.singleton : !!existing.singleton,
+    hasCustomUI:        !!(meta.hasCustomUI !== undefined ? meta.hasCustomUI : existing.hasCustomUI),
+    customPage:         meta.customPage !== undefined ? meta.customPage : (existing.customPage || null),
+    settingsSchema:     meta.settingsSchema || existing.settingsSchema || [],
+    // Ім'я поля зі схеми, що містить control-ключ для ручного
+    // Увімк/Вимк прямо з картки магазину (напр. device_control,
+    // charger) — без нього картка показує лише форму налаштувань.
+    manualControlField: meta.manualControlField !== undefined ? meta.manualControlField : (existing.manualControlField || null),
+    // Попередження в UI про ризик подвійного керування тим самим
+    // реле локальним застосунком і цим хмарним автоматом.
+    conflictRisk:       !!(meta.conflictRisk !== undefined ? meta.conflictRisk : existing.conflictRisk),
+    // Чи показувати блок "текст алерта/нормалізації/ніч" у формі —
+    // за зразком application.html: не кожен тип локально має alert
+    // (напр. thermostat/device_control — ні, value_control — так).
+    hasAlert:           !!(meta.hasAlert !== undefined ? meta.hasAlert : existing.hasAlert),
+    alertDefaults:      meta.alertDefaults || existing.alertDefaults || {},
+    defaultView:        meta.defaultView || existing.defaultView || "icon",
+    driveFileId:        meta.driveFileId !== undefined ? meta.driveFileId : (existing.driveFileId || null),
+    registeredAt:       existing.registeredAt || new Date().toISOString(),
+    lastSeenAt:         new Date().toISOString()
+  };
+
+  saveAppCatalog(catalog);
+
+  // Автоматично кладемо файл застосунку в папку магазину — без
+  // цього кроку "наявність скрипта в папці" довелось би робити
+  // вручну перетягуванням у Drive UI щоразу після реєстрації.
+  if (meta.driveFileId) {
+    try {
+      ensureAppFileInFolder_(meta.driveFileId);
+      delete catalog[meta.id].driveMoveError;
+    } catch (e) {
+      console.error("registerApp: не вдалося перемістити файл у папку: " + e);
+      // Видно прямо в магазині (не лише в Stackdriver-логах), щоб
+      // не гадати наосліп, чому файл не переїхав у папку.
+      catalog[meta.id].driveMoveError = String(e);
+    }
+
+    saveAppCatalog(catalog);
+  }
+
+  return catalog[meta.id];
+}
+
+function ensureAppFileInFolder_(fileId) {
+
+  const folderId = ensureAppsFolder();
+  const folder = DriveApp.getFolderById(folderId);
+  const file = DriveApp.getFileById(fileId);
+
+  const parents = file.getParents();
+
+  while (parents.hasNext()) {
+    if (parents.next().getId() === folderId)
+      return; // вже там
+  }
+
+  // File.moveTo() — сучасний спосіб, коректно прибирає файл з усіх
+  // попередніх батьків одним викликом. Якщо з якоїсь причини
+  // недоступний у цьому рантаймі — відкат на класичний addFile/
+  // removeFile (може лишити файл із двома батьками замість
+  // переміщення, але хоч додасть його в папку магазину).
+  try {
+    file.moveTo(folder);
+  } catch (e) {
+    console.error("ensureAppFileInFolder_: moveTo не спрацював (" + e + "), відкат на addFile/removeFile");
+
+    const oldParents = file.getParents();
+
+    while (oldParents.hasNext()) {
+      oldParents.next().removeFile(file);
+    }
+
+    folder.addFile(file);
+  }
+}
+
+function unregisterApp(appId) {
+
+  const catalog = loadAppCatalog();
+
+  delete catalog[appId];
+
+  saveAppCatalog(catalog);
+}
+
+function isFilePresentInFolder_(fileId, folderId) {
+
+  try {
+
+    const file = DriveApp.getFileById(fileId);
+
+    if (file.isTrashed())
+      return false;
+
+    const parents = file.getParents();
+
+    while (parents.hasNext()) {
+      if (parents.next().getId() === folderId)
+        return true;
+    }
+
+    return false;
+
+  } catch (e) {
+    return false; // файл видалено остаточно
+  }
+}
+
+// Прибирає з каталогу застосунки, чий файл більше не лежить у
+// папці магазину (видалили або перемістили деінде на Drive).
+function pruneMissingApps() {
+
+  const catalog = loadAppCatalog();
+  const folderId = ensureAppsFolder();
+
+  let changed = false;
+
+  Object.keys(catalog).forEach(appId => {
+
+    const entry = catalog[appId];
+
+    if (!entry.driveFileId)
+      return; // вбудований застосунок — не прив'язаний до файлу
+
+    if (isFilePresentInFolder_(entry.driveFileId, folderId))
+      return;
+
+    delete catalog[appId];
+    changed = true;
+  });
+
+  if (changed)
+    saveAppCatalog(catalog);
+
+  return catalog;
+}
+
+// Каталог для UI магазину — з актуалізацією через pruneMissingApps().
+function listStoreApps() {
+
+  registerCustomAppType();
+
+  try {
+    return Object.values(pruneMissingApps());
+  } catch (e) {
+    console.error("listStoreApps: " + e);
+    return Object.values(loadAppCatalog());
+  }
+}
+
+// --------------------------------------------------
+// Усе для сторінки магазину одним викликом. Кожен google.script.run
+// коштує ~0,5–2 с, а сторінка робила ~14 послідовних викликів
+// (по одному на кожен застосунок) — тепер один.
+// Перевірка файлів на Drive (pruneMissingApps) і пошук папки — повільні,
+// тож їх результат кешується на годину: застосунки видаляють рідко,
+// а нові й так реєструються самі на своєму тіку.
+// --------------------------------------------------
+
+const STORE_CACHE_SECONDS = 3600;
+const STORE_PRUNED_CACHE_KEY = "store_pruned";
+const STORE_FOLDER_CACHE_KEY = "store_folder_url";
+
+function listStoreAppsCached_() {
+
+  const cache = CacheService.getScriptCache();
+
+  if (!cache.get(STORE_PRUNED_CACHE_KEY)) {
+    const apps = listStoreApps();
+    cache.put(STORE_PRUNED_CACHE_KEY, "1", STORE_CACHE_SECONDS);
+    return apps;
+  }
+
+  registerCustomAppType();
+
+  return Object.values(loadAppCatalog());
+}
+
+function getAppsFolderUrlCached_() {
+
+  const cache = CacheService.getScriptCache();
+
+  let url = cache.get(STORE_FOLDER_CACHE_KEY);
+
+  if (!url) {
+    try {
+      url = getAppsFolderUrl();
+      cache.put(STORE_FOLDER_CACHE_KEY, url, STORE_CACHE_SECONDS);
+    } catch (e) {
+      console.error("getAppsFolderUrlCached_: " + e);
+      url = "";
+    }
+  }
+
+  return url;
+}
+
+// Інстанси всіх застосунків контролера: { appId: [instance, …] } — одне читання
+function getAllAppInstancesForController(controllerId) {
+
+  const all = loadAllAppInstances();
+  const result = {};
+
+  Object.keys(all).forEach(appId => {
+    result[appId] = (all[appId] && all[appId][controllerId]) || [];
+  });
+
+  return result;
+}
+
+// Дані сторінки, що залежать від контролера
+function getStoreControllerData(controllerId) {
+
+  if (!controllerId)
+    return { values: [], controls: [], instances: {} };
+
+  return {
+    values: getValuesList(controllerId),
+    controls: getControlsListForEnergy(controllerId),
+    instances: getAllAppInstancesForController(controllerId)
+  };
+}
+
+// Перше відкриття сторінки: контролери, каталог, папка й дані контролера
+function getStoreBundle(controllerId) {
+
+  const controllers = getControllers();
+
+  const selected =
+    controllers.some(c => c.id === controllerId)
+      ? controllerId
+      : (controllers[0] ? controllers[0].id : "");
+
+  return Object.assign(
+    {
+      controllers: controllers,
+      controllerId: selected,
+      apps: listStoreAppsCached_(),
+      folderUrl: getAppsFolderUrlCached_()
+    },
+    getStoreControllerData(selected)
+  );
+}
+
+// --------------------------------------------------
+// "Конструктор додатків" — вбудований тип (як енергоменеджер,
+// без driveFileId), завжди присутній у магазині. Виконання коду
+// кожного інстансу робить окремий проєкт customAppRunner/ —
+// сюди він лише кладе результати через publishInstanceStatus.
+// --------------------------------------------------
+
+const CUSTOM_APP_ID = "custom_app";
+
+function registerCustomAppType() {
+  registerApp({
+    id: CUSTOM_APP_ID,
+    name: "Конструктор додатків",
+    icon: "fa-wand-magic-sparkles",
+    singleton: false,
+    hasCustomUI: false,
+    hasAlert: false,
+    defaultView: "icon",
+    conflictRisk: false,
+    settingsSchema: [
+      { name: "description", label: "Опис: що повинен робити додаток", kind: "textarea" },
+      { name: "code",        label: "Код (вставте відповідь AI)",       kind: "textarea" }
+    ]
+  });
+}
+
+// --------------------------------------------------
+// Інстанси налаштувань: appId -> controllerId -> [instance]
+//
+// Навіть застосунки-синглтони (один конфіг на контролер, напр.
+// енергоменеджер чи попередження про грозу) зберігаються як
+// масив з одним елементом id:"default" — єдина модель даних
+// для всього магазину, без розгалуження на два формати сховища.
+// --------------------------------------------------
+
+function loadAllAppInstances() {
+  return loadJsonProperty_(APPS_INSTANCES_PROPERTY, {});
+}
+
+function saveAllAppInstances(all) {
+  saveJsonProperty_(APPS_INSTANCES_PROPERTY, all);
+}
+
+function getAppInstances(appId, controllerId) {
+
+  const all = loadAllAppInstances();
+
+  return (all[appId] && all[appId][controllerId]) || [];
+}
+
+function saveAppInstance(appId, controllerId, instance) {
+
+  if (!instance)
+    instance = {};
+
+  const all = loadAllAppInstances();
+
+  if (!all[appId])
+    all[appId] = {};
+
+  if (!all[appId][controllerId])
+    all[appId][controllerId] = [];
+
+  const list = all[appId][controllerId];
+
+  if (!instance.id)
+    instance.id = appId + "_" + Date.now();
+
+  const idx = list.findIndex(i => i.id === instance.id);
+
+  if (idx >= 0) {
+    list[idx] = instance;
+  } else {
+    list.push(instance);
+  }
+
+  saveAllAppInstances(all);
+
+  // Миттєва картка-заглушка на дешборді одразу після збереження —
+  // інакше застосунок "з'являється" лише після того, як спрацює
+  // його тригер (раз на 5–30 хв, і лише якщо тригер уже поставлено
+  // вручну). Реальне значення підставить перший тік застосунку.
+  if (instance.enabled !== false) {
+    try {
+
+      const itemId = dashboardItemId_(appId, controllerId, instance.id);
+      const existing = getCloudStatus().find(x => x.id === itemId);
+
+      const catalogEntry = loadAppCatalog()[appId];
+
+      if (existing) {
+        // Картка вже є і її веде тік застосунку — заглушка перезаписала б
+        // її вигляд і поля (енергоменеджер ставав іконкою «кружечок»).
+        // Оновлюємо лише назву й увімкненість.
+        addCloudStatusItem({
+          id: itemId,
+          label: instance.name || existing.label,
+          enabled: true
+        });
+        return instance;
+      }
+
+      const manualControlField =
+        catalogEntry && catalogEntry.manualControlField;
+
+      publishInstanceStatus(appId, controllerId, instance, {
+        online: true,
+        status: "OK",
+        defaultView: catalogEntry && catalogEntry.defaultView,
+        defaultIcon: catalogEntry && catalogEntry.icon,
+        control: manualControlField ? instance[manualControlField] : undefined
+      });
+    } catch (e) {
+      console.error("saveAppInstance: publishInstanceStatus: " + e);
+    }
+  } else {
+    retractInstanceStatus(appId, controllerId, instance.id);
+  }
+
+  return instance;
+}
+
+function deleteAppInstance(appId, controllerId, instanceId) {
+
+  const all = loadAllAppInstances();
+
+  if (!all[appId] || !all[appId][controllerId])
+    return;
+
+  all[appId][controllerId] =
+    all[appId][controllerId].filter(i => i.id !== instanceId);
+
+  saveAllAppInstances(all);
+
+  retractInstanceStatus(appId, controllerId, instanceId);
+}
+
+// Для тіків самих застосунків: усі увімкнені інстанси одразу на
+// всіх контролерах (щоб не перебирати controllerId вручну).
+function getEnabledInstancesForAllControllers(appId) {
+
+  const all = loadAllAppInstances();
+  const byController = all[appId] || {};
+
+  const result = [];
+
+  Object.keys(byController).forEach(controllerId => {
+
+    (byController[controllerId] || [])
+      .filter(i => i.enabled !== false)
+      .forEach(i => {
+        result.push(
+          Object.assign({ controllerId: controllerId }, i)
+        );
+      });
+  });
+
+  return result;
+}
+
+// --------------------------------------------------
+// Рантайм-стан застосунків (не редагується користувачем) —
+// окремо від інстансів налаштувань, за аналогією з тим, як
+// energyManager.js тримає стан рішень окремо від конфігу.
+// --------------------------------------------------
+
+function getAppState(appId, controllerId) {
+
+  const all = loadJsonProperty_(APPS_STATE_PROPERTY, {});
+
+  return (all[appId] && all[appId][controllerId]) || null;
+}
+
+function saveAppState(appId, controllerId, state) {
+
+  const all = loadJsonProperty_(APPS_STATE_PROPERTY, {});
+
+  if (!all[appId])
+    all[appId] = {};
+
+  all[appId][controllerId] = state;
+
+  saveJsonProperty_(APPS_STATE_PROPERTY, all);
+}
+
+// --------------------------------------------------
+// Рантайм-стан ОКРЕМОГО ІНСТАНСУ (для застосунків з кількома
+// інстансами на контролер, напр. декілька "Контроль значення") —
+// окрема властивість від getAppState/saveAppState вище, щоб не
+// ламати вже задеплоєні виклики застосунків-синглтонів.
+// --------------------------------------------------
+
+function getInstanceState(appId, controllerId, instanceId) {
+
+  const all = loadJsonProperty_(APPS_INSTANCE_STATE_PROPERTY, {});
+  const key = controllerId + ":" + instanceId;
+
+  return (all[appId] && all[appId][key]) || null;
+}
+
+function saveInstanceState(appId, controllerId, instanceId, state) {
+
+  const all = loadJsonProperty_(APPS_INSTANCE_STATE_PROPERTY, {});
+  const key = controllerId + ":" + instanceId;
+
+  if (!all[appId])
+    all[appId] = {};
+
+  all[appId][key] = state;
+
+  saveJsonProperty_(APPS_INSTANCE_STATE_PROPERTY, all);
+}
+
+// --------------------------------------------------
+// Публікація на дешборд (indexGoogle.html) — та сама модель, що й
+// системні статуси з пристрою: addCloudStatusItem() кладе item у
+// "cloud"-псевдоконтролер, який renderStatusBar() на дешборді
+// малює за тим самим view (card/icon/value/alert/weather), що й
+// локальні застосунки. Кожен тік хмарного застосунку викликає це
+// один раз на інстанс — не потрібно нічого міняти в indexGoogle.html.
+// --------------------------------------------------
+
+function dashboardItemId_(appId, controllerId, instanceId) {
+  return appId + "_" + controllerId + "_" + instanceId;
+}
+
+function publishInstanceStatus(appId, controllerId, instance, computed) {
+
+  computed = computed || {};
+
+  const item = {
+    id: dashboardItemId_(appId, controllerId, instance.id),
+    // без назви інстансу — назва з каталогу («Гроза»), а не технічний appId
+    label: instance.name || computed.label || (loadAppCatalog()[appId] || {}).name || appId,
+    enabled: instance.enabled !== false,
+    view: instance.view || computed.defaultView || "icon",
+    online: computed.online !== false,
+    value: computed.value !== undefined ? computed.value : "--",
+    unit: instance.unit || "",
+    status: computed.status || "OK",
+    icon: instance.icon || computed.defaultIcon || "fa-circle",
+
+    // indexGoogle.html перезаписує item.controllerId "cloud"-псевдо-
+    // контролером для ВСІХ хмарних айтемів (вони лежать в одному
+    // синтетичному "кошику") — тож справжній controllerId і appId/
+    // instanceId, потрібні для Vkl/Vidkl і для deep-link "Налаштування",
+    // кладемо під окремими іменами, які дешборд не чіпає.
+    appId: appId,
+    instanceId: instance.id,
+    realControllerId: controllerId
+  };
+
+  // control-ключ для ручного Увімк/Вимк прямо з модалки дешборда —
+  // лише якщо викликач його передав (застосунки з manualControlField).
+  if (computed.control) {
+    item.control = computed.control;
+  }
+
+  // "card"-view показує meta[] — якщо викликач не зібрав власний
+  // багатопольовий масив, публікуємо принаймні одне поле зі
+  // значенням, щоб картка не була порожньою.
+  if (computed.meta) {
+    item.meta = computed.meta;
+  } else if (computed.value !== undefined && computed.value !== null) {
+    item.meta = [{
+      name: computed.valueLabel || "Значення",
+      val: String(computed.value),
+      units: instance.unit || ""
+    }];
+  }
+
+  addCloudStatusItem(item);
+}
+
+function retractInstanceStatus(appId, controllerId, instanceId) {
+  removeCloudStatusItem(dashboardItemId_(appId, controllerId, instanceId));
+}
+
+// Одноразовий "самолікувальний" виклик — republish усіх уже
+// збережених інстансів заглушкою (online/OK) з АКТУАЛЬНОЮ формою
+// item (appId/instanceId/realControllerId/control), незалежно від
+// того, коли востаннє тікав/зберігався кожен конкретний застосунок.
+// Запускати вручну з редактора cloudless після зміни форми item —
+// без цього старі картки на дешборді лишаються зі старим набором
+// полів, доки не спрацює власний тік/збереження кожного інстансу.
+function refreshAllPublishedStatuses() {
+
+  const catalog = loadAppCatalog();
+  const all = loadAllAppInstances();
+
+  Object.keys(all).forEach(appId => {
+
+    const catalogEntry = catalog[appId];
+    const manualControlField = catalogEntry && catalogEntry.manualControlField;
+
+    Object.keys(all[appId]).forEach(controllerId => {
+
+      (all[appId][controllerId] || []).forEach(instance => {
+
+        if (instance.enabled === false) {
+          retractInstanceStatus(appId, controllerId, instance.id);
+          return;
+        }
+
+        publishInstanceStatus(appId, controllerId, instance, {
+          online: true,
+          status: "OK",
+          defaultView: catalogEntry && catalogEntry.defaultView,
+          defaultIcon: catalogEntry && catalogEntry.icon,
+          control: manualControlField ? instance[manualControlField] : undefined
+        });
+      });
+    });
+  });
+}
+
+// --------------------------------------------------
+// Нічний режим для конкретного контролера — спільний хелпер,
+// щоб не дублювати обчислення вікна ніч/день у кожному застосунку.
+// Семантика night-прапорця як у main/notification.cpp:
+// сповіщення пропускається, якщо зараз ніч І night !== true.
+// --------------------------------------------------
+
+function isNightHoursForController(controllerId) {
+
+  const statusList = getStatus();
+
+  const controller =
+    statusList.find(c => c.controllerId === controllerId);
+
+  if (!controller || !controller.localtime || !controller.localtime.iso)
+    return false;
+
+  const settings = getSettingsData(controllerId);
+
+  const now =
+    new Date(controller.localtime.iso.replace(" ", "T"));
+
+  const hour = now.getHours() + now.getMinutes() / 60;
+
+  return isInsideWindow(
+    hour,
+    settings.night_start ?? 23,
+    settings.night_end ?? 8
+  );
+}
+
+// Чи можна слати сповіщення зараз, з урахуванням прапорця "ніч"
+// на конкретному інстансі (за замовчуванням — не можна вночі,
+// як і типовий preset у локальному apps_catalog.json).
+function isNotificationAllowedNow(controllerId, instanceNightFlag) {
+
+  if (instanceNightFlag === true)
+    return true;
+
+  return !isNightHoursForController(controllerId);
+}
+
+
+// ===== apps.js =====
+// Застарілі елементи cloud_status — прибираються при першому ж записі статусів:
+// cloud_test — від налагодження; thunderstorm — найперший id «Грози» (без
+// контролера), що лишався другою хмаринкою в шапці дешборда.
+const OBSOLETE_CLOUD_STATUS_IDS = ["cloud_test", "thunderstorm"];
+
+function getCloudStatus() {
+  const props = PropertiesService.getScriptProperties();
+
+  const json = props.getProperty("cloud_status");
+
+  if (!json)
+    return [];
+
+  try {
+    const status = JSON.parse(json);
+
+    return Array.isArray(status) ? status : [];
+
+  } catch (e) {
+    console.error("getCloudStatus JSON error: " + e);
+    return [];
+  }
+}
+
+function addCloudStatusItem(item) {
+  const props = PropertiesService.getScriptProperties();
+
+  const json = props.getProperty("cloud_status");
+
+  let status = [];
+
+  if (json) {
+    try {
+      const parsed = JSON.parse(json);
+
+      if (Array.isArray(parsed))
+        status = parsed;
+
+    } catch (e) {
+      console.error("addCloudStatusItem JSON error: " + e);
+    }
+  }
+
+  if (!item || !item.id) {
+    throw new Error("Cloud status item must have id");
+  }
+
+  status = status.filter(x => !OBSOLETE_CLOUD_STATUS_IDS.includes(x.id));
+
+  const index = status.findIndex(
+    x => x.id === item.id
+  );
+
+  if (index >= 0) {
+    // Оновлюємо існуючий
+    status[index] = {
+      ...status[index],
+      ...item
+    };
+  } else {
+    // Додаємо новий
+    status.push(item);
+  }
+
+  props.setProperty(
+    "cloud_status",
+    JSON.stringify(status)
+  );
+
+  return status;
+}
+
+function removeCloudStatusItem(id) {
+  const props = PropertiesService.getScriptProperties();
+
+  const json = props.getProperty("cloud_status");
+
+  if (!json)
+    return [];
+
+  let status;
+
+  try {
+    status = JSON.parse(json);
+  } catch (e) {
+    console.error("removeCloudStatusItem JSON error: " + e);
+    return [];
+  }
+
+  if (!Array.isArray(status))
+    return [];
+
+  status = status.filter(
+    item => item.id !== id
+  );
+
+  props.setProperty(
+    "cloud_status",
+    JSON.stringify(status)
+  );
+
+  return status;
+}
+
+// ===== assistant.js =====
+// =====================================================================
+// Чат-помічник для людей, незнайомих із системою (OpenRouter)
+// =====================================================================
+// Людина відкриває сторінку чату за особистим посиланням із ключем (doGet у
+// assistantWeb.js). Цикл «модель → інструмент → модель» крутиться тут, на сервері:
+// ключ OpenRouter не потрапляє в браузер. Історію розмови тримає браузер і
+// надсилає останні повідомлення з кожним питанням.
+//
+// Користувач керує лише ЗАСТОСУНКАМИ (не пристроями). Дії модель лише пропонує —
+// виконуються вони після кнопки «Так» (assistantConfirm), у чергу команд контролера.
+//
+// Script Properties:
+//   assistant_keys   — [{id, name, hash, created, lastUsed}] (ключі — лише SHA-256)
+//   assistant_config — {apiKey, model, fallbackModel, baseUrl}
+//   assistant_log    — останні дії / підтвердження
+//   assistant_base_url — адреса /exec, запам'ятовується при відкритті чату
+
+const ASST_KEYS_PROP   = 'assistant_keys';
+const ASST_CONFIG_PROP = 'assistant_config';
+const ASST_LOG_PROP    = 'assistant_log';
+const ASST_URL_PROP    = 'assistant_base_url';
+
+const ASST_DEFAULT_MODEL  = 'google/gemma-4-31b-it:free';
+const ASST_FALLBACK_MODEL = 'nvidia/nemotron-3-super-120b-a12b:free';
+
+const ASST_MAX_STEPS   = 6;     // викликів моделі на одне питання
+const ASST_HISTORY_MAX = 12;    // повідомлень розмови, що йдуть у модель
+const ASST_LOG_MAX     = 100;
+const ASST_PENDING_TTL = 900;   // с — скільки чекає непідтверджена дія
+const ASST_STALE_MIN   = 5;     // хв — після цього контролер «не на зв'язку»
+
+// ------------------------------------------------------------------ сховище
+
+function asstProps_() {
+  return PropertiesService.getScriptProperties();
+}
+
+function asstLoad_(prop, fallback) {
+  try {
+    return JSON.parse(asstProps_().getProperty(prop) || 'null') || fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function asstSave_(prop, value) {
+  asstProps_().setProperty(prop, JSON.stringify(value));
+}
+
+function asstHash_(s) {
+  return Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8));
+}
+
+// Адмін-функції (ключі, налаштування) — лише для власника: їх викликає приватний
+// інтерфейс через бібліотеку від імені власника. Сторінка чату анонімна, і її
+// google.script.run технічно бачить усі публічні функції бібліотеки.
+function asstRequireOwner_() {
+  const active = Session.getActiveUser().getEmail();
+  if (!active || active !== Session.getEffectiveUser().getEmail())
+    throw new Error('Лише для власника');
+}
+
+// ------------------------------------------------------------------ ключі людей
+
+// Ім'я людини за ключем або null
+function asstWho_(key) {
+  if (!key || typeof key !== 'string' || key.length < 16) return null;
+  const h = asstHash_(key);
+  const k = asstLoad_(ASST_KEYS_PROP, []).find(x => x.hash === h);
+  return k ? k.name : null;
+}
+
+function asstTouchKey_(key) {
+  const h = asstHash_(key);
+  const keys = asstLoad_(ASST_KEYS_PROP, []);
+  const k = keys.find(x => x.hash === h);
+  if (!k) return;
+  k.lastUsed = new Date().toISOString();
+  asstSave_(ASST_KEYS_PROP, keys);
+}
+
+function asstBaseUrl_() {
+  const cfg = asstLoad_(ASST_CONFIG_PROP, {});
+  return cfg.baseUrl || controllerUrl_() || asstProps_().getProperty(ASST_URL_PROP) || '';
+}
+
+function assistantListKeys() {
+  asstRequireOwner_();
+  return asstLoad_(ASST_KEYS_PROP, []).map(k => ({
+    id: k.id, name: k.name, created: k.created, lastUsed: k.lastUsed || null
+  }));
+}
+
+// Новий ключ показується ОДИН раз — зберігається лише його хеш
+function assistantAddKey(name) {
+  asstRequireOwner_();
+  name = String(name || '').trim().slice(0, 40);
+  if (!name) throw new Error('Вкажіть ім\'я');
+
+  const raw = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+  const keys = asstLoad_(ASST_KEYS_PROP, []);
+  const entry = { id: 'k' + Date.now(), name: name, hash: asstHash_(raw), created: new Date().toISOString() };
+  keys.push(entry);
+  asstSave_(ASST_KEYS_PROP, keys);
+
+  const base = asstBaseUrl_();
+  return { id: entry.id, name: name, key: raw, url: base ? base + '?k=' + raw : '' };
+}
+
+function assistantRevokeKey(id) {
+  asstRequireOwner_();
+  asstSave_(ASST_KEYS_PROP, asstLoad_(ASST_KEYS_PROP, []).filter(k => k.id !== id));
+  return true;
+}
+
+// ------------------------------------------------------------------ налаштування
+
+function assistantGetConfig() {
+  asstRequireOwner_();
+  const cfg = asstLoad_(ASST_CONFIG_PROP, {});
+  return {
+    hasApiKey: !!cfg.apiKey,
+    apiKeyMask: cfg.apiKey ? '…' + cfg.apiKey.slice(-4) : '',
+    model: cfg.model || ASST_DEFAULT_MODEL,
+    fallbackModel: cfg.fallbackModel === undefined ? ASST_FALLBACK_MODEL : cfg.fallbackModel,
+    baseUrl: cfg.baseUrl || '',
+    detectedUrl: controllerUrl_() || asstProps_().getProperty(ASST_URL_PROP) || '',
+    defaults: { model: ASST_DEFAULT_MODEL, fallbackModel: ASST_FALLBACK_MODEL }
+  };
+}
+
+// Порожній apiKey — лишити наявний
+function assistantSaveConfig(c) {
+  asstRequireOwner_();
+  const cfg = asstLoad_(ASST_CONFIG_PROP, {});
+  if (c.apiKey) cfg.apiKey = String(c.apiKey).trim();
+  if (c.model !== undefined) cfg.model = String(c.model).trim();
+  if (c.fallbackModel !== undefined) cfg.fallbackModel = String(c.fallbackModel).trim();
+  if (c.baseUrl !== undefined) cfg.baseUrl = String(c.baseUrl).trim();
+  asstSave_(ASST_CONFIG_PROP, cfg);
+  return assistantGetConfig();
+}
+
+function assistantGetLog() {
+  asstRequireOwner_();
+  return asstLoad_(ASST_LOG_PROP, []).slice(-50).reverse();
+}
+
+function asstLog_(entry) {
+  const log = asstLoad_(ASST_LOG_PROP, []);
+  log.push(Object.assign({ t: new Date().toISOString() }, entry));
+  while (log.length > ASST_LOG_MAX) log.shift();
+  asstSave_(ASST_LOG_PROP, log);
+}
+
+// ------------------------------------------------------------------ дані будинку
+
+function asstControllers_() {
+  return asstLoad_('last_status', []);
+}
+
+// Усі застосунки всіх контролерів; name — з назвою контролера лише при збігу імен
+function asstApps_() {
+  const ctrls = asstControllers_();
+  const apps = [];
+
+  ctrls.forEach(c => {
+    ((c.status && c.status.status) || []).forEach(a => {
+      apps.push({
+        ctrl: c.controllerId,
+        ctrlName: c.name || c.controllerId,
+        id: a.id,
+        label: String(a.label || a.id),
+        raw: a
+      });
+    });
+  });
+
+  const count = {};
+  apps.forEach(a => { count[a.label.toLowerCase()] = (count[a.label.toLowerCase()] || 0) + 1; });
+  apps.forEach(a => { a.name = count[a.label.toLowerCase()] > 1 ? a.ctrlName + ' / ' + a.label : a.label; });
+
+  return apps;
+}
+
+function asstNorm_(s) {
+  return String(s || '').toLowerCase().replace(/[«»"'’`]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// {app} або {error}
+function asstFindApp_(query, apps) {
+  const q = asstNorm_(query);
+  if (!q) return { error: 'Не вказано застосунок.' };
+
+  let hits = apps.filter(a => asstNorm_(a.name) === q || asstNorm_(a.label) === q);
+  if (!hits.length) hits = apps.filter(a => asstNorm_(a.name).indexOf(q) >= 0 || q.indexOf(asstNorm_(a.label)) >= 0);
+
+  if (hits.length === 1) return { app: hits[0] };
+
+  const list = (hits.length ? hits : apps).map(a => '«' + a.name + '»').join(', ');
+  return {
+    error: hits.length
+      ? 'Під «' + query + '» підходить кілька застосунків: ' + list + '. Уточни, який саме.'
+      : 'Застосунку «' + query + '» немає. Є: ' + list + '.'
+  };
+}
+
+function asstAgo_(iso) {
+  if (!iso) return 'невідомо коли';
+  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (min < 1) return 'щойно';
+  if (min < 60) return min + ' хв тому';
+  const h = Math.round(min / 60);
+  return h < 48 ? h + ' год тому' : Math.round(h / 24) + ' дн тому';
+}
+
+function asstStaleMin_(c) {
+  return c.lastUpdate ? (Date.now() - new Date(c.lastUpdate).getTime()) / 60000 : Infinity;
+}
+
+const ASST_STATUS_TEXT = {
+  OK: 'норма', WARN: 'увага', ALERT: 'тривога', ALARM: 'тривога',
+  OFFLINE: 'немає зв\'язку з датчиком', UNKNOWN: 'невідомо'
+};
+
+// Людський опис стану з налаштувань тривоги застосунку (прошивка ≥ 1.1.54):
+// тривога → alertText, норма → normalText. Значки на початку прибираємо.
+function asstStateText_(r) {
+  if (r.status === 'OFFLINE' || r.status === 'UNKNOWN') return '';
+  const alarm = r.status === 'WARN' || r.status === 'ALERT' || r.status === 'ALARM';
+  const t = alarm ? r.alertText : r.normalText;
+  return t ? String(t).replace(/^[^0-9A-Za-zА-Яа-яІіЇїЄєҐґ]+/, '').trim() : '';
+}
+
+function asstAppLine_(a) {
+  const r = a.raw;
+  const parts = [];
+
+  // є опис стану — він і є відповіддю («Двері двору відчинено»), без «увага, значення 1, межі»
+  const state = r.enabled === false ? '' : asstStateText_(r);
+  if (state) {
+    parts.push(state + ((r.status === 'WARN' || r.status === 'ALERT') ? ' (потребує уваги)' : ''));
+    if (r.control) parts.push('можна вмикати/вимикати');
+    return '«' + a.name + '» — ' + parts.join('; ');
+  }
+
+  parts.push(r.enabled === false ? 'вимкнений' : (ASST_STATUS_TEXT[r.status] || String(r.status || '')));
+
+  if (r.value !== undefined && r.value !== '--' && r.value !== '')
+    parts.push('значення ' + r.value + (r.unit ? ' ' + r.unit : ''));
+
+  const meta = (r.meta || [])
+    .filter(m => m && m.name && m.val !== undefined && m.val !== '')
+    .map(m => m.name + ': ' + m.val + (m.units ? ' ' + m.units : ''));
+  if (meta.length) parts.push(meta.join(', '));
+
+  if (r.control) parts.push('можна вмикати/вимикати');
+
+  return '«' + a.name + '» — ' + parts.join('; ');
+}
+
+// Ключ значення застосунку для історії: власний key або перший key із meta
+function asstHistoryKey_(a) {
+  if (a.raw.key) return { key: a.raw.key, unit: a.raw.unit || '' };
+  const m = (a.raw.meta || []).find(x => x && x.key);
+  return m ? { key: m.key, unit: m.units || '' } : null;
+}
+
+// Розклад контролера: спершу непідтверджений save_scheduler з черги (новіший), далі знімок
+function asstSchedule_(ctrlId) {
+  const pending = loadCommandQueue().find(c =>
+    c.status === 'pending' && c.type === 'save_scheduler' && c.controllerId === ctrlId);
+  if (pending && pending.payload && pending.payload.events)
+    return { events: JSON.parse(JSON.stringify(pending.payload.events)), pending: true };
+
+  const c = asstControllers_().find(x => x.controllerId === ctrlId);
+  return { events: ((c && c.scheduler && c.scheduler.events) || []).slice(), pending: false };
+}
+
+const ASST_DAYS = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+const ASST_MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
+                     'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+
+// «2026-10-22» → «22 жовтня 2026»
+function asstDateUk_(iso) {
+  const p = String(iso).split('-').map(Number);
+  return p.length === 3 ? p[2] + ' ' + ASST_MONTHS[p[1] - 1] + ' ' + p[0] : String(iso);
+}
+
+function asstEventText_(e, appName) {
+  const when = e.repeat === 'custom' && (e.days || []).length
+    ? (e.days || []).slice().sort().map(d => ASST_DAYS[d]).join(', ')
+    : 'щодня';
+  const span = e.timeMode === 'duration'
+    ? 'з ' + e.startTime + ' на ' + e.durationMinutes + ' хв'
+    : 'з ' + e.startTime + ' до ' + e.endTime;
+  return '#' + e.id + ' «' + appName + '»: ' + (e.startAction ? 'увімкнути ' : 'вимкнути ') +
+         span + ', ' + when + (e.enabled === false ? ' (подію вимкнено)' : '');
+}
+
+// ------------------------------------------------------------------ інструменти
+
+const ASST_TOOLS = [
+  {
+    name: 'get_status',
+    description: 'Поточний стан будинку: усі застосунки (полив, зарядка, термостати, датчики) зі значеннями й станом. ' +
+                 'Якщо вказано app — лише цей застосунок.',
+    parameters: { type: 'object', properties: { app: { type: 'string', description: 'Назва застосунку (необов\'язково)' } } }
+  },
+  {
+    name: 'get_problems',
+    description: 'Що зараз не працює або потребує уваги: тривоги, датчики без зв\'язку, контролер не на зв\'язку, команди з помилкою.',
+    parameters: { type: 'object', properties: {} }
+  },
+  {
+    name: 'get_history',
+    description: 'Історія значення застосунку (наприклад температури) за один день: мінімум, максимум, погодинні значення.',
+    parameters: {
+      type: 'object',
+      properties: {
+        app: { type: 'string', description: 'Назва застосунку' },
+        date: { type: 'string', description: 'Дата РРРР-ММ-ДД; без неї — сьогодні' }
+      },
+      required: ['app']
+    }
+  },
+  {
+    name: 'control_app',
+    description: 'Запропонувати увімкнути або вимкнути застосунок (полив, зарядку тощо). Людина підтвердить кнопкою — ' +
+                 'до підтвердження нічого не виконується.',
+    parameters: {
+      type: 'object',
+      properties: {
+        app: { type: 'string', description: 'Назва застосунку' },
+        action: { type: 'string', enum: ['on', 'off'] }
+      },
+      required: ['app', 'action']
+    }
+  },
+  {
+    name: 'get_schedule',
+    description: 'Розклад: коли застосунки вмикаються й вимикаються автоматично. Якщо вказано app — лише його події.',
+    parameters: { type: 'object', properties: { app: { type: 'string' } } }
+  },
+  {
+    name: 'set_schedule',
+    description: 'Запропонувати зміну розкладу застосунку: додати подію, змінити або видалити наявну (за event_id з get_schedule). ' +
+                 'Людина підтвердить кнопкою. Час — ГГ:ХХ. Тривалість — або end, або duration_minutes.',
+    parameters: {
+      type: 'object',
+      properties: {
+        app: { type: 'string', description: 'Назва застосунку' },
+        op: { type: 'string', enum: ['add', 'change', 'delete'] },
+        event_id: { type: 'number', description: 'Для change/delete' },
+        start: { type: 'string', description: 'Час увімкнення ГГ:ХХ' },
+        end: { type: 'string', description: 'Час вимкнення ГГ:ХХ' },
+        duration_minutes: { type: 'number', description: 'Скільки хвилин працювати' },
+        days: { type: 'array', items: { type: 'integer' }, description: 'Дні тижня 0=нд…6=сб; порожньо — щодня' },
+        enabled: { type: 'boolean' }
+      },
+      required: ['app', 'op']
+    }
+  },
+  {
+    name: 'get_commands',
+    description: 'Чи виконано нещодавні команди (увімкнення, розклад): виконано / ще в черзі / помилка.',
+    parameters: { type: 'object', properties: {} }
+  },
+  {
+    name: 'get_guide',
+    description: 'Інструкція для людей: як працює будинок і як зробити типові речі. Використовуй для питань «як…».',
+    parameters: { type: 'object', properties: {} }
+  }
+];
+
+const ASST_ACTION_TOOLS = { control_app: true, set_schedule: true };
+
+// Інструмент читання → текст
+function asstRunTool_(name, args) {
+  const apps = asstApps_();
+
+  if (name === 'get_status') {
+    if (args.app) {
+      const f = asstFindApp_(args.app, apps);
+      return f.error || asstAppLine_(f.app);
+    }
+    const lines = [];
+    asstControllers_().forEach(c => {
+      lines.push('Дані контролера «' + (c.name || c.controllerId) + '» оновлено ' + asstAgo_(c.lastUpdate) + '.');
+    });
+    apps.forEach(a => lines.push('- ' + asstAppLine_(a)));
+    return lines.join('\n') || 'Даних від контролера ще немає.';
+  }
+
+  if (name === 'get_problems') {
+    const lines = [];
+    asstControllers_().forEach(c => {
+      if (asstStaleMin_(c) > ASST_STALE_MIN)
+        lines.push('Контролер «' + (c.name || c.controllerId) + '» не виходив на зв\'язок ' + asstAgo_(c.lastUpdate) +
+                   ' — дані можуть бути застарілими (немає інтернету чи живлення?).');
+    });
+    apps.forEach(a => {
+      if (a.raw.enabled === false) return;
+      if (a.raw.status && a.raw.status !== 'OK') lines.push('- ' + asstAppLine_(a));
+    });
+    loadCommandQueue().forEach(c => {
+      if (c.status === 'error') lines.push('Команда ' + c.id + ' завершилась помилкою: ' + (c.lastError || ''));
+      else if (Date.now() - c.created > ASST_STALE_MIN * 60000)
+        lines.push('Команда ' + c.id + ' чекає в черзі вже ' + asstAgo_(new Date(c.created).toISOString()) + '.');
+    });
+    return lines.length ? lines.join('\n') : 'Проблем не видно: усе в нормі.';
+  }
+
+  if (name === 'get_history') {
+    const f = asstFindApp_(args.app, apps);
+    if (f.error) return f.error;
+    const hk = asstHistoryKey_(f.app);
+    if (!hk) return 'Для «' + f.app.name + '» історія не ведеться.';
+
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(args.date || '') ? args.date
+      : Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    const pts = getHistory(hk.key, date);
+    if (!pts.length) return 'За ' + asstDateUk_(date) + ' для «' + f.app.name + '» записів немає.';
+
+    const tz = Session.getScriptTimeZone();
+    const hm = ts => Utilities.formatDate(new Date(ts * 1000), tz, 'HH:mm');
+    let mn = pts[0], mx = pts[0];
+    pts.forEach(p => { if (p.value < mn.value) mn = p; if (p.value > mx.value) mx = p; });
+
+    const hourly = {};
+    pts.forEach(p => { hourly[Utilities.formatDate(new Date(p.ts * 1000), tz, 'HH')] = p.value; });
+    const u = hk.unit ? ' ' + hk.unit : '';
+
+    return '«' + f.app.name + '» за ' + asstDateUk_(date) + ': мінімум ' + mn.value + u + ' о ' + hm(mn.ts) +
+           ', максимум ' + mx.value + u + ' о ' + hm(mx.ts) + ', останнє ' + pts[pts.length - 1].value + u +
+           ' о ' + hm(pts[pts.length - 1].ts) + '.\nПогодинно (останнє значення в годині): ' +
+           Object.keys(hourly).sort().map(h => h + ':00 ' + hourly[h]).join('; ');
+  }
+
+  if (name === 'get_schedule') {
+    let only = null;
+    if (args.app) {
+      const f = asstFindApp_(args.app, apps);
+      if (f.error) return f.error;
+      only = f.app;
+    }
+    const lines = [];
+    const ctrlIds = only ? [only.ctrl] : asstControllers_().map(c => c.controllerId);
+
+    ctrlIds.forEach(id => {
+      const sch = asstSchedule_(id);
+      sch.events.forEach(e => {
+        const a = apps.find(x => x.ctrl === id && x.raw.control && String(x.raw.control) === String(e.controlKey));
+        if (!a || (only && a !== only)) return;      // події без застосунку — не показуємо
+        lines.push(asstEventText_(e, a.name));
+      });
+      if (sch.pending) lines.push('(Є зміни розкладу, які контролер ще не забрав — застосуються протягом хвилини.)');
+    });
+    return lines.length ? lines.join('\n') : (only ? 'Для «' + only.name + '» подій у розкладі немає.' : 'Розклад порожній.');
+  }
+
+  if (name === 'get_commands') {
+    const queue = loadCommandQueue();
+    const mine = asstLoad_(ASST_LOG_PROP, []).filter(l => l.cmdId &&
+      Date.now() - new Date(l.t).getTime() < 24 * 3600000).slice(-10);
+    if (!mine.length) return 'За добу через помічника команд не було.';
+    return mine.map(l => {
+      const q = queue.find(c => c.id === l.cmdId);
+      const st = !q ? 'виконано' : q.status === 'error' ? 'помилка (' + (q.lastError || '') + ')' : 'ще в черзі';
+      return l.text + ' — ' + st + ' (' + asstAgo_(l.t) + ', ' + l.who + ')';
+    }).join('\n');
+  }
+
+  if (name === 'get_guide')
+    return ASSISTANT_GUIDE;
+
+  return 'Невідомий інструмент ' + name;
+}
+
+function asstTime_(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim());
+  if (!m || +m[1] > 23 || +m[2] > 59) return null;
+  return ('0' + m[1]).slice(-2) + ':' + m[2];
+}
+
+// Дія → {proposal} або {error}. Нічого не виконує.
+function asstPropose_(name, args) {
+  const apps = asstApps_();
+  const f = asstFindApp_(args.app, apps);
+  if (f.error) return { error: f.error };
+  const a = f.app;
+
+  if (name === 'control_app') {
+    if (!a.raw.control) return { error: '«' + a.name + '» не вмикається вручну.' };
+    const on = args.action === 'on';
+    const p = {
+      kind: 'control', ctrl: a.ctrl, control: a.raw.control, state: on ? 1 : 0,
+      text: (on ? 'Увімкнути' : 'Вимкнути') + ' «' + a.name + '»'
+    };
+    if (!on && /^thermostat_/.test(a.id))
+      p.warn = 'Вимкнення термостата: кімната перестане опалюватися.';
+    return { proposal: p };
+  }
+
+  if (name === 'set_schedule') {
+    if (!a.raw.control) return { error: '«' + a.name + '» не має керування — розклад для нього неможливий.' };
+
+    const sch = asstSchedule_(a.ctrl);
+    const events = sch.events;
+    const op = args.op;
+    let text;
+
+    if (op === 'delete' || op === 'change') {
+      const idx = events.findIndex(e => String(e.id) === String(args.event_id) &&
+                                        String(e.controlKey) === String(a.raw.control));
+      if (idx < 0) return { error: 'Подію #' + args.event_id + ' для «' + a.name + '» не знайдено — подивись get_schedule.' };
+
+      if (op === 'delete') {
+        text = 'Видалити з розкладу: ' + asstEventText_(events[idx], a.name);
+        events.splice(idx, 1);
+      } else {
+        const e = events[idx];
+        const err = asstApplyEventArgs_(e, args);
+        if (err) return { error: err };
+        text = 'Змінити розклад: ' + asstEventText_(e, a.name);
+      }
+    } else if (op === 'add') {
+      const e = {
+        id: Date.now(), name: a.label, controlKey: a.raw.control, controlLabel: a.label,
+        startAction: 1, endAction: 0, enabled: true, repeat: 'daily', days: [],
+        timeMode: 'end', startTime: '', endTime: '00:00', durationMinutes: 0
+      };
+      if (!args.start) return { error: 'Потрібен час увімкнення (start).' };
+      if (!args.end && !args.duration_minutes) return { error: 'Потрібен час вимкнення (end) або тривалість (duration_minutes).' };
+      const err = asstApplyEventArgs_(e, args);
+      if (err) return { error: err };
+      events.push(e);
+      text = 'Додати в розклад: ' + asstEventText_(e, a.name);
+    } else {
+      return { error: 'Невідома операція ' + op };
+    }
+
+    return { proposal: { kind: 'schedule', ctrl: a.ctrl, events: events, text: text } };
+  }
+
+  return { error: 'Невідома дія ' + name };
+}
+
+function asstApplyEventArgs_(e, args) {
+  if (args.start !== undefined) {
+    const t = asstTime_(args.start);
+    if (!t) return 'Неправильний час увімкнення: ' + args.start;
+    e.startTime = t;
+  }
+  if (args.end !== undefined && args.end !== null && args.end !== '') {
+    const t = asstTime_(args.end);
+    if (!t) return 'Неправильний час вимкнення: ' + args.end;
+    e.endTime = t; e.timeMode = 'end'; e.durationMinutes = 0;
+  } else if (args.duration_minutes) {
+    const d = Math.round(Number(args.duration_minutes));
+    if (!(d > 0 && d <= 24 * 60)) return 'Тривалість має бути від 1 до 1440 хв.';
+    e.durationMinutes = d; e.timeMode = 'duration'; e.endTime = '00:00';
+  }
+  if (Array.isArray(args.days)) {
+    const days = args.days.map(Number).filter(d => d >= 0 && d <= 6);
+    e.days = days; e.repeat = days.length && days.length < 7 ? 'custom' : 'daily';
+    if (e.repeat === 'daily') e.days = [];
+  }
+  if (typeof args.enabled === 'boolean') e.enabled = args.enabled;
+  return null;
+}
+
+// ------------------------------------------------------------------ модель
+
+function asstSystemPrompt_(who) {
+  const tz = Session.getScriptTimeZone();
+  const now = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd HH:mm, EEEE");
+  const names = asstApps_().map(a => '«' + a.name + '»').join(', ');
+
+  return [
+    'Ти — помічник розумного будинку Cloudless. Говориш українською, коротко і простими словами, ' +
+      'звертаєшся на «ви».',
+    'Співрозмовник — ' + who + '; людина не знає, як влаштована система, тож не вживай технічних термінів ' +
+      '(ключі, контролер, JSON, ідентифікатори), окрім номерів подій розкладу, якщо треба їх уточнити.',
+    'Зараз ' + now + ' (' + tz + ').',
+    'Застосунки будинку: ' + (names || 'немає даних') + '.',
+    'Правила:',
+    '1. Факти бери лише з інструментів. Не вигадуй значень і не обіцяй того, чого інструменти не вміють.',
+    '2. Дії (control_app, set_schedule) ти лише пропонуєш: щойно ти викличеш інструмент, людина побачить ' +
+      'кнопки «Так» / «Ні». Тому не питай дозволу текстом — одразу викликай інструмент з розумними значеннями ' +
+      '(їх видно на кнопці). Не кажи «зроблено», доки людина не підтвердила; після підтвердження команда ' +
+      'застосується протягом хвилини.',
+    '3. Змінити межі термостатів чи інші налаштування застосунків ти поки не можеш — скажи, що це робиться ' +
+      'на сторінці налаштувань будинку або через власника.',
+    '4. На питання «як…» спершу подивись get_guide, а якщо дію можна виконати — запропонуй виконати її.',
+    '5. Якщо не впевнений, про який застосунок мова, — перепитай.',
+    '6. Пиши лише українською: жодних російських слів, дати — по-українському («22 жовтня»).',
+    '7. Описуй стан словами, як він записаний («Мережа 220 В відключена», «Двері двору зачинено»), ' +
+      'а не числами чи межами («значення 1», «межі -1…0»). «Немає зв\'язку з датчиком» — так і кажи.'
+  ].join('\n');
+}
+
+function asstOpenAiTools_() {
+  return ASST_TOOLS.map(t => ({ type: 'function', function: t }));
+}
+
+const ASST_MAX_MODEL_TRIES = 6;
+
+// Безкоштовні моделі з підтримкою інструментів — зі списку OpenRouter (кеш 6 год).
+// Безкоштовні канали то перевантажені (429), то зникають (404), тож одна запасна не рятує.
+function asstFreeToolModels_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('asst_free_models');
+  if (hit) return JSON.parse(hit);
+
+  let ids = [];
+  try {
+    const res = UrlFetchApp.fetch('https://openrouter.ai/api/v1/models', { muteHttpExceptions: true });
+    if (res.getResponseCode() === 200) {
+      ids = (JSON.parse(res.getContentText()).data || [])
+        .filter(m => /:free$/.test(m.id) && (m.supported_parameters || []).indexOf('tools') >= 0 &&
+                     (m.context_length || 0) >= 100000)
+        .sort((a, b) => (b.context_length || 0) - (a.context_length || 0))
+        .map(m => m.id);
+    }
+  } catch (e) { /* без резерву */ }
+
+  cache.put('asst_free_models', JSON.stringify(ids), 6 * 3600);
+  return ids;
+}
+
+function asstModelList_(cfg) {
+  const split = s => String(s || '').split(',').map(x => x.trim()).filter(x => x);
+  const fb = cfg.fallbackModel === undefined ? ASST_FALLBACK_MODEL : cfg.fallbackModel;
+  const list = split(cfg.model || ASST_DEFAULT_MODEL).concat(split(fb));
+
+  // основна модель безкоштовна — резервом пробуємо інші безкоштовні
+  if (/:free$/.test(list[0] || ''))
+    asstFreeToolModels_().forEach(id => { if (list.indexOf(id) < 0) list.push(id); });
+
+  // модель, що нещодавно відповіла, — першою (не витрачати спроби на перевантажену)
+  const last = CacheService.getScriptCache().get('asst_last_model');
+  if (last && list.indexOf(last) > 0) { list.splice(list.indexOf(last), 1); list.unshift(last); }
+
+  return list.filter((m, i) => list.indexOf(m) === i).slice(0, ASST_MAX_MODEL_TRIES);
+}
+
+// Один запит до OpenRouter; при 429/404/5xx — наступна модель. {message} або {error}
+function asstLlm_(cfg, messages) {
+  const models = asstModelList_(cfg);
+
+  const errs = [];
+  for (const model of models) {
+    const res = UrlFetchApp.fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + cfg.apiKey, 'X-Title': 'Cloudless' },
+      payload: JSON.stringify({ model: model, messages: messages, tools: asstOpenAiTools_(), temperature: 0.2 }),
+      muteHttpExceptions: true
+    });
+
+    const code = res.getResponseCode();
+    let body = null;
+    try { body = JSON.parse(res.getContentText()); } catch (e) { /* нижче */ }
+
+    if (code === 200 && body && body.choices && body.choices[0]) {
+      CacheService.getScriptCache().put('asst_last_model', model, 600);
+      return { message: body.choices[0].message, model: model };
+    }
+
+    const be = (body && body.error) || {};
+    const raw = be.metadata && (be.metadata.raw || be.metadata.provider_name) ? ' [' +
+      String(be.metadata.provider_name || '') + ' ' + String(be.metadata.raw || '').slice(0, 200) + ']' : '';
+
+    errs.push(code === 429 ? 'ліміт запитів вичерпано (' + model + ')'
+      : code === 401 ? 'неправильний ключ OpenRouter'
+      : code === 402 ? 'на рахунку OpenRouter закінчились кошти'
+      : model + ': помилка ' + code + (be.message ? ' — ' + be.message : '') + raw);
+
+    if (code === 401 || code === 402) break;   // запасна модель не допоможе
+  }
+  return { error: errs.join('; ') };
+}
+
+// ------------------------------------------------------------------ API чату
+
+// messages: [{role:'user'|'assistant', content}] — з браузера
+// → {reply, confirm?: {token, text, warn}} або {error}
+function assistantChat(key, messages, debug) {
+  const who = asstWho_(key);
+  if (!who) return { error: 'Доступ закрито. Зверніться до власника будинку.' };
+
+  const cfg = asstLoad_(ASST_CONFIG_PROP, {});
+  if (!cfg.apiKey)
+    return { reply: 'Помічник ще не налаштований: власнику треба вказати ключ OpenRouter на сторінці «Доступ».' };
+
+  asstTouchKey_(key);
+
+  const hist = (Array.isArray(messages) ? messages : [])
+    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content)
+    .slice(-ASST_HISTORY_MAX)
+    .map(m => ({ role: m.role, content: m.content.slice(0, 2000) }));
+
+  if (!hist.length || hist[hist.length - 1].role !== 'user') return { error: 'Порожнє питання' };
+
+  const msgs = [{ role: 'system', content: asstSystemPrompt_(who) }].concat(hist);
+  const trace = [];
+  const done = r => {
+    if (debug) { r.trace = trace; }
+    return r;
+  };
+
+  for (let step = 0; step < ASST_MAX_STEPS; step++) {
+    const r = asstLlm_(cfg, msgs);
+    if (r.error)
+      return { reply: 'Не можу відповісти: ' + r.error + '. Спробуйте пізніше.' + (r.error.indexOf('ліміт') >= 0
+        ? ' Безкоштовна модель має денний ліміт — власник може підключити платну.' : '') };
+
+    const m = r.message;
+    const calls = m.tool_calls || [];
+    trace.push({ model: r.model });
+    if (!calls.length) return done({ reply: (m.content || '').trim() || 'Не зрозумів питання — переформулюйте, будь ласка.' });
+
+    msgs.push({ role: 'assistant', content: m.content || '', tool_calls: calls });
+
+    for (const call of calls) {
+      const name = call.function && call.function.name;
+      let args = {};
+      try { args = JSON.parse((call.function && call.function.arguments) || '{}') || {}; } catch (e) { args = {}; }
+
+      if (ASST_ACTION_TOOLS[name]) {
+        const p = asstPropose_(name, args);
+        if (p.proposal) {
+          const token = Utilities.getUuid();
+          p.proposal.who = who;
+          CacheService.getScriptCache().put('asst_' + token, JSON.stringify(p.proposal), ASST_PENDING_TTL);
+          return done({
+            reply: (m.content || '').trim(),
+            confirm: { token: token, text: p.proposal.text, warn: p.proposal.warn || '' }
+          });
+        }
+        msgs.push({ role: 'tool', tool_call_id: call.id, content: p.error });
+        trace.push({ tool: name, args: args, out: p.error });
+        continue;
+      }
+
+      let out;
+      try { out = asstRunTool_(name, args); } catch (e) { out = 'Помилка: ' + e; }
+      msgs.push({ role: 'tool', tool_call_id: call.id, content: String(out).slice(0, 6000) });
+      trace.push({ tool: name, args: args, out: String(out).slice(0, 1500) });
+    }
+  }
+
+  return done({ reply: 'Не вдалося знайти відповідь — спробуйте спитати інакше.' });
+}
+
+// Кнопка «Так» / «Ні» під запропонованою дією
+function assistantConfirm(key, token, accept) {
+  const who = asstWho_(key);
+  if (!who) return { error: 'Доступ закрито.' };
+
+  const cache = CacheService.getScriptCache();
+  const raw = cache.get('asst_' + token);
+  if (!raw) return { reply: 'Пропозиція застаріла — попросіть ще раз.' };
+  cache.remove('asst_' + token);
+
+  const p = JSON.parse(raw);
+  if (p.who !== who) return { error: 'Цю дію пропонували іншій людині.' };
+
+  if (!accept) {
+    asstLog_({ who: who, text: p.text, result: 'скасовано' });
+    return { reply: 'Скасовано, нічого не змінено.' };
+  }
+
+  let cmdId;
+  if (p.kind === 'control') cmdId = queueControl(p.ctrl, p.control, { state: p.state });
+  else if (p.kind === 'schedule') cmdId = queueSaveScheduler(p.ctrl, p.events);
+  else return { error: 'Невідома дія' };
+
+  asstLog_({ who: who, text: p.text, cmdId: cmdId });
+  try {
+    sendTelegram('🤖 ' + asstTgEscape_(who + ': ' + p.text));
+  } catch (e) { /* сповіщення не критичне */ }
+
+  return { reply: 'Готово: ' + p.text + '. Будинок застосує це протягом хвилини.', cmdId: cmdId };
+}
+
+// sendTelegram шле з parse_mode Markdown — екрануємо службові символи
+function asstTgEscape_(s) {
+  return String(s).replace(/([_*`\[])/g, '\\$1');
+}
+
+// JSON-API (doPost type: "assistant") — той самий чат для скриптів і перевірки
+function assistantApi_(data) {
+  if (data.type === 'assistant_confirm') return assistantConfirm(data.k, data.token, !!data.accept);
+  return assistantChat(data.k, data.messages, !!data.debug);
+}
+
+
+// ===== assistantGuide.js =====
+// Інструкція для людей, незнайомих із системою. Помічник віддає її моделі на питання «як…»
+// (інструмент get_guide). Писати простою мовою, без технічних термінів.
+
+const ASSISTANT_GUIDE = `
+# Як влаштований будинок
+
+Будинком керує контролер. Він сам вмикає й вимикає полив, зарядку машини, опалення кімнат
+за налаштуваннями — кожна така автоматизація називається «застосунок» і має зрозумілу назву:
+«Полив газону», «Зарядка 7 кВт», «Зал» (термостат кімнати) тощо.
+
+Контролер раз на хвилину повідомляє стан у хмару й забирає звідти команди. Тому:
+- стан у помічнику — за останню хвилину;
+- команда, яку ви підтвердили, виконається протягом хвилини, не миттєво;
+- якщо в будинку немає інтернету чи світла, помічник покаже, коли контролер востаннє був на зв'язку.
+
+# Що можна зробити через помічника
+
+## Увімкнути або вимкнути щось зараз
+Скажіть, що увімкнути: «увімкни полив газону», «вимкни зарядку 7 кВт».
+Помічник покаже кнопку «Так» — дія виконується лише після неї.
+Увімкнений вручну полив або зарядка працюють, доки їх не вимкнуть (або доки не спрацює розклад).
+
+## Розклад: щоб вмикалося само
+Розклад — це події «увімкнути о … і вимкнути о … (або через стільки-то хвилин), щодня чи в певні дні».
+Приклади:
+- «Зарядку 7 кВт щоночі з 23:00 до 07:00» — нічний тариф дешевший, машина заряджається вночі.
+- «Полив газону щодня о 6:00 на 30 хвилин».
+- «Полив клумби в понеділок, середу й п'ятницю о 7:00 на 20 хвилин».
+Можна подивитися розклад («що в розкладі для поливу?»), змінити час чи дні або видалити подію.
+Подію можна тимчасово вимкнути, не видаляючи («вимкни нічну зарядку в розкладі»).
+
+## Дізнатися, що відбувається
+- «Що зараз у будинку?» — коротко про всі застосунки.
+- «Яка температура в залі?», «Скільки заряду в машині?» — про один застосунок.
+- «Щось не працює?» — тривоги, датчики без зв'язку, команди з помилкою.
+- «Яка була температура в спальні вчора?» — історія за день: мінімум, максимум, погодинно.
+- «Чи виконалась команда?» — що вже виконано, що ще чекає.
+
+# Опалення кімнат (термостати)
+Кожна кімната має свій термостат: коли в кімнаті холодніше за нижню межу, відкривається
+клапан і вмикається котел; коли тепліше за верхню — вимикається. Вночі межі можуть бути нижчими.
+Змінити межі (бажану температуру) через помічника поки не можна — це робиться на сторінці
+налаштувань будинку або через власника.
+
+# Тривоги
+- «Стан мережі 220В» — чи є світло в будинку.
+- «УЗО» — чи не вибило захисний автомат.
+Якщо помічник показує тривогу — повідомте власника будинку.
+
+# Чого помічник не робить
+- не змінює налаштувань застосунків (межі температур, потужність тощо);
+- не додає нові пристрої й застосунки;
+- не перезапускає систему.
+Для цього зверніться до власника будинку.
+`;
+
+
+// ===== assistantWeb.js =====
+// Сторінка чату-помічника: GET /exec?k=<особистий ключ>.
+// Розгортання анонімне (його ж використовує контролер), тож без дійсного ключа
+// сторінка не віддається. Ключі видає власник на сторінці «Доступ» приватного інтерфейсу.
+
+function chatPage_(e) {
+  // адреса для посилань — з властивостей (deploy.js), див. controllerUrl_()
+  const key = (e && e.parameter && e.parameter.k) || '';
+  const who = asstWho_(key);
+
+  if (!who) {
+    return HtmlService.createHtmlOutput(
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<div style="font:16px/1.5 system-ui,sans-serif;padding:24px;max-width:420px;margin:auto">' +
+      '<h2>🏠 Будинок</h2><p>Посилання недійсне або доступ відкликано.</p>' +
+      '<p>Попросіть у власника будинку нове посилання.</p></div>')
+      .setTitle('Будинок');
+  }
+
+  const t = bundleTemplate_('chat');
+  t.key = key;
+  t.who = who;
+
+  return t.evaluate()
+    .setTitle('Будинок — помічник')
+    .setFaviconUrl('https://cdn-icons-png.flaticon.com/512/1946/1946488.png')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1')
+    .addMetaTag('mobile-web-app-capable', 'yes')
+    .addMetaTag('apple-mobile-web-app-capable', 'yes');
+}
+
+
+// ===== commands.js =====
+const QUEUE_PROPERTY = "command_queue";
+
+function delete_que()
+{
+  
+PropertiesService.getScriptProperties().deleteProperty('command_queue');
+//PropertiesService.getScriptProperties().deleteProperty('watchdog_alerts');
+
+
+}
+
+function loadCommandQueue() {
+
+  const raw =
+    PropertiesService
+      .getScriptProperties()
+      .getProperty(QUEUE_PROPERTY);
+
+  if (!raw)
+    return [];
+
+  try {
+    return JSON.parse(raw);
+  }
+  catch (e) {
+    return [];
+  }
+}
+
+function saveCommandQueue(queue) {
+
+  PropertiesService
+    .getScriptProperties()
+    .setProperty(
+      QUEUE_PROPERTY,
+      JSON.stringify(queue)
+    );
+}
+
+function enqueueCommand(type, payload, controllerId)
+{
+  const queue =
+    loadCommandQueue();
+
+  // save_settings/save_scheduler
+  const existing =
+    queue.find(cmd =>
+      cmd.status === "pending" &&
+      cmd.type === type &&
+      cmd.controllerId === controllerId
+    );
+
+  if (
+    existing &&
+    (
+      type === "save_settings" ||
+      type === "save_scheduler"
+    )
+  )
+  {
+    existing.payload = payload;
+    existing.created = Date.now();
+
+    saveCommandQueue(queue);
+
+    return existing.id;
+  }
+
+  // set_control
+  if (
+    type === "set_control" &&
+    payload &&
+    payload.key
+  )
+  {
+    const existingControl =
+      queue.find(cmd =>
+        cmd.status === "pending" &&
+        cmd.type === "set_control" &&
+        cmd.controllerId === controllerId &&
+        cmd.payload &&
+        cmd.payload.key === payload.key
+      );
+
+    if (existingControl)
+    {
+      existingControl.payload = payload;
+      existingControl.created = Date.now();
+
+      saveCommandQueue(queue);
+
+      return existingControl.id;
+    }
+  }
+
+  // універсальна перевірка дубля
+  const payloadJson =
+    JSON.stringify(payload || {});
+
+  const duplicate =
+    queue.find(cmd =>
+      cmd.status === "pending" &&
+      cmd.type === type &&
+      cmd.controllerId === controllerId &&
+      JSON.stringify(cmd.payload || {}) === payloadJson
+    );
+
+  if (duplicate)
+    return duplicate.id;
+
+  const cmd = {
+    id: "cmd_" + Date.now(),
+    type: type,
+    created: Date.now(),
+    status: "pending",
+    payload: payload,
+    controllerId: controllerId
+  };
+
+  queue.push(cmd);
+
+  saveCommandQueue(queue);
+
+  return cmd.id;
+}
+
+function getPendingCommands() {
+
+  const queue =
+    loadCommandQueue();
+
+  return queue.filter(
+    c => c.status === "pending"
+  );
+}
+
+function acknowledgeCommand(cmdId) {
+
+  let queue =
+    loadCommandQueue();
+
+  queue = queue.filter(
+    c => c.id !== cmdId
+  );
+
+  saveCommandQueue(queue);
+
+  return true;
+}
+
+function queueSaveSettings(
+  controllerId,
+  settings
+) {
+  return enqueueCommand(
+    
+    "save_settings",
+    settings,
+    controllerId
+  );
+}
+
+function queueSaveScheduler(
+  controllerId,
+  events
+)
+{
+  return enqueueCommand(
+    
+    "save_scheduler",
+    {
+      events: events
+    },
+    controllerId
+  );
+}
+
+// Контролер бере прогноз Open-Meteo по HTTP зі своєї IP і шле його в наступному
+// знімку (поле forecast). urls — лише http://api.open-meteo.com/…, sig — підпис
+// конфігурації масивів, контролер повертає його разом із відповідями.
+// Одна команда в черзі: нова замінює payload попередньої
+function queueFetchForecast(controllerId, urls, sig)
+{
+  // Попередні fetch_forecast цього контролера прибираємо в будь-якому статусі:
+  // стара прошивка відповідає на невідому команду помилкою, і без цього
+  // в черзі щогодини лишалась би ще одна
+  const queue =
+    loadCommandQueue().filter(cmd =>
+      !(cmd.type === "fetch_forecast" && cmd.controllerId === controllerId)
+    );
+
+  saveCommandQueue(queue);
+
+  return enqueueCommand("fetch_forecast", { urls: urls, sig: sig }, controllerId);
+}
+
+function queueControl(
+  controllerId,
+  controlKey,
+  state
+) {
+
+  return enqueueCommand(
+    "set_control",
+    {
+      key: controlKey,
+      value: state
+    },
+    controllerId
+  );
+}
+
+function queueRestartController(controllerId)
+{
+  return enqueueCommand(
+    "restart",
+    {},
+    controllerId
+  );
+}
+
+function acknowledgeCommands(ids)
+{
+  const props =
+    PropertiesService.getScriptProperties();
+
+  let queue =
+    JSON.parse(
+      props.getProperty("command_queue") || "[]"
+    );
+
+  queue = queue.filter(
+    cmd => !ids.includes(cmd.id)
+  );
+
+  props.setProperty(
+    "command_queue",
+    JSON.stringify(queue)
+  );
+}
+
+// ===== customAppApi.js =====
+// ============================================================
+// Вікно для конструктора додатків (окремий проєкт «Domovyk — конструктор»,
+// apps-script/domovyk/runner/). Код користувача виконується ТАМ, а не тут: у цього
+// проєкту — секрети (Telegram, SmartESS, ключі), у виконавця — лише свій ключ.
+//
+// Два запити на прохід виконавця (POST на розгортання контролера, type "custom_app_runner"):
+//   op "tick"   — увімкнені додатки конструктора, їхній стан, значення й керування контролерів;
+//   op "commit" — результати: стан, статус картки, команди реле, повідомлення в Telegram.
+// Кожну дію перевіряємо: додаток увімкнений і справді «custom_app», керування існує, ліміти.
+// Ключ — SHA-256 у властивостях (майстер «Налаштувати», крок «Конструктор»).
+// ============================================================
+
+const RUNNER_KEY_HASH_PROP = "runner_key_sha256";
+const RUNNER_MAX_ACTIONS = 50;      // дій за один прохід
+const RUNNER_MAX_TG = 1000;         // символів у повідомленні Telegram
+const RUNNER_MAX_STATE = 8000;      // символів JSON стану одного додатка
+
+function runnerOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function customAppRunnerApi_(data) {
+  const want = PropertiesService.getScriptProperties().getProperty(RUNNER_KEY_HASH_PROP);
+  if (!want || sha256Hex_(String(data.key || "")) !== want)
+    return runnerOut_({ result: "error", message: "bad runner key" });
+
+  if (data.op === "tick") return runnerOut_(runnerTick_());
+  if (data.op === "commit") return runnerOut_(runnerCommit_(data.actions));
+  return runnerOut_({ result: "error", message: "unknown op" });
+}
+
+function runnerTick_() {
+  registerCustomAppType();
+  const instances = getEnabledInstancesForAllControllers(CUSTOM_APP_ID);
+  const ids = [...new Set(instances.map(i => i.controllerId))];
+  return {
+    result: "ok",
+    instances: instances.map(i => Object.assign({}, i, {
+      state: getInstanceState(CUSTOM_APP_ID, i.controllerId, i.id)
+    })),
+    controllers: ids.map(id => ({
+      id: id,
+      values: getValuesList(id),
+      controls: getControlsListForEnergy(id)
+    }))
+  };
+}
+
+function runnerCommit_(actions) {
+  if (!Array.isArray(actions)) return { result: "error", message: "actions" };
+  if (actions.length > RUNNER_MAX_ACTIONS) actions = actions.slice(0, RUNNER_MAX_ACTIONS);
+
+  // дозволені додатки: лише увімкнені custom_app — за ключем controllerId/instanceId
+  const enabled = {};
+  getEnabledInstancesForAllControllers(CUSTOM_APP_ID).forEach(i => { enabled[i.controllerId + "/" + i.id] = i; });
+  const controlsOf = {};
+  const done = [], rejected = [];
+
+  actions.forEach((a, n) => {
+    const inst = a && enabled[a.controllerId + "/" + a.instanceId];
+    if (!inst) { rejected.push(n + ": додаток не знайдено або вимкнено"); return; }
+
+    switch (a.t) {
+      case "state": {
+        const json = JSON.stringify(a.state === undefined ? null : a.state);
+        if (json.length > RUNNER_MAX_STATE) { rejected.push(n + ": стан завеликий"); return; }
+        saveInstanceState(CUSTOM_APP_ID, inst.controllerId, inst.id, JSON.parse(json));
+        break;
+      }
+      case "status":
+        publishInstanceStatus(CUSTOM_APP_ID, inst.controllerId, inst, a.status || {});
+        break;
+      case "control": {
+        const list = controlsOf[inst.controllerId] ||
+                     (controlsOf[inst.controllerId] = getControlsListForEnergy(inst.controllerId));
+        if (!list.some(c => String(c.key) === String(a.key))) { rejected.push(n + ": немає керування " + a.key); return; }
+        const v = a.value;
+        const value = v !== null && typeof v === "object" ? v : { state: Number(v) || 0 };
+        queueControl(inst.controllerId, a.key, value);
+        break;
+      }
+      case "telegram":
+        sendTelegram(String(a.text || "").slice(0, RUNNER_MAX_TG));
+        break;
+      default:
+        rejected.push(n + ": невідома дія " + a.t);
+        return;
+    }
+    done.push(n);
+  });
+
+  return { result: "ok", done: done.length, rejected: rejected };
+}
+
+
+// ===== data.js =====
+function testGetStatus()
+{
+  Logger.log(JSON.stringify(getStatus()));
+  Logger.log(getWeatherController().weatherToken);
+
+}
+
+function getHistorySheet() {
+  //throw new Error("Get hisory sheet entered");
+  const props =
+    PropertiesService.getScriptProperties();
+
+  let spreadsheetId =
+    props.getProperty("history_sheet_id");
+
+  let ss;
+
+  //--------------------------------------------------
+  // Перше створення Spreadsheet
+  //--------------------------------------------------
+
+  if (!spreadsheetId) {
+    ss =
+      SpreadsheetApp.create(
+        "SmartHome History"
+      );
+
+    spreadsheetId =
+      ss.getId();
+
+    props.setProperty(
+      "history_sheet_id",
+      spreadsheetId
+    );
+
+    props.setProperty(
+      "history_sheet_url",
+      ss.getUrl()
+    );
+
+    let sheet =
+      ss.getSheets()[0];
+
+    sheet.setName("History");
+
+    sheet.appendRow([
+      "Timestamp",
+      "Controller",
+      "Key",
+      "Label",
+      "Value",
+      "Unit"
+    ]);
+
+    sheet
+      .getRange(1, 1, 1, 6)
+      .setFontWeight("bold");
+
+    sheet.setFrozenRows(1);
+
+    Logger.log(
+      "History spreadsheet created: " +
+      ss.getUrl()
+    );
+
+    return sheet;
+  }
+
+  //--------------------------------------------------
+  // Відкриваємо існуючу таблицю
+  //--------------------------------------------------
+
+  ss =
+    SpreadsheetApp.openById(
+      spreadsheetId
+    );
+
+  let sheet =
+    ss.getSheetByName("History");
+
+  //--------------------------------------------------
+  // Якщо лист видалили
+  //--------------------------------------------------
+
+  if (!sheet) {
+    sheet =
+      ss.insertSheet("History");
+
+    sheet.appendRow([
+      "Timestamp",
+      "Controller",
+      "Key",
+      "Label",
+      "Value",
+      "Unit"
+    ]);
+
+    sheet
+      .getRange(1, 1, 1, 6)
+      .setFontWeight("bold");
+
+    sheet.setFrozenRows(1);
+  }
+
+  // Зайві порожні стовпці (новий аркуш має 26) теж рахуються в ліміт клітинок файлу —
+  // 2026-11-16 на 769 тис. рядків × 26 запис зупинився. Даних — лише 6 стовпців
+  const maxCols = sheet.getMaxColumns();
+  if (maxCols > 6)
+    sheet.deleteColumns(7, maxCols - 6);
+
+  return sheet;
+}
+
+function shouldSaveHistory(
+  cache,
+  controllerId,
+  key,
+  value,
+  unit,
+  ts,
+  historyRules) {
+  const cacheKey =
+    controllerId + ":" + key;
+
+  const prevText =
+    cache.get(cacheKey);
+
+  const now =
+    Math.floor(
+      ts.getTime() / 1000
+    );
+
+  //--------------------------------------------------
+  // Перший запис
+  //--------------------------------------------------
+
+  if (!prevText) {
+    cache.put(
+      cacheKey,
+      JSON.stringify({
+        value: value,
+        ts: now
+      }),
+      21600      // 6 годин
+    );
+
+    return true;
+  }
+
+  const prev =
+    JSON.parse(prevText);
+
+  //--------------------------------------------------
+  // Для дискретних параметрів
+  //--------------------------------------------------
+
+  if (!unit) {
+    if (String(prev.value) === String(value))
+      return false;
+
+    cache.put(
+      cacheKey,
+      JSON.stringify({
+        value: value,
+        ts: now
+      }),
+      21600
+    );
+
+    return true;
+  }
+
+  //--------------------------------------------------
+  // Аналогові параметри
+  //--------------------------------------------------
+
+  const rule =
+    historyRules[unit];
+
+  if (!rule) {
+    cache.put(
+      cacheKey,
+      JSON.stringify({
+        value: value,
+        ts: now
+      }),
+      21600
+    );
+
+    return true;
+  }
+
+  const delta =
+    Math.abs(
+      Number(value) -
+      Number(prev.value)
+    );
+
+  const elapsed =
+    now - prev.ts;
+
+  if (
+    delta >= rule.threshold ||
+    elapsed >= rule.period
+  ) {
+    cache.put(
+      cacheKey,
+      JSON.stringify({
+        value: value,
+        ts: now
+      }),
+      21600
+    );
+
+    return true;
+  }
+
+  return false;
+}
+
+function saveHistory(data)
+{
+  const sheet =
+    getHistorySheet();
+
+  const rows = [];
+
+  const cache =
+    CacheService.getScriptCache();
+
+  const historyRules =
+  {
+    "°C": { period: 300, threshold: 0.2 },
+    "%":  { period: 300, threshold: 1 },
+    "В":  { period: 60,  threshold: 1 },
+    "Вт": { period: 60,  threshold: 20 },
+    "кВт":{ period: 60,  threshold: 0.02 }
+  };
+
+  //--------------------------------------------------
+  // Час контролера
+  //--------------------------------------------------
+
+  const ts =
+    data.status &&
+    data.status.localtime &&
+    data.status.localtime.iso
+      ? new Date(
+          data.status.localtime.iso.replace(" ","T")
+        )
+      : new Date();
+
+  const controllerId =
+    data.controllerId || "";
+
+  //--------------------------------------------------
+  // values[]
+  //--------------------------------------------------
+
+  if (
+    data.values &&
+    data.values.values
+  )
+  {
+    data.values.values.forEach(v =>
+    {
+      if (v.valid !== true)
+        return;
+
+      if (
+        shouldSaveHistory(
+          cache,
+          controllerId,
+          v.key,
+          v.value,
+          "",
+          ts,
+          historyRules
+        )
+      )
+      {
+        rows.push([
+          ts,
+          controllerId,
+          v.key,
+          v.label || "",
+          v.value,
+          ""
+        ]);
+      }
+    });
+  }
+
+  //--------------------------------------------------
+  // status[]
+  //--------------------------------------------------
+
+  if (
+    data.status &&
+    data.status.status
+  )
+  {
+    data.status.status.forEach(s =>
+    {
+      if (
+        s.key === undefined ||
+        s.value === undefined
+      )
+      {
+        return;
+      }
+
+      if (
+        shouldSaveHistory(
+          cache,
+          controllerId,
+          s.key,
+          s.value,
+          s.unit || "",
+          ts,
+          historyRules
+        )
+      )
+      {
+        rows.push([
+          ts,
+          controllerId,
+          s.key,
+          s.label || "",
+          s.value,
+          s.unit || ""
+        ]);
+      }
+    });
+  }
+
+  //--------------------------------------------------
+  // Запис у таблицю
+  //--------------------------------------------------
+
+  if (rows.length)
+  {
+    sheet
+      .getRange(
+        sheet.getLastRow() + 1,
+        1,
+        rows.length,
+        6
+      )
+      .setValues(rows);
+  }
+}
+
+// --------------------------------------------------
+// Історія: робочий файл — останні N днів; старше — у місячних файлах архіву
+// --------------------------------------------------
+// Таблиця Google має ліміт клітинок на файл: «SmartHome History» за 4 місяці (≈6 тис. рядків
+// на добу) уперся в нього 2026-11-16, і запис зупинився. Тепер щогодини archiveHistory()
+// переносить рядки, старші за history_keep_days (60), у файли «SmartHome History РРРР-ММ»
+// (тека «SmartHome History — архів»): спершу копія, потім видалення з робочого.
+// getHistory() читає робочий файл з кінця шматками — лише до потрібної дати; старші дати —
+// з місячного файлу архіву.
+
+const HISTORY_KEEP_DAYS_DEFAULT = 60;
+const HISTORY_ARCHIVE_PROP = "history_archive_files";   // {"2026-07": fileId}
+const HISTORY_ARCHIVE_FOLDER = "SmartHome History — архів";
+const HISTORY_CHUNK = 20000;                             // рядків за одне читання
+const HISTORY_HEADER = ["Timestamp", "Controller", "Key", "Label", "Value", "Unit"];
+
+function historyKeepDays_() {
+  const v = Number(PropertiesService.getScriptProperties().getProperty("history_keep_days"));
+  return v >= 7 ? v : HISTORY_KEEP_DAYS_DEFAULT;
+}
+
+function getHistoryKeepDays() {
+  return historyKeepDays_();
+}
+
+function setHistoryKeepDays(days) {
+  const v = Math.round(Number(days));
+  if (!(v >= 7 && v <= 365)) throw new Error("від 7 до 365 днів");
+  PropertiesService.getScriptProperties().setProperty("history_keep_days", String(v));
+  return v;
+}
+
+// Місячний файл архіву; create — створити, якщо ще немає
+function historyArchiveSheet_(month, create) {
+  const props = PropertiesService.getScriptProperties();
+  const map = JSON.parse(props.getProperty(HISTORY_ARCHIVE_PROP) || "{}");
+
+  if (map[month]) {
+    try {
+      return SpreadsheetApp.openById(map[month]).getSheetByName("History");
+    } catch (e) {
+      if (!create) return null;   // файл видалили — створимо заново
+    }
+  }
+  if (!create) return null;
+
+  const folders = DriveApp.getFoldersByName(HISTORY_ARCHIVE_FOLDER);
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(HISTORY_ARCHIVE_FOLDER);
+
+  const ss = SpreadsheetApp.create("SmartHome History " + month);
+  DriveApp.getFileById(ss.getId()).moveTo(folder);
+
+  const sheet = ss.getSheets()[0];
+  sheet.setName("History");
+  sheet.getRange(1, 1, 1, 6).setValues([HISTORY_HEADER]).setFontWeight("bold");
+  sheet.setFrozenRows(1);
+  sheet.deleteColumns(7, sheet.getMaxColumns() - 6);
+
+  map[month] = ss.getId();
+  props.setProperty(HISTORY_ARCHIVE_PROP, JSON.stringify(map));
+  return sheet;
+}
+
+// Перелік місячних файлів архіву (для сторінки налаштувань)
+function getHistoryArchiveList() {
+  const map = JSON.parse(PropertiesService.getScriptProperties().getProperty(HISTORY_ARCHIVE_PROP) || "{}");
+  return Object.keys(map).sort().map(m => ({ month: m, url: "https://docs.google.com/spreadsheets/d/" + map[m] }));
+}
+
+// Щогодини (тригер installHistoryArchiveTrigger): старі рядки — в архів. Не довше ~4 хв за раз:
+// перший прогін (місяці історії) розтягнеться на кілька годин, далі — секунди
+function archiveHistory() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
+
+  try {
+    const sheet = getHistorySheet();
+    const cutoff = new Date();
+    cutoff.setHours(0, 0, 0, 0);
+    cutoff.setDate(cutoff.getDate() - historyKeepDays_());
+
+    const tz = Session.getScriptTimeZone();
+    const t0 = Date.now();
+
+    while (Date.now() - t0 < 4 * 60000) {
+      const last = sheet.getLastRow();
+      if (last < 2) break;
+
+      const n = Math.min(HISTORY_CHUNK, last - 1);
+      const vals = sheet.getRange(2, 1, n, 6).getValues();
+
+      // рядки йдуть за часом — старі на початку (порожні рядки без дати теж прибираємо)
+      let k = 0;
+      while (k < vals.length && (!(vals[k][0] instanceof Date) || vals[k][0] < cutoff)) k++;
+      if (!k) break;
+
+      const byMonth = {};
+      for (let i = 0; i < k; i++) {
+        const ts = vals[i][0];
+        if (!(ts instanceof Date)) continue;
+        const m = Utilities.formatDate(ts, tz, "yyyy-MM");
+        (byMonth[m] = byMonth[m] || []).push(vals[i]);
+      }
+
+      Object.keys(byMonth).forEach(m => {
+        const arch = historyArchiveSheet_(m, true);
+        const rows = byMonth[m];
+        arch.getRange(arch.getLastRow() + 1, 1, rows.length, 6).setValues(rows);
+      });
+      SpreadsheetApp.flush();
+
+      // копія записана — лише тепер видаляємо з робочого файлу
+      sheet.deleteRows(2, k);
+
+      if (k < n) break;
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function installHistoryArchiveTrigger() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === "archiveHistory")
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("archiveHistory").timeBased().everyHours(1).create();
+}
+
+// Точки ключа за день з одного аркуша — з кінця, шматками, поки не дійдемо до дня раніше.
+// reachedStart — дійшли до першого рядка аркуша, а день ще не почався (може бути в архіві)
+function historyScan_(sheet, key, day, nextDay) {
+  const result = [];
+  let end = sheet.getLastRow();
+  let reachedStart = false;
+
+  while (end >= 2) {
+    const start = Math.max(2, end - HISTORY_CHUNK + 1);
+    const vals = sheet.getRange(start, 1, end - start + 1, 5).getValues();
+    let earlier = false;
+
+    for (let i = vals.length - 1; i >= 0; i--) {
+      const ts = vals[i][0];
+      if (!(ts instanceof Date)) continue;
+      if (ts < day) { earlier = true; break; }
+      if (ts >= nextDay || String(vals[i][2]) !== String(key)) continue;
+      result.push({ ts: ts.getTime() / 1000, value: Number(vals[i][4]) });
+    }
+
+    if (earlier) break;
+    if (start === 2) reachedStart = true;
+    end = start - 1;
+  }
+
+  return { points: result.reverse(), reachedStart: reachedStart };
+}
+
+function getHistory(key, dateStr)
+{
+  const day = dateStr ? new Date(dateStr) : new Date();
+  day.setHours(0, 0, 0, 0);
+
+  const nextDay = new Date(day);
+  nextDay.setDate(nextDay.getDate() + 1);
+
+  const work = historyScan_(getHistorySheet(), key, day, nextDay);
+  if (work.points.length || !work.reachedStart)
+    return work.points;
+
+  // у робочому файлі такого дня вже немає — місячний файл архіву
+  const arch = historyArchiveSheet_(Utilities.formatDate(day, Session.getScriptTimeZone(), "yyyy-MM"), false);
+  return arch ? historyScan_(arch, key, day, nextDay).points : [];
+}
+
+    function test1() {
+
+      Logger.log(getSettingsData("AA:BB:CC:DD:EE:FF"));
+    }
+    function getSettingsData(controllerId) {
+      const json =
+        PropertiesService
+          .getScriptProperties()
+          .getProperty("last_status");
+
+      if (!json) {
+        return {
+          night_start: 23,
+          night_end: 8,
+          lat: 0,
+          lon: 0
+        };
+      }
+
+      const controllers =
+        JSON.parse(json);
+
+      const controller =
+        controllers.find(
+          c => c.controllerId === controllerId
+        );
+
+      if (!controller) {
+        return {
+          night_start: 23,
+          night_end: 8,
+          lat: 0,
+          lon: 0
+        };
+      }
+
+      return {
+        night_start:
+          controller?.status?.localtime?.night_start ?? 23,
+
+        night_end:
+          controller?.status?.localtime?.night_end ?? 8,
+
+        lat:
+          controller?.status?.localtime?.lat ?? 0,
+
+        lon:
+          controller?.status?.localtime?.lon ?? 0
+      };
+    }
+
+    function getSchedulerData(controllerId) {
+      const json =
+        PropertiesService
+          .getScriptProperties()
+          .getProperty("last_status");
+
+      if (!json) {
+        return {
+          controls: [],
+          events: []
+        };
+      }
+
+      const controllers =
+        JSON.parse(json);
+
+      const controller =
+        controllers.find(
+          c => c.controllerId === controllerId
+        );
+
+      if (!controller) {
+        return {
+          controls: [],
+          events: []
+        };
+      }
+
+      return {
+        controls:
+          controller.controls?.controls || [],
+
+        events:
+          controller.scheduler?.events || []
+      };
+    }
+
+    function getStatus() {
+      const props =
+        PropertiesService.getScriptProperties();
+
+      const json =
+        props.getProperty("last_status");
+
+      if (!json)
+        return [];
+
+      const controllers =
+        JSON.parse(json);
+
+      const result = controllers.map(c => ({
+        fwVersion: c.fwVersion,
+        controllerId: c.controllerId,
+        localtime: c.status?.localtime || {},
+        status: c.status?.status || []
+      }));
+
+
+  result.push({
+    fwVersion: "",
+    controllerId: "cloud",
+    localtime: {},
+    status: getCloudStatus()
+  });
+
+return result;
+    }
+
+    function getWeatherController() {
+      const props =
+        PropertiesService.getScriptProperties();
+
+      const json =
+        props.getProperty("last_status");
+
+      if (!json)
+        return null;
+
+      const controllers =
+        JSON.parse(json);
+
+      return controllers.find(c =>
+        c &&
+        c.weatherToken &&
+        c.weatherToken.trim() !== "" &&
+        c.status &&
+        c.status.localtime &&
+        typeof c.status.localtime.lat === "number" &&
+        typeof c.status.localtime.lon === "number" &&
+        c.status.localtime.lat !== 0 &&
+        c.status.localtime.lon !== 0
+      ) || null;
+    }
+
+    function getWeatherConfig() {
+      const controller =
+        getWeatherController();
+
+      if (!controller) {
+        return {
+          error: "weather config not found"
+        };
+      }
+
+      return {
+        controllerId:
+          controller.controllerId,
+
+        weatherToken:
+          controller.weatherToken,
+
+        lat:
+          controller.status.localtime.lat,
+
+        lon:
+          controller.status.localtime.lon
+      };
+    }
+
+    function getControllers() {
+      const json =
+        PropertiesService
+          .getScriptProperties()
+          .getProperty("last_status");
+
+      if (!json)
+        return [];
+
+      return JSON.parse(json).map(c => ({
+        id: c.controllerId,
+        name: c.name || c.controllerId,
+        fwVersion: c.fwVersion
+      }));
+    }
+
+
+// ===== energyManager.js =====
+// ============================================================
+// Енергоменеджер: рішення про зарядку домашньої батареї від
+// мережі на основі SOC, середнього споживання та прогнозу сонця
+// (Open-Meteo, радіація на площину кожного масиву панелей).
+//
+// Одноразове налаштування після clasp push:
+//   виконати installEnergyManagerTrigger() вручну в редакторі
+//   Apps Script (створює time-driven тригер energyManagerTick).
+// ============================================================
+
+const ENERGY_APP_ID = "energy_manager";
+
+const ENERGY_CONFIG_PROPERTY = "energy_manager_config"; // legacy, лише для міграції
+const ENERGY_STATE_PROPERTY  = "energy_manager_state";
+
+const ENERGY_DEFAULTS = {
+  batteryCapacityKWh: 12,
+  targetSocPercent:   90,
+  reserveSocPercent:  30,    // нижче цього SOC батарея не має опускатися (запас на відключення)
+  performanceRatio:   0.8,   // втрати інвертора, нагрів панелей, дроти
+  defaultTilt:        35,    // масив за замовчуванням, поки геометрію не задано
+  defaultAzimuth:     180,   // за компасом: 180° — південь
+  reportLeadHours:    1.5,   // щоденне рішення — за 1,5 год до нічного тарифу (21:30)
+  morningLeadHours:   0.5,   // ранковий звіт «прогноз vs факт» — через 0,5 год після ночі (08:30)
+  fullSocPercent:     98,    // SOC, з якого батарея «повна» і генерацію могло бути обмежено
+  immediateTriggerPercent: 3,  // негайний заряд — лише коли прогноз до ночі нижче резерву більше ніж на 3 %
+  immediateMarginPercent:  5   // і лише до SOC, з яким прогноз до ночі на 5 % вище резерву (не вище цілі)
+};
+
+// Фіксований id «своєї» події в scheduler.json. Має влазити в int32: більші
+// числа ArduinoJson на контролері зберігає як float (7 значущих цифр) —
+// 900000000001 поверталось як 900000000000, подія не впізнавалась і щовечора
+// додавалась нова (дублікати «Нічна зарядка (енергоменеджер)»)
+const ENERGY_NIGHT_EVENT_ID = 900000001;
+const ENERGY_NIGHT_EVENT_LEGACY_IDS = [900000000001, 900000000000];
+const ENERGY_NIGHT_EVENT_NAME = "Нічна зарядка (енергоменеджер)";
+
+// Формат команди реле: payload.value = { state } (так його читає контролер).
+// Зберігається в стані — за ним видно, чи останню команду вже слали правильно
+const ENERGY_CONTROL_PAYLOAD = "state_obj";
+
+// --------------------------------------------------
+// Реєстрація в магазині застосунків
+// --------------------------------------------------
+
+function registerEnergyManagerApp() {
+  registerApp({
+    id: ENERGY_APP_ID,
+    name: "Енергоменеджер",
+    icon: "fa-bolt",
+    defaultView: "card",   // картка з SOC, генерацією, споживанням і прогнозом
+    singleton: true,
+    hasCustomUI: true,
+    customPage: "energy"
+    // driveFileId навмисно не передаємо — застосунок вбудований
+    // прямо в бібліотеку cloudless, а не лежить окремим файлом
+    // у папці магазину.
+  });
+}
+
+// --------------------------------------------------
+// Одноразова міграція старого формату конфігу
+// (energy_manager_config: { [controllerId]: cfg }) у generic
+// сховище інстансів магазину застосунків (appStore.js).
+// --------------------------------------------------
+
+function migrateLegacyEnergyConfig_() {
+
+  const props = PropertiesService.getScriptProperties();
+
+  const legacyJson = props.getProperty(ENERGY_CONFIG_PROPERTY);
+
+  if (!legacyJson)
+    return;
+
+  let legacyConfigs;
+
+  try {
+    legacyConfigs = JSON.parse(legacyJson);
+  } catch (e) {
+    props.deleteProperty(ENERGY_CONFIG_PROPERTY);
+    return;
+  }
+
+  Object.keys(legacyConfigs).forEach(controllerId => {
+
+    const alreadyMigrated =
+      getAppInstances(ENERGY_APP_ID, controllerId).length > 0;
+
+    if (alreadyMigrated)
+      return;
+
+    saveAppInstance(
+      ENERGY_APP_ID,
+      controllerId,
+      Object.assign({ id: "default" }, legacyConfigs[controllerId])
+    );
+  });
+
+  props.deleteProperty(ENERGY_CONFIG_PROPERTY);
+}
+
+// --------------------------------------------------
+// Конфігурація (per controllerId, інстанс id:"default")
+// --------------------------------------------------
+
+function getEnergyConfig(controllerId) {
+
+  registerEnergyManagerApp();
+  migrateLegacyEnergyConfig_();
+
+  const existing =
+    getAppInstances(ENERGY_APP_ID, controllerId)
+      .find(i => i.id === "default") || {};
+
+  return Object.assign(
+    {
+      controllerId: controllerId,
+      id: "default",
+      enabled: false,
+      socKey: null,
+      controlKey: null,
+      batteryCapacityKWh: ENERGY_DEFAULTS.batteryCapacityKWh,
+      avgConsumptionKW: null,
+      solarDesignPowerW: null,   // legacy: використовується, лише поки solarArrays порожній
+      solarArrays: [],           // [{ powerW, tilt, azimuth }], азимут за компасом
+      targetSocPercent: ENERGY_DEFAULTS.targetSocPercent,
+      reserveSocPercent: ENERGY_DEFAULTS.reserveSocPercent,
+      fullSocPercent: ENERGY_DEFAULTS.fullSocPercent
+    },
+    existing
+  );
+}
+
+function saveEnergyConfig(controllerId, config) {
+
+  const merged =
+    Object.assign(
+      getEnergyConfig(controllerId),
+      config,
+      { id: "default", controllerId: controllerId }
+    );
+
+  saveAppInstance(ENERGY_APP_ID, controllerId, merged);
+
+  if (!merged.enabled) {
+    retractInstanceStatus(ENERGY_APP_ID, controllerId, "default");
+  }
+
+  return merged;
+}
+
+// --------------------------------------------------
+// Стан (останнє прийняте рішення, per controllerId)
+// --------------------------------------------------
+
+function getEnergyStates() {
+  const json =
+    PropertiesService
+      .getScriptProperties()
+      .getProperty(ENERGY_STATE_PROPERTY);
+
+  if (!json)
+    return {};
+
+  try {
+    return JSON.parse(json);
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveEnergyStates(states) {
+  PropertiesService
+    .getScriptProperties()
+    .setProperty(
+      ENERGY_STATE_PROPERTY,
+      JSON.stringify(states)
+    );
+}
+
+function getEnergyStatus(controllerId) {
+  return getEnergyStates()[controllerId] || null;
+}
+
+// --------------------------------------------------
+// Дані контролера — доступні values/controls для UI вибору
+// --------------------------------------------------
+
+function getValuesList(controllerId) {
+  const json =
+    PropertiesService
+      .getScriptProperties()
+      .getProperty("last_status");
+
+  if (!json)
+    return [];
+
+  const controllers = JSON.parse(json);
+
+  const controller =
+    controllers.find(c => c.controllerId === controllerId);
+
+  if (!controller || !controller.values || !controller.values.values)
+    return [];
+
+  return controller.values.values.map(v => ({
+    key: v.key,
+    label: v.label,
+    value: v.value,
+    valid: v.valid
+  }));
+}
+
+function getControlsListForEnergy(controllerId) {
+  return getSchedulerData(controllerId).controls || [];
+}
+
+// --------------------------------------------------
+// Прогноз сонця — Open-Meteo: радіація на площину кожного масиву
+// з урахуванням хмарності, нахилу й орієнтації
+// --------------------------------------------------
+
+// Масиви з налаштувань. Якщо їх не задано — один умовний масив
+// потужністю solarDesignPowerW (35°, південь), прогноз наближений.
+function getSolarArrays_(cfg) {
+  const arrays =
+    (cfg.solarArrays || []).filter(a => Number(a.powerW) > 0);
+
+  if (arrays.length)
+    return { arrays: arrays, approximate: false };
+
+  if (!(Number(cfg.solarDesignPowerW) > 0))
+    return { arrays: [], approximate: true };
+
+  return {
+    arrays: [{
+      powerW: Number(cfg.solarDesignPowerW),
+      tilt: ENERGY_DEFAULTS.defaultTilt,
+      azimuth: ENERGY_DEFAULTS.defaultAzimuth
+    }],
+    approximate: true
+  };
+}
+
+// Компас (0° — північ, 180° — південь) → Open-Meteo (0° — південь, −90° — схід, 90° — захід)
+function compassToOpenMeteoAzimuth_(compass) {
+  let az = Number(compass) - 180;
+
+  while (az > 180) az -= 360;
+  while (az < -180) az += 360;
+
+  return az;
+}
+
+// URL Open-Meteo для одного масиву. scheme "http" — для контролера: йому TLS дорогий,
+// а дані публічні
+function openMeteoUrl_(scheme, lat, lon, tilt, azimuth, fromStr, toStr) {
+  return scheme + "://api.open-meteo.com/v1/forecast" +
+    "?latitude=" + lat +
+    "&longitude=" + lon +
+    "&hourly=global_tilted_irradiance,cloud_cover,is_day" +
+    "&tilt=" + tilt +
+    "&azimuth=" + compassToOpenMeteoAzimuth_(azimuth) +
+    "&timezone=auto" +
+    "&start_date=" + fromStr +
+    "&end_date=" + toStr;
+}
+
+function arrayOpenMeteoUrl_(scheme, a, lat, lon, fromStr, toStr) {
+  return openMeteoUrl_(
+    scheme, lat, lon,
+    Number(a.tilt) || 0,
+    a.azimuth ?? ENERGY_DEFAULTS.defaultAzimuth,
+    fromStr, toStr);
+}
+
+function fetchOpenMeteo_(url) {
+  // Три спроби з паузами: Open-Meteo час від часу відмовляє (з Google — HTTP 429,
+  // спільний добовий ліміт на IP). Причину — у журнал виконань.
+  const pauses = [0, 2000, 5000];
+
+  for (let attempt = 0; attempt < pauses.length; attempt++) {
+    if (pauses[attempt]) Utilities.sleep(pauses[attempt]);
+
+    try {
+      const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+
+      if (res.getResponseCode() !== 200) {
+        console.error("Open-Meteo HTTP " + res.getResponseCode() + ": " +
+          res.getContentText().slice(0, 200));
+
+        // добовий ліміт вичерпано — повтори марні
+        if (res.getResponseCode() === 429) return null;
+        continue;
+      }
+
+      const hourly = JSON.parse(res.getContentText()).hourly;
+
+      if (hourly && hourly.time) return hourly;
+
+      console.error("Open-Meteo: відповідь без hourly");
+    } catch (e) {
+      console.error("Open-Meteo: " + e);
+    }
+  }
+
+  return null;
+}
+
+// Енергія сонця по днях з погодинних відповідей Open-Meteo (по одній на масив,
+// у порядку масивів). GTI — середня потужність за годину, Вт/м², тож сума за
+// день — Вт·год/м²; при 1000 Вт/м² масив віддає паспортну потужність (мінус
+// performanceRatio). Без калібрування — коефіцієнт застосовує викликач.
+function solarDaysFromHourly_(solar, hourlyList, fromStr, toStr) {
+  const days = {};
+  const day = dateStr =>
+    (days[dateStr] = days[dateStr] || { kWh: 0, hourly: new Array(24).fill(0), cloudSum: 0, cloudHours: 0 });
+
+  for (let n = 0; n < solar.arrays.length; n++) {
+    const a = solar.arrays[n];
+    const hourly = hourlyList[n];
+
+    if (!hourly || !hourly.time)
+      return null; // неповний прогноз гірший за відсутній
+
+    hourly.time.forEach((t, i) => {
+      const date = t.slice(0, 10);
+      if (date < fromStr || date > toStr) return;
+
+      const d = day(date);
+      const gti = hourly.global_tilted_irradiance[i] || 0;
+
+      const kWh =
+        gti / 1000 * Number(a.powerW) / 1000 * ENERGY_DEFAULTS.performanceRatio;
+
+      d.kWh += kWh;
+      d.hourly[Number(t.slice(11, 13))] += kWh;
+
+      // хмарність однакова для всіх масивів — рахуємо з першого
+      if (n === 0 && hourly.is_day[i]) {
+        d.cloudSum += hourly.cloud_cover[i] || 0;
+        d.cloudHours++;
+      }
+    });
+  }
+
+  const result = {};
+
+  Object.keys(days).forEach(k => {
+    result[k] = {
+      kWh: days[k].kWh,
+      hourly: days[k].hourly.map(v => Math.round(v * 1000) / 1000),
+      cloudPercent: days[k].cloudHours ? days[k].cloudSum / days[k].cloudHours : null,
+      approximate: solar.approximate,
+      source: "open-meteo"
+    };
+  });
+
+  return Object.keys(result).length ? result : null;
+}
+
+// Прямий запит Open-Meteo з Apps Script, по днях fromStr..toStr.
+// null — масиви не задано або Open-Meteo не відповів
+function forecastSolarDays(cfg, lat, lon, fromStr, toStr) {
+  const solar = getSolarArrays_(cfg);
+
+  if (!solar.arrays.length || !lat || !lon)
+    return null;
+
+  const hourlyList = [];
+
+  for (const a of solar.arrays) {
+    const hourly = fetchOpenMeteo_(arrayOpenMeteoUrl_("https", a, lat, lon, fromStr, toStr));
+    if (!hourly) return null;
+    hourlyList.push(hourly);
+  }
+
+  return solarDaysFromHourly_(solar, hourlyList, fromStr, toStr);
+}
+
+// --------------------------------------------------
+// Open-Meteo через контролер: з Google Open-Meteo часто відповідає 429
+// (спільний добовий ліміт на IP Google), а з домашньої IP ліміт наш власний.
+// Хмара шле команду fetch_forecast зі списком http-URL, контролер бере
+// відповіді й повертає їх у наступному знімку (doPost → forecast_raw_<id>)
+// --------------------------------------------------
+
+const CONTROLLER_FORECAST_PREFIX = "forecast_raw_";
+const CONTROLLER_FORECAST_MAX = 8500;          // байт — ліміт значення Script Properties ~9 КБ
+const CONTROLLER_FORECAST_REFRESH_MS = 50 * 60000;   // просити свіжий раз на ~годину
+
+// Підпис конфігурації: відповіді контролера чинні, лише якщо масиви й координати ті самі
+function forecastSig_(cfg, lat, lon) {
+  const arrays = getSolarArrays_(cfg).arrays
+    .map(a => [a.powerW, a.tilt, a.azimuth].join("/"))
+    .join(";");
+  return Utilities.base64Encode(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, arrays + "@" + lat + "," + lon)
+  ).slice(0, 12);
+}
+
+// Викликає doPost (network.js), коли контролер прислав поле forecast
+function saveControllerForecast_(controllerId, forecast) {
+  // лише погодинна частина — метадані відповіді місця не варті
+  const results = (forecast.results || []).map(r => (r && r.hourly ? { hourly: r.hourly } : null));
+  const json = JSON.stringify({ ts: Date.now(), sig: forecast.sig || "", results: results });
+
+  if (json.length > CONTROLLER_FORECAST_MAX) {
+    console.error("Прогноз від контролера завеликий: " + json.length + " байт");
+    return;
+  }
+
+  PropertiesService.getScriptProperties().setProperty(CONTROLLER_FORECAST_PREFIX + controllerId, json);
+}
+
+function loadControllerForecast_(controllerId) {
+  try {
+    return JSON.parse(
+      PropertiesService.getScriptProperties().getProperty(CONTROLLER_FORECAST_PREFIX + controllerId) || "null"
+    );
+  } catch (e) {
+    return null;
+  }
+}
+
+// Дні з відповідей контролера, якщо вони свіжі й для поточних масивів
+function controllerSolarDays_(controllerId, cfg, lat, lon, fromStr, toStr, maxAgeMs) {
+  const f = loadControllerForecast_(controllerId);
+
+  if (!f || Date.now() - f.ts > maxAgeMs || f.sig !== forecastSig_(cfg, lat, lon))
+    return null;
+
+  const solar = getSolarArrays_(cfg);
+  const hourlyList = (f.results || []).map(r => (r && r.hourly) || null);
+
+  const days = solarDaysFromHourly_(solar, hourlyList, fromStr, toStr);
+  if (days) Object.keys(days).forEach(d => { days[d].viaController = true; });
+
+  return days;
+}
+
+// Попросити контролер оновити прогноз, якщо його дані старші за годину
+function requestControllerForecast_(controllerId, cfg, lat, lon, fromStr, toStr) {
+  const solar = getSolarArrays_(cfg);
+  if (!solar.arrays.length || !lat || !lon) return;
+
+  const f = loadControllerForecast_(controllerId);
+  const sig = forecastSig_(cfg, lat, lon);
+
+  if (f && f.sig === sig && Date.now() - f.ts < CONTROLLER_FORECAST_REFRESH_MS)
+    return;
+
+  queueFetchForecast(
+    controllerId,
+    solar.arrays.map(a => arrayOpenMeteoUrl_("http", a, lat, lon, fromStr, toStr)),
+    sig
+  );
+}
+
+// Скільки сонця ще буде сьогодні від currentHour, з погодинною поправкою calib.
+// GTI Open-Meteo — середнє за попередню годину: hourly[h] — інтервал (h−1, h],
+// тобто година факту h−1.
+function solarRemaining_(dayForecast, currentHour, calib) {
+  if (!dayForecast || !dayForecast.hourly)
+    return 0;
+
+  return dayForecast.hourly.reduce(
+    (sum, kWh, h) =>
+      sum + kWh * calibK_(calib, (h + 23) % 24) * Math.min(Math.max(h - currentHour, 0), 1),
+    0
+  );
+}
+
+// Погодинна симуляція батареї з години fromH до toH (години від півночі
+// baseDate; toH може бути > 24 — наступна доба). Кожну годину — сонце цієї
+// години (× погодинна поправка calib) мінус споживання (нічне/денне за тарифом); вище ємності не
+// заряджається. Повертає енергію в кінці й мінімум на шляху.
+// sunDays — { "YYYY-MM-DD": прогноз із hourly }.
+function simulateBattery_(e0, cap, baseDate, fromH, toH, sunDays, calib, rates, nightStart, nightEnd) {
+  let e = e0;
+  let min = e0;
+  let t = fromH;
+
+  while (t < toH - 1e-9) {
+    const next = Math.min(Math.floor(t) + 1, toH);
+    const dt = next - t;
+
+    const absHour = Math.floor(t);
+    const date = ymd_(new Date(baseDate.getTime() + Math.floor(absHour / 24) * 24 * 3600000));
+    const hourOfDay = absHour % 24;
+
+    // hourly[h] — інтервал (h−1, h], тож година [h, h+1) — це hourly[h+1]
+    const day = sunDays[date];
+    const sun = day && day.hourly ? (day.hourly[hourOfDay + 1] || 0) * calibK_(calib, hourOfDay) * dt : 0;
+
+    const consKW =
+      isInsideWindow(hourOfDay + 0.5, nightStart, nightEnd) ? rates.nightKW : rates.dayKW;
+
+    e = Math.min(e + sun - consKW * dt, cap);
+    min = Math.min(min, e);
+    t = next;
+  }
+
+  return { end: e, min: min };
+}
+
+// --------------------------------------------------
+// Запасне джерело — WeatherAPI (ключ контролера, ліміт на ключ, а не на IP).
+// Радіації WeatherAPI не дає, лише хмарність, тож генерацію виводимо:
+// ясне небо з положення сонця (Haurwitz) → послаблення хмарністю
+// (Kasten–Czeplak) → пряме/розсіяне (Erbs) → площина кожного масиву.
+// Грубіше за Open-Meteo: хмарність не розрізняє тонкі й щільні хмари
+// --------------------------------------------------
+
+const DEG = Math.PI / 180;
+
+// Енергія години [h, h+1) на площині масиву, Вт·год/м²
+function poaHourWh_(dateStr, h, lat, lon, cloudPercent, tilt, compassAz) {
+  const mid = new Date(dateStr + "T" + pad2(h) + ":30:00");   // місцевий час скрипта
+  const start = new Date(mid.getFullYear(), 0, 1);
+  const n = Math.floor((mid - start) / 86400000) + 1;
+
+  // сонячний час: годинник + поправка довготи й рівняння часу
+  const B = 360 / 365 * (n - 81) * DEG;
+  const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);   // хв
+  const tzH = -mid.getTimezoneOffset() / 60;
+  const solarMin = h * 60 + 30 + 4 * (lon - 15 * tzH) + eot;
+
+  const decl = 23.45 * Math.sin(360 / 365 * (284 + n) * DEG) * DEG;
+  const omega = (solarMin / 60 - 12) * 15 * DEG;
+  const phi = lat * DEG;
+
+  const cosZ = Math.sin(phi) * Math.sin(decl) + Math.cos(phi) * Math.cos(decl) * Math.cos(omega);
+  if (cosZ <= 0.01) return 0;
+
+  const sinZ = Math.sqrt(1 - cosZ * cosZ);
+
+  // ясне небо (Haurwitz) і хмарність (Kasten–Czeplak)
+  const ghiClear = 1098 * cosZ * Math.exp(-0.057 / cosZ);
+  const ghi = ghiClear * (1 - 0.75 * Math.pow((cloudPercent || 0) / 100, 3.4));
+
+  // пряме / розсіяне (Erbs) за індексом ясності
+  const i0 = 1367 * (1 + 0.033 * Math.cos(360 * n / 365 * DEG)) * cosZ;
+  const kt = Math.min(Math.max(ghi / i0, 0), 1);
+  const kd =
+    kt <= 0.22 ? 1 - 0.09 * kt :
+    kt <= 0.8  ? 0.9511 - 0.1604 * kt + 4.388 * kt * kt - 16.638 * Math.pow(kt, 3) + 12.336 * Math.pow(kt, 4) :
+                 0.165;
+  const dhi = kd * ghi;
+  const dni = (ghi - dhi) / cosZ;
+
+  // азимут сонця від півдня (+ захід) і кут падіння на площину
+  const cosAzS = (cosZ * Math.sin(phi) - Math.sin(decl)) / (sinZ * Math.cos(phi));
+  const azS = Math.sign(omega) * Math.acos(Math.min(Math.max(cosAzS, -1), 1));
+  const beta = tilt * DEG;
+  const azP = compassToOpenMeteoAzimuth_(compassAz) * DEG;
+  const cosAoi = cosZ * Math.cos(beta) + sinZ * Math.sin(beta) * Math.cos(azS - azP);
+
+  return dni * Math.max(cosAoi, 0) +
+    dhi * (1 + Math.cos(beta)) / 2 +
+    ghi * 0.2 * (1 - Math.cos(beta)) / 2;   // альбедо 0,2
+}
+
+// Той самий формат, що forecastSolarDays(): { date: { kWh, hourly, cloudPercent, approximate } }
+function weatherApiSolarDays_(cfg, lat, lon, token, fromStr, toStr) {
+  const solar = getSolarArrays_(cfg);
+
+  if (!solar.arrays.length || !lat || !lon || !token)
+    return null;
+
+  const url =
+    "https://api.weatherapi.com/v1/forecast.json" +
+    "?key=" + encodeURIComponent(token) +
+    "&q=" + lat + "," + lon +
+    "&days=3&aqi=no&alerts=no";
+
+  let data;
+  try {
+    const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) {
+      console.error("WeatherAPI HTTP " + res.getResponseCode());
+      return null;
+    }
+    data = JSON.parse(res.getContentText());
+  } catch (e) {
+    console.error("WeatherAPI: " + e);
+    return null;
+  }
+
+  const result = {};
+
+  ((data.forecast && data.forecast.forecastday) || []).forEach(fd => {
+    if (fd.date < fromStr || fd.date > toStr) return;
+
+    const hourly = new Array(24).fill(0);
+    let kWh = 0;
+    let cloudSum = 0;
+    let cloudHours = 0;
+
+    (fd.hour || []).forEach(hr => {
+      const h = Number(String(hr.time).slice(11, 13));
+
+      solar.arrays.forEach(a => {
+        const wh = poaHourWh_(fd.date, h, Number(lat), Number(lon), hr.cloud,
+          Number(a.tilt) || 0, a.azimuth ?? ENERGY_DEFAULTS.defaultAzimuth);
+        const e = wh / 1000 * Number(a.powerW) / 1000 * ENERGY_DEFAULTS.performanceRatio;
+
+        kWh += e;
+        if (h < 23) hourly[h + 1] += e;   // як у Open-Meteo: hourly[h] — інтервал (h−1, h]
+      });
+
+      if (hr.is_day) {
+        cloudSum += hr.cloud || 0;
+        cloudHours++;
+      }
+    });
+
+    result[fd.date] = {
+      kWh: kWh,
+      hourly: hourly.map(v => Math.round(v * 1000) / 1000),
+      cloudPercent: cloudHours ? cloudSum / cloudHours : null,
+      approximate: solar.approximate,
+      source: "weatherapi"
+    };
+  });
+
+  return Object.keys(result).length ? result : null;
+}
+
+function forecastSolarDay(cfg, lat, lon, dateStr) {
+  const days = forecastSolarDays(cfg, lat, lon, dateStr, dateStr);
+  return days ? days[dateStr] || null : null;
+}
+
+// Прогноз на сьогодні/завтра: Open-Meteo, а коли він відмовив (з Google —
+// HTTP 429, спільний ліміт на IP) — WeatherAPI. Минулих днів WeatherAPI не дає
+function solarForecastDays_(cfg, lat, lon, token, fromStr, toStr) {
+  return forecastSolarDays(cfg, lat, lon, fromStr, toStr) ||
+    weatherApiSolarDays_(cfg, lat, lon, token, fromStr, toStr);
+}
+
+// Підпис джерела прогнозу для звітів
+function forecastSourceLabel_(f) {
+  if (!f) return "";
+  if (f.fromCache) return " (з кешу: джерело не відповіло)";
+  if (f.source === "weatherapi") return " (WeatherAPI — Open-Meteo недоступний, наближено)";
+  return "";
+}
+
+// --------------------------------------------------
+// Допоміжні функції часу
+// --------------------------------------------------
+
+function pad2(n) {
+  return (n < 10 ? "0" : "") + n;
+}
+
+// годин від currentHour до найближчого наступного targetHour (0..24)
+function hoursUntil(currentHour, targetHour) {
+  let diff = targetHour - currentHour;
+  if (diff <= 0) diff += 24;
+  return diff;
+}
+
+// чи currentHour зараз усередині [start, end) з урахуванням переходу через північ
+function isInsideWindow(currentHour, start, end) {
+  if (start === end) return false;
+  if (start < end) return currentHour >= start && currentHour < end;
+  return currentHour >= start || currentHour < end;
+}
+
+// --------------------------------------------------
+// Розклад: нічна подія зарядки (23:00–07:00 і т.п.)
+// --------------------------------------------------
+
+function buildNightChargeEvent(cfg, controlLabel, nightStart, nightEnd, enabled) {
+  return {
+    id: ENERGY_NIGHT_EVENT_ID,
+    enabled: !!enabled,
+    name: ENERGY_NIGHT_EVENT_NAME,
+    controlKey: cfg.controlKey,
+    controlLabel: controlLabel || "",
+    startTime: pad2(nightStart) + ":00",
+    endTime: pad2(nightEnd) + ":00",
+    startAction: 1,
+    endAction: 0,
+    repeat: "daily",
+    days: [],
+    timeMode: "end",
+    durationMinutes: 0
+  };
+}
+
+function sameEvent(a, b) {
+  return a && b &&
+    a.id === b.id &&
+    a.controlKey === b.controlKey &&
+    a.startTime === b.startTime &&
+    a.endTime === b.endTime &&
+    a.startAction === b.startAction &&
+    a.endAction === b.endAction &&
+    a.repeat === b.repeat &&
+    !!a.enabled === !!b.enabled;
+}
+
+// «Своя» подія: новий id, старі id (до виправлення) або назва
+function isEnergyNightEvent_(e) {
+  return e.id === ENERGY_NIGHT_EVENT_ID ||
+    ENERGY_NIGHT_EVENT_LEGACY_IDS.indexOf(e.id) >= 0 ||
+    e.name === ENERGY_NIGHT_EVENT_NAME;
+}
+
+// Рівно одна подія нічного заряду в розкладі контролера: створюється раз,
+// далі енергоменеджер лише вмикає/вимикає її (enabled). Дублікати й події зі
+// старим id прибираються. Команду save_scheduler шлемо, лише якщо щось змінилось
+function ensureNightChargeEvent(controllerId, cfg, controlLabel, nightStart, nightEnd, enabled) {
+  const data = getSchedulerData(controllerId);
+  const events = data.events || [];
+
+  const own = events.filter(isEnergyNightEvent_);
+  const wanted = buildNightChargeEvent(cfg, controlLabel, nightStart, nightEnd, enabled);
+
+  if (own.length === 1 && sameEvent(own[0], wanted))
+    return; // уже актуальна — нічого не шлемо в чергу команд
+
+  const others = events.filter(e => !isEnergyNightEvent_(e));
+  others.push(wanted);
+
+  queueSaveScheduler(controllerId, others);
+}
+
+// --------------------------------------------------
+// Повідомлення
+// --------------------------------------------------
+
+function ymd_(d) {
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+
+function dm_(dateStr) {
+  return dateStr.slice(8, 10) + "." + dateStr.slice(5, 7);
+}
+
+function pct_(kWh, cap) {
+  return Math.max(0, Math.round(kWh / cap * 100));
+}
+
+// Щоденний звіт: рішення про нічний заряд і чому саме так.
+// Без Markdown-символів (_ * [ `) — sendTelegram шле з parse_mode Markdown.
+const TG_LINE = "━━━━━━━━━━━━━━";
+
+// «28 % ⚠️» — нижче резерву позначаємо
+function socMark_(kWh, cap, reserveKWh) {
+  return pct_(kWh, cap) + " %" + (kWh < reserveKWh ? " ⚠️" : "");
+}
+
+function buildDailyReport_(r) {
+  const window = pad2(r.nightStart) + ":00–" + pad2(r.nightEnd) + ":00";
+  const lines = [];
+
+  lines.push(r.nightCharge
+    ? "🌙 *Нічний заряд: увімкнено* · " + window + " · до " + r.chargeTo + " %"
+    : "☀️ *Нічний заряд не потрібен*");
+  lines.push(TG_LINE);
+  lines.push("🔋 Батарея: *" + r.socPercent.toFixed(0) + " %* (" + r.energyNow.toFixed(1) +
+    " кВт·год) · резерв " + r.reservePercent + " %");
+
+  if (r.forecast) {
+    lines.push("☀️ Сонце " + dm_(r.forecastFor) + ": *" + r.forecast.kWh.toFixed(1) + " кВт·год*" +
+      (r.forecast.cloudPercent !== null && r.forecast.cloudPercent !== undefined
+        ? " · хмарність " + r.forecast.cloudPercent.toFixed(0) + " %" : ""));
+  } else {
+    lines.push("☀️ Сонце " + dm_(r.forecastFor) + ": прогнозу немає — рахую без сонця");
+  }
+
+  lines.push("🏠 Витрата: ніч " + r.nightUseKWh.toFixed(1) + " · день " + r.dayUseKWh.toFixed(1) + " кВт·год");
+  lines.push("📉 Без заряду: ранок " + socMark_(r.eMorning, r.cap, r.reserveKWh) +
+    " · вечір " + socMark_(Math.min(r.eEvening, r.dayMin), r.cap, r.reserveKWh));
+  lines.push(TG_LINE);
+
+  if (r.lowMorning && r.lowEvening) lines.push("→ Нижче резерву опустимось і вранці, і ввечері");
+  else if (r.lowMorning) lines.push("→ За ніч батарея опуститься нижче резерву");
+  else if (r.lowEvening) lines.push("→ Сонця завтра не вистачить до наступної ночі");
+  else lines.push("→ Батареї й сонця вистачить до наступної ночі");
+
+  // дрібним — звідки прогноз
+  if (r.forecast)
+    lines.push("_" + (r.calib && r.calib.active && r.forecast.rawKWh !== undefined
+      ? "прогноз з поправкою для вашого даху (без неї " + r.forecast.rawKWh.toFixed(1) + ")"
+      : "прогноз без поправки — ще вчимося") + forecastSourceLabel_(r.forecast) + "_");
+
+  return lines.join("\n");
+}
+
+// --------------------------------------------------
+// Факт (SmartESS), калібрування прогнозу, фактичне споживання
+// --------------------------------------------------
+
+// Записи днів — кожен в окремій властивості energy_day_<controllerId>_<YYYY-MM-DD>:
+// ліміт значення Script Properties ~9 КБ, а 30 днів з погодинними даними — це десятки КБ
+const ENERGY_DAY_PREFIX = "energy_day_";
+const ENERGY_DAYS_PROPERTY = "energy_manager_days"; // legacy: усі дні в одній властивості, лише для міграції
+
+// Калібрування прогнозу — погодинне. Факт ділимо на прогноз окремо для кожної
+// години доби: так коефіцієнт вивчає й затінення (взимку сонце низько і після
+// обіду ховається за перешкодами), й похибку моделі в хмарну погоду.
+// Беремо лише години, коли сонце нічого не обмежувало (див. hourMark_).
+const ENERGY_CALIBRATION = {
+  keepDays: 30,        // скільки днів зберігати
+  windowDays: 14,      // калібрування — за стільки останніх днів
+  minForecastKWh: 1,   // поки прогноз придатних годин сумарно менший — коефіцієнт 1
+  priorKWh: 2,         // загальний k: ніби ще 2 кВт·год прогнозу з k = 1 — згладжує перші дні
+  hourPriorKWh: 0.5,   // годинний k: ніби ще 0,5 кВт·год із загальним k — година без даних бере загальний
+  minHourSunKWh: 0.02, // прогноз години менший — сутінки, не калібрує
+  minCover: 0.75,      // година придатна, якщо даними SmartESS покрито ≥ 45 хв
+  socMargin: 3,        // SOC ≥ fullSocPercent − 3 — батарея майже повна, інвертор міг зрізати сонце
+  learnMaxSoc: 90,     // вище цього SOC інвертор уже притискає заряд (абсорбція) — година не вчить,
+                       // лише дає нижню межу коефіцієнта (факт ≤ можливості)
+  minBoundKWh: 0.3,    // нижня межа години — коли «повних» годин набралось хоч стільки прогнозу
+  reportHourKWh: 0.3,  // у звіті — години, за які прогнозу набралось хоч стільки
+  min: 0.05,
+  max: 1.5,
+  consumptionDays: 7   // фактичне споживання — середнє за стільки повних днів
+};
+
+// Позначки годин у записі дня (рядок із 24 символів, година факту [h, h+1)):
+const HOUR_MARK = {
+  ok:      "+",   // придатна для калібрування
+  dark:    ".",   // сонця за прогнозом немає
+  noFcst:  "P",   // немає погодинного прогнозу Open-Meteo
+  gap:     "D",   // пропуск даних SmartESS
+  gridUnk: "?",   // невідомо, чи йшов заряд від мережі (облік ще не вели)
+  grid:    "G",   // заряд від мережі — інвертор міг брати менше сонця
+  socUnk:  "S",   // SOC невідомий
+  full:    "F"    // батарея майже повна — генерацію могло бути обмежено
+};
+
+function energyDayKey_(controllerId, date) {
+  return ENERGY_DAY_PREFIX + controllerId + "_" + date;
+}
+
+// Один раз: зі старої спільної властивості — у властивості по днях
+function migrateEnergyDays_(props) {
+  const legacy = props.getProperty(ENERGY_DAYS_PROPERTY);
+  if (!legacy) return;
+
+  let all;
+  try {
+    all = JSON.parse(legacy);
+  } catch (e) {
+    console.error("Енергоменеджер: старі записи днів не розібрались: " + e);
+    return;
+  }
+
+  Object.keys(all || {}).forEach(id =>
+    (all[id] || []).forEach(r => props.setProperty(energyDayKey_(id, r.date), JSON.stringify(r)))
+  );
+
+  props.deleteProperty(ENERGY_DAYS_PROPERTY);
+}
+
+function getEnergyDays_(controllerId) {
+  const props = PropertiesService.getScriptProperties();
+  migrateEnergyDays_(props);
+
+  const prefix = ENERGY_DAY_PREFIX + controllerId + "_";
+  const all = props.getProperties();
+  const days = [];
+
+  Object.keys(all).forEach(key => {
+    if (key.indexOf(prefix) !== 0 || !/^\d{4}-\d{2}-\d{2}$/.test(key.slice(prefix.length)))
+      return;
+
+    try {
+      days.push(JSON.parse(all[key]));
+    } catch (e) {
+      // зіпсований запис — пропускаємо
+    }
+  });
+
+  return days.sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
+function saveEnergyDay_(controllerId, record) {
+  const props = PropertiesService.getScriptProperties();
+
+  props.setProperty(energyDayKey_(controllerId, record.date), JSON.stringify(record));
+
+  getEnergyDays_(controllerId)
+    .slice(0, -ENERGY_CALIBRATION.keepDays)
+    .forEach(r => props.deleteProperty(energyDayKey_(controllerId, r.date)));
+}
+
+function clampCalib_(k) {
+  return Math.min(ENERGY_CALIBRATION.max, Math.max(ENERGY_CALIBRATION.min, k));
+}
+
+function round3_(v) {
+  return Math.round(v * 1000) / 1000;
+}
+
+// Загальний k = (Σ факт + priorKWh) / (Σ прогноз + priorKWh) за придатні години;
+// годинний kh[h] — так само для години h, але «тягнеться» до загального:
+// година з малою кількістю даних майже дорівнює загальному k.
+function getCalibration_(controllerId) {
+  const C = ENERGY_CALIBRATION;
+
+  const days =
+    getEnergyDays_(controllerId)
+      .filter(r => r.hu && r.hf && r.hp)
+      .slice(-C.windowDays);
+
+  const factH = new Array(24).fill(0);
+  const fcstH = new Array(24).fill(0);
+  // години з (майже) повною батареєю: інвертор міг зрізати сонце — факт не більший за
+  // можливість, тож такі години можуть лише підняти коефіцієнт години, а не опустити
+  const factF = new Array(24).fill(0);
+  const fcstF = new Array(24).fill(0);
+  let fact = 0;
+  let fcst = 0;
+  let hours = 0;
+  const used = {};
+
+  days.forEach(r => {
+    for (let h = 0; h < 24; h++) {
+      if (r.hu[h] === HOUR_MARK.full && r.hf[h] >= C.minHourSunKWh) {
+        factF[h] += r.hp[h];
+        fcstF[h] += r.hf[h];
+        continue;
+      }
+      if (r.hu[h] !== HOUR_MARK.ok) continue;
+
+      factH[h] += r.hp[h];
+      fcstH[h] += r.hf[h];
+      fact += r.hp[h];
+      fcst += r.hf[h];
+      hours++;
+      used[r.date] = true;
+    }
+  });
+
+  const daysUsed = Object.keys(used).length;
+
+  if (fcst < C.minForecastKWh)
+    return { k: 1, kh: null, fh: null, hours: hours, days: daysUsed, active: false };
+
+  const k = clampCalib_((fact + C.priorKWh) / (fcst + C.priorKWh));
+
+  return {
+    k: k,
+    kh: fcstH.map((f, h) => {
+      const kh = clampCalib_((factH[h] + k * C.hourPriorKWh) / (f + C.hourPriorKWh));
+      const bound = fcstF[h] >= C.minBoundKWh ? clampCalib_(factF[h] / fcstF[h]) : 0;
+      return round3_(Math.max(kh, bound));
+    }),
+    fh: fcstH.map(round3_),
+    hours: hours,
+    days: daysUsed,
+    active: true
+  };
+}
+
+// Поправка для години факту [h, h+1)
+function calibK_(calib, h) {
+  if (!calib) return 1;
+
+  if (calib.kh && calib.kh[h] !== undefined && calib.kh[h] !== null)
+    return calib.kh[h];
+
+  return calib.k || 1;
+}
+
+// Енергія дня з погодинною поправкою. hourly[h] — інтервал (h−1, h], тобто
+// година факту h−1. Без погодинних даних — загальний коефіцієнт.
+function calibratedKWh_(day, calib) {
+  if (!day) return null;
+
+  if (!day.hourly)
+    return day.kWh * ((calib && calib.k) || 1);
+
+  return day.hourly.reduce((sum, kWh, h) => sum + (kWh || 0) * calibK_(calib, (h + 23) % 24), 0);
+}
+
+// Споживання, кВт: ніч і день окремо — середнє з повних днів SmartESS,
+// інакше ручне avgConsumptionKW
+function getConsumptionRates_(controllerId, cfg) {
+  const days =
+    getEnergyDays_(controllerId)
+      .filter(r => r.complete && r.nightHours > 0 && r.dayHours > 0)
+      .slice(-ENERGY_CALIBRATION.consumptionDays);
+
+  if (!days.length) {
+    const manual = Number(cfg.avgConsumptionKW);
+    return { nightKW: manual, dayKW: manual, source: "ручне" };
+  }
+
+  const sum = f => days.reduce((s, r) => s + r[f], 0);
+
+  return {
+    nightKW: sum("nightKWh") / sum("nightHours"),
+    dayKW: sum("dayKWh") / sum("dayHours"),
+    source: "факт за " + days.length + " дн."
+  };
+}
+
+// Найбільший SOC у кожній годині дня — з історії контролера (аркуш History;
+// SOC у SmartESS хибний). Година без точок бере останнє відоме значення,
+// до першої точки — null. null замість масиву — історію не прочитали.
+function socHourlyMax_(cfg, dateStr) {
+  let points;
+  try {
+    points = getHistory(cfg.socKey, dateStr);
+  } catch (e) {
+    return null;
+  }
+
+  const byHour = Array.from({ length: 24 }, () => []);
+
+  points
+    .slice()
+    .sort((a, b) => a.ts - b.ts)
+    .forEach(p => {
+      const v = Number(p.value);
+      if (isFinite(v)) byHour[new Date(p.ts * 1000).getHours()].push(v);
+    });
+
+  const max = new Array(24).fill(null);
+  let last = null;
+
+  for (let h = 0; h < 24; h++) {
+    const vals = byHour[h].concat(last === null ? [] : [last]);
+
+    if (vals.length) max[h] = Math.max(...vals);
+    if (byHour[h].length) last = byHour[h][byHour[h].length - 1];
+  }
+
+  return max;
+}
+
+// Позначка години факту [h, h+1) — чи можна нею калібрувати (HOUR_MARK)
+function hourMark_(h, fcst, cover, socMax, fullSoc, grid) {
+  const C = ENERGY_CALIBRATION;
+
+  if (fcst === null) return HOUR_MARK.noFcst;
+  if (fcst < C.minHourSunKWh) return HOUR_MARK.dark;
+  if (cover < C.minCover) return HOUR_MARK.gap;
+  if (!grid || h < grid.from) return HOUR_MARK.gridUnk;
+  if (grid.hours.indexOf(h) >= 0) return HOUR_MARK.grid;
+  if (socMax === null) return HOUR_MARK.socUnk;
+  if (socMax >= Math.min(fullSoc - C.socMargin, C.learnMaxSoc)) return HOUR_MARK.full;
+
+  return HOUR_MARK.ok;
+}
+
+// Години, коли батарея заряджалась від мережі (реле негайного заряду або нічний
+// заряд у вікні тарифу), — щотіку. { "YYYY-MM-DD": { from: перша година обліку, hours: [...] } }
+function trackGridHours_(gridHours, now, charging) {
+  const result = Object.assign({}, gridHours || {});
+  const date = ymd_(now);
+  const hour = now.getHours();
+
+  const day = result[date]
+    ? { from: result[date].from, hours: result[date].hours.slice() }
+    : { from: hour, hours: [] };
+
+  if (charging && day.hours.indexOf(hour) < 0)
+    day.hours.push(hour);
+
+  result[date] = day;
+
+  const oldest =
+    ymd_(new Date(now.getTime() - FORECAST_HISTORY_DAYS * 24 * 3600000));
+
+  Object.keys(result).forEach(d => {
+    if (d < oldest) delete result[d];
+  });
+
+  return result;
+}
+
+// --------------------------------------------------
+// Історія прогнозів за датою (3 дні). Ранковому звіту потрібен прогноз
+// уже минулого дня, а вечірньому рішенню — на завтра. Свіжий запит до
+// Open-Meteo в саму цю мить може не вдатися, тож беремо збережений:
+// годинне оновлення картки пише сюди сьогодні й завтра
+// --------------------------------------------------
+
+const FORECAST_HISTORY_DAYS = 3;
+
+// days — { "YYYY-MM-DD": прогноз із hourly }; decision — прогноз вечірнього рішення
+function rememberForecasts_(history, days, nowDate, decisionFor) {
+  history = history || {};
+
+  Object.keys(days || {}).forEach(date => {
+    const prevEntry = history[date] || {};
+
+    history[date] = Object.assign({}, days[date], {
+      ts: Date.now(),
+      decisionKWh: date === decisionFor ? days[date].kWh : prevEntry.decisionKWh
+    });
+  });
+
+  const oldest =
+    ymd_(new Date(nowDate.getTime() - FORECAST_HISTORY_DAYS * 24 * 3600000));
+
+  Object.keys(history).forEach(date => {
+    if (date < oldest) delete history[date];
+  });
+
+  return history;
+}
+
+// Прогноз WeatherAPI — окремим полем, для порівняння з Open-Meteo в ранковому
+// звіті; у калібрування не йде (kWh історії — лише Open-Meteo)
+function rememberWa_(history, waDays) {
+  history = history || {};
+
+  Object.keys(waDays || {}).forEach(date => {
+    history[date] = Object.assign(history[date] || {}, { waKWh: waDays[date].kWh });
+  });
+
+  return history;
+}
+
+function historyForecastKWh_(history, date) {
+  const h = history && history[date];
+  if (!h) return null;
+  return h.decisionKWh ?? h.kWh ?? null;
+}
+
+// Запис за вчора: прогноз, факт SmartESS, погодинні дані для калібрування.
+// calib — калібрування до цього дня: calibKWh показує, наскільки влучив би
+// прогноз із поправкою, яку день ще не бачив.
+function buildDayRecord_(cfg, state, dateStr, lat, lon, nightStart, nightEnd, calib) {
+  const from = new Date(dateStr + "T00:00:00");
+  const to = new Date(from.getTime() + 24 * 3600000);
+
+  const e = smartEssEnergy(from, to, nightStart, nightEnd);
+
+  // Прогноз дня — з історії: той, за яким приймали рішення ввечері, інакше
+  // останній годинний. Запит до Open-Meteo — лише якщо історії немає
+  const forecastKWh = historyForecastKWh_(state.forecastHistory, dateStr) ??
+    ((f) => (f ? f.kWh : null))(forecastSolarDay(cfg, lat, lon, dateStr));
+
+  // погодинний прогноз Open-Meteo — останній збережений (найближчий до факту)
+  const hist = state.forecastHistory && state.forecastHistory[dateStr];
+  const omHourly = hist && hist.hourly && hist.source !== "weatherapi" ? hist.hourly : null;
+
+  const soc = socHourlyMax_(cfg, dateStr);
+  const fullSoc = Number(cfg.fullSocPercent ?? ENERGY_DEFAULTS.fullSocPercent);
+  const grid = state.gridHours && state.gridHours[dateStr];
+
+  const hf = [];
+  const hp = [];
+  let hu = "";
+  let maxSoc = null;
+
+  for (let h = 0; h < 24; h++) {
+    // hourly[h + 1] — інтервал (h, h + 1], тобто година факту [h, h + 1)
+    const fcst = omHourly ? omHourly[h + 1] || 0 : null;
+    const socMax = soc ? soc[h] : null;
+
+    hf.push(fcst === null ? null : round3_(fcst));
+    hp.push(round3_(e.pvHourly[h]));
+    hu += hourMark_(h, fcst, e.pvCover[h], socMax, fullSoc, grid);
+
+    if (socMax !== null && !isInsideWindow(h + 0.5, nightStart, nightEnd))
+      maxSoc = Math.max(maxSoc ?? 0, socMax);
+  }
+
+  return {
+    date: dateStr,
+    forecastKWh: forecastKWh,
+    calibKWh: omHourly && calib && calib.active ? calibratedKWh_(hist, calib) : null,
+    pvKWh: e.pvKWh,
+    loadKWh: e.loadKWh,
+    nightKWh: e.nightKWh,
+    nightHours: e.nightHours,
+    dayKWh: e.dayKWh,
+    dayHours: e.dayHours,
+    complete: e.complete,
+    gaps: e.gaps,
+    limited: maxSoc !== null && maxSoc >= fullSoc,
+    maxSoc: maxSoc,
+    hf: hf,
+    hp: hp,
+    hu: hu,
+    // WeatherAPI — для порівняння точності, у калібрування не йде
+    waKWh: (hist && hist.waKWh) ?? null
+  };
+}
+
+// «прогноз 13.7 (+12%)» — відхилення факту від прогнозу
+function forecastVsFact_(label, forecast, fact) {
+  if (forecast === null || forecast === undefined) return label + " —";
+
+  return label + " " + forecast.toFixed(1) +
+    (forecast > 0
+      ? " (" + (fact >= forecast ? "+" : "") + ((fact / forecast - 1) * 100).toFixed(0) + "%)"
+      : "");
+}
+
+// «враховано 5 год сонця з 9; не враховано: батарея майже повна — 3, заряд від мережі — 1»
+function hourMarksSummary_(hu) {
+  const reasons = [
+    [HOUR_MARK.full, "батарея майже повна"],
+    [HOUR_MARK.grid, "заряд від мережі"],
+    [HOUR_MARK.gap, "пропуски даних"],
+    [HOUR_MARK.socUnk, "невідомий SOC"],
+    [HOUR_MARK.gridUnk, "ще не вели облік заряду від мережі"]
+  ];
+
+  const count = m => hu.split(m).length - 1;
+  const sunHours = 24 - count(HOUR_MARK.dark) - count(HOUR_MARK.noFcst);
+
+  const skipped =
+    reasons
+      .filter(([m]) => count(m) > 0)
+      .map(([m, text]) => text + " — " + count(m));
+
+  return "враховано " + count(HOUR_MARK.ok) + " год сонця з " + sunHours +
+    (skipped.length ? "; не враховано: " + skipped.join(", ") : "");
+}
+
+// «9 год 0.80, 10 год 0.75, …» — години, для яких уже є помітні дані
+function calibHoursText_(calib) {
+  if (!calib.kh || !calib.fh) return "";
+
+  const parts = [];
+
+  for (let h = 0; h < 24; h++)
+    if (calib.fh[h] >= ENERGY_CALIBRATION.reportHourKWh)
+      parts.push(h + " год " + calib.kh[h].toFixed(2));
+
+  return parts.join(", ");
+}
+
+function buildMorningReport_(r, calib, rates) {
+  const lines = [];
+  const pctDiff = (f) => f > 0 ? " (" + (r.pvKWh >= f ? "+" : "−") + Math.abs((r.pvKWh / f - 1) * 100).toFixed(0) + " %)" : "";
+
+  lines.push("📊 *Енергія за " + dm_(r.date) + "*");
+  lines.push(TG_LINE);
+  lines.push("☀️ Генерація: *" + r.pvKWh.toFixed(1) + " кВт·год*");
+  lines.push("      прогноз " + (r.forecastKWh ?? 0).toFixed(1) + pctDiff(r.forecastKWh) +
+    (r.calibKWh !== null && r.calibKWh !== undefined ? " · з поправкою " + r.calibKWh.toFixed(1) + pctDiff(r.calibKWh) : "") +
+    (r.waKWh !== null && r.waKWh !== undefined ? " · WeatherAPI " + r.waKWh.toFixed(1) : ""));
+  lines.push("🏠 Споживання: *" + r.loadKWh.toFixed(1) + " кВт·год* (ніч " + r.nightKWh.toFixed(1) +
+    " · день " + r.dayKWh.toFixed(1) + ")");
+
+  if (r.limited)
+    lines.push("🔋 Батарея доходила до " + r.maxSoc.toFixed(0) + " % — сонце могло бути зрізане");
+  if (!r.complete)
+    lines.push("⚠️ Неповні дані SmartESS — день у споживанні не враховано");
+
+  lines.push(TG_LINE);
+
+  if (r.hu.indexOf(HOUR_MARK.noFcst) >= 0) {
+    lines.push("🎓 Навчання: погодинного прогнозу немає — день пропущено");
+  } else {
+    const count = m => r.hu.split(m).length - 1;
+    const sunHours = 24 - count(HOUR_MARK.dark) - count(HOUR_MARK.noFcst);
+    lines.push("🎓 Навчання: " + count(HOUR_MARK.ok) + " з " + sunHours + " сонячних годин" +
+      (count(HOUR_MARK.full) ? " · повна батарея — " + count(HOUR_MARK.full) : "") +
+      (count(HOUR_MARK.grid) ? " · заряд від мережі — " + count(HOUR_MARK.grid) : ""));
+  }
+
+  lines.push(calib.active
+    ? "📐 Поправка прогнозу ×" + calib.k.toFixed(2) + " (" + calib.hours + " год за " + calib.days + " дн.)"
+    : "📐 Поправка: ще накопичуємо дані (" + calib.hours + " год)");
+
+  return lines.join("\n");
+}
+
+// --------------------------------------------------
+// Основний цикл рішень (тригер раз на 15 хв)
+// --------------------------------------------------
+
+function energyManagerTick() {
+
+  registerEnergyManagerApp();
+  migrateLegacyEnergyConfig_();
+
+  const instances =
+    getEnabledInstancesForAllControllers(ENERGY_APP_ID);
+
+  instances.forEach(cfg => {
+
+    try {
+      evaluateEnergyDecision(cfg.controllerId, cfg);
+    } catch (e) {
+      console.error("energyManagerTick(" + cfg.controllerId + "): " + e);
+    }
+  });
+}
+
+// Два рішення:
+// - нічний заряд — раз на добу, за ENERGY_DEFAULTS.reportLeadHours до нічного тарифу:
+//   без заряду вночі будинок живиться від батареї, тож перевіряємо дві
+//   найнижчі точки — кінець ночі і початок наступної ночі (після дня з сонцем);
+//   якщо хоч одна нижче резерву — заряд на всю ніч (подія в scheduler.json);
+// - негайний заряд — кожен тік: якщо до нічного тарифу батарея опуститься нижче
+//   резерву, вмикаємо реле зараз і тримаємо до цільового SOC.
+// Окремо: ранковий звіт «прогноз vs факт» (SmartESS) і картка на дашборді.
+function evaluateEnergyDecision(controllerId, cfg) {
+  if (!cfg.socKey || !cfg.controlKey || !cfg.avgConsumptionKW || !cfg.batteryCapacityKWh)
+    return; // конфіг ще не заповнений повністю
+
+  const json =
+    PropertiesService
+      .getScriptProperties()
+      .getProperty("last_status");
+
+  if (!json) return;
+
+  const controllers = JSON.parse(json);
+
+  const controller =
+    controllers.find(c => c.controllerId === controllerId);
+
+  if (!controller || !controller.values || !controller.values.values)
+    return;
+
+  const states = getEnergyStates();
+  const prev = states[controllerId] || {};
+
+  const socEntry =
+    controller.values.values.find(v => String(v.key) === String(cfg.socKey));
+
+  if (!socEntry || socEntry.valid !== true) {
+    // датчик SOC зараз недоступний — не приймаємо рішень наосліп
+    publishEnergyDashboardStatus_(controllerId, cfg, prev.decision, null, prev);
+    return;
+  }
+
+  const socPercent = Number(socEntry.value);
+
+  const localtime =
+    (controller.status && controller.status.localtime) || {};
+
+  const weatherToken = controller.weatherToken || "";   // для запасного WeatherAPI
+
+  const nightStart = localtime.night_start ?? 23;
+  const nightEnd = localtime.night_end ?? 8;
+
+  const now =
+    localtime.iso
+      ? new Date(localtime.iso.replace(" ", "T"))
+      : new Date();
+
+  const currentHour = now.getHours() + now.getMinutes() / 60;
+  const todayStr = ymd_(now);
+
+  const midnight = new Date(now);
+  midnight.setHours(0, 0, 0, 0);
+  const yesterdayStr = ymd_(new Date(now.getTime() - 24 * 3600000));
+  const tomorrowStr = ymd_(new Date(now.getTime() + 24 * 3600000));
+
+  const cap = Number(cfg.batteryCapacityKWh);
+  const reservePercent = Number(cfg.reserveSocPercent ?? ENERGY_DEFAULTS.reserveSocPercent);
+  const reserveKWh = reservePercent / 100 * cap;
+  const energyNow = socPercent / 100 * cap;
+
+  const insideNightWindow =
+    isInsideWindow(currentHour, nightStart, nightEnd);
+
+  const ess = smartEssConfigured();
+
+  const state = {
+    nightCharge: !!prev.nightCharge,
+    chargeTo: prev.chargeTo ?? Number(cfg.targetSocPercent ?? ENERGY_DEFAULTS.targetSocPercent),
+    nightDone: !!prev.nightDone,
+    reportFor: prev.reportFor || null,
+    report: prev.report || null,
+    forecastKWh: prev.forecastKWh || 0,
+    forecastRawKWh: prev.forecastRawKWh,
+    forecastFor: prev.forecastFor || null,
+    forecastCache: prev.forecastCache || null,
+    forecastHistory: prev.forecastHistory || {},
+    morningFor: prev.morningFor || null,
+    today: prev.today || null,
+    gridHours: prev.gridHours || {}
+  };
+
+  // --- ранковий звіт за вчора (SmartESS) ---
+  // Від кінця ночі + morningLeadHours (08:30) до вечірнього звіту; якщо SmartESS
+  // не відповів — повтор на наступному тіку.
+
+  const morningHour = nightEnd + ENERGY_DEFAULTS.morningLeadHours;
+
+  const reportHour =
+    (nightStart - ENERGY_DEFAULTS.reportLeadHours + 24) % 24;
+
+  if (ess && state.morningFor !== yesterdayStr &&
+      isInsideWindow(currentHour, morningHour, reportHour)) {
+    try {
+      const record =
+        buildDayRecord_(cfg, state, yesterdayStr, localtime.lat, localtime.lon, nightStart, nightEnd,
+          getCalibration_(controllerId));
+
+      saveEnergyDay_(controllerId, record);
+      state.morningFor = yesterdayStr;
+
+      sendTelegram(
+        buildMorningReport_(record, getCalibration_(controllerId), getConsumptionRates_(controllerId, cfg))
+      );
+    } catch (e) {
+      console.error("Енергоменеджер, звіт за " + yesterdayStr + ": " + e);
+    }
+  }
+
+  // Запис, що лишився без прогнозу (Open-Meteo не відповів), — дозаповнити з
+  // історії, щоб калібрування не втратило день
+  // історії немає — один свіжий запит за тік (Open-Meteo віддає і минулі дні)
+  const backfillFrom =
+    ymd_(new Date(now.getTime() - FORECAST_HISTORY_DAYS * 24 * 3600000));
+  let freshTried = false;
+
+  getEnergyDays_(controllerId)
+    .filter(r => r.forecastKWh === null && r.date >= backfillFrom)
+    .forEach(r => {
+      let kWh = historyForecastKWh_(state.forecastHistory, r.date);
+
+      if (kWh === null && !freshTried) {
+        freshTried = true;
+        const f = forecastSolarDay(cfg, localtime.lat, localtime.lon, r.date);
+        kWh = f ? f.kWh : null;
+      }
+
+      if (kWh === null) return;
+      saveEnergyDay_(controllerId, Object.assign({}, r, { forecastKWh: kWh }));
+    });
+
+  const calib = getCalibration_(controllerId);
+  const rates = getConsumptionRates_(controllerId, cfg);
+
+  // --- прогноз на сьогодні й завтра (для картки) — раз на годину ---
+
+  // Контролер бере Open-Meteo зі своєї IP раз на ~годину (команда fetch_forecast);
+  // відповіді приходять у наступному знімку, тож тут — лише попросити
+  requestControllerForecast_(controllerId, cfg, localtime.lat, localtime.lon, todayStr, tomorrowStr);
+
+  // Кеш з Open-Meteo живе годину; з WeatherAPI — до першого тіку, коли
+  // з'явиться Open-Meteo (від контролера чи напряму)
+  const cacheFresh =
+    state.forecastCache &&
+    state.forecastCache.days &&
+    state.forecastCache.days[todayStr] &&
+    state.forecastCache.days[tomorrowStr] &&
+    state.forecastCache.src === "om" &&
+    Date.now() - state.forecastCache.ts < 3600000;
+
+  if (!cacheFresh) {
+    const om =
+      controllerSolarDays_(controllerId, cfg, localtime.lat, localtime.lon, todayStr, tomorrowStr, 90 * 60000) ||
+      forecastSolarDays(cfg, localtime.lat, localtime.lon, todayStr, tomorrowStr);
+    const wa = weatherApiSolarDays_(cfg, localtime.lat, localtime.lon, weatherToken, todayStr, tomorrowStr);
+
+    // для картки й погодинної симуляції — Open-Meteo, без нього WeatherAPI
+    const days = om || wa;
+    if (days) state.forecastCache = { ts: Date.now(), days: days, src: om ? "om" : "wa" };
+
+    if (om) state.forecastHistory = rememberForecasts_(state.forecastHistory, om, now, null);
+    if (wa) state.forecastHistory = rememberWa_(state.forecastHistory, wa);
+  }
+
+  // --- щоденне рішення про нічний заряд ---
+  // Вікно звіту — від reportHour до кінця ночі: якщо тригер пропустив 21:30
+  // (або застосунок щойно ввімкнули), рішення приймається з першим тіком.
+
+  const hoursToMorning = hoursUntil(currentHour, nightEnd);
+
+  // день, що настає після найближчої ночі, — ключ рішення на цю ніч
+  const forecastFor =
+    ymd_(new Date(now.getTime() + hoursToMorning * 3600 * 1000));
+
+  let reportedNow = false;
+
+  if (isInsideWindow(currentHour, reportHour, nightEnd) && state.reportFor !== forecastFor) {
+
+    // Джерела за точністю: свіжий Open-Meteo → Open-Meteo з історії (годинне
+    // оновлення картки, не старіший за 12 год) → WeatherAPI → старий Open-Meteo
+    const h = state.forecastHistory[forecastFor];
+    const histOm = h && h.kWh !== undefined && h.hourly
+      ? Object.assign({}, h, { fromCache: true })
+      : null;
+    const histOmFresh = histOm && Date.now() - h.ts < 12 * 3600000;
+
+    const freshOm =
+      (controllerSolarDays_(controllerId, cfg, localtime.lat, localtime.lon,
+         forecastFor, forecastFor, 3 * 3600000) || {})[forecastFor] ||
+      forecastSolarDay(cfg, localtime.lat, localtime.lon, forecastFor);
+
+    const wa = freshOm || histOmFresh
+      ? null
+      : (weatherApiSolarDays_(cfg, localtime.lat, localtime.lon, weatherToken,
+           forecastFor, forecastFor) || {})[forecastFor] || null;
+
+    const raw = freshOm || (histOmFresh ? histOm : null) || wa || histOm;
+
+    // прогноз рішення Open-Meteo — для ранкового звіту й калібрування
+    if (raw && raw.source !== "weatherapi") {
+      const day = {};
+      day[forecastFor] = raw;
+      state.forecastHistory = rememberForecasts_(state.forecastHistory, day, now, forecastFor);
+    }
+
+    const forecast =
+      raw ? Object.assign({}, raw, { kWh: calibratedKWh_(raw, calib), rawKWh: raw.kWh }) : null;
+
+    const dayHours = hoursUntil(nightEnd, nightStart);
+    const nightUseKWh = rates.nightKW * hoursToMorning;
+    const dayUseKWh = rates.dayKW * dayHours;
+
+    // погодинно: ніч до nightEnd, далі день із сонцем до наступної ночі
+    // Сонце дня рішення — лише з raw: без прогнозу його немає, як і пише звіт
+    // (раніше симуляція тихо брала старий кеш картки, а звіт казав «без сонця»)
+    const sunDays = Object.assign({}, state.forecastCache ? state.forecastCache.days : {});
+    delete sunDays[forecastFor];
+    if (raw) sunDays[forecastFor] = raw;
+
+    const tMorning = currentHour + hoursToMorning;
+
+    const night =
+      simulateBattery_(energyNow, cap, midnight, currentHour, tMorning, sunDays, calib, rates, nightStart, nightEnd);
+
+    const day =
+      simulateBattery_(night.end, cap, midnight, tMorning, tMorning + dayHours, sunDays, calib, rates, nightStart, nightEnd);
+
+    const eMorning = night.end;
+    const eEvening = day.end;
+
+    state.nightCharge = night.min < reserveKWh || day.min < reserveKWh;
+    // До якого SOC заряджати: щоб найнижча точка до наступної ночі була над резервом із
+    // запасом 5 %, але не вище цілі. Решту місця лишаємо сонцю — повна зранку батарея
+    // зрізала генерацію, і прогноз «вчився», що сонця мало
+    const target = Number(cfg.targetSocPercent ?? ENERGY_DEFAULTS.targetSocPercent);
+    const deficit = reserveKWh - Math.min(night.min, day.min);
+    state.chargeTo = Math.round(Math.min(target,
+      Math.max(reservePercent + 10, (eMorning + deficit) / cap * 100 + 5)));
+    state.nightDone = false;
+    state.reportFor = forecastFor;
+    state.forecastFor = forecastFor;
+    state.forecastKWh = forecast ? forecast.kWh : 0;
+    state.forecastRawKWh = raw ? raw.kWh : null;
+
+    state.report =
+      buildDailyReport_({
+        nightCharge: state.nightCharge,
+        chargeTo: state.chargeTo,
+        nightStart, nightEnd,
+        socPercent, energyNow, cap,
+        reservePercent, reserveKWh,
+        forecast, forecastFor, calib, rates,
+        nightUseKWh, nightHours: hoursToMorning,
+        dayUseKWh, dayHours,
+        eMorning, eEvening,
+        lowMorning: night.min < reserveKWh,
+        lowEvening: day.min < reserveKWh,
+        dayMin: day.min
+      });
+
+    sendTelegram(state.report);
+    reportedNow = true;
+  }
+
+  // --- негайний заряд ---
+  // Погодинно до нічного тарифу: сонце, що ще буде сьогодні, мінус споживання.
+  // Без прогнозу сонце не враховуємо. Рішення — за найнижчою точкою на шляху.
+
+  const hoursToNight = hoursUntil(currentHour, nightStart);
+
+  const todayForecast =
+    state.forecastCache && state.forecastCache.days && state.forecastCache.days[todayStr];
+
+  const sunRemainingKWh =
+    solarRemaining_(todayForecast, currentHour, calib);
+
+  const energyAtNight =
+    simulateBattery_(
+      energyNow, cap, midnight, currentHour, currentHour + hoursToNight,
+      (state.forecastCache && state.forecastCache.days) || {}, calib, rates, nightStart, nightEnd
+    ).min;
+
+  let immediate = false;
+
+  // Вмикаємо, лише коли прогноз нижче резерву з запасом (нестача в 1–2 % — похибка прогнозу),
+  // і заряджаємо не до цілі, а доки прогноз до ночі не стане на immediateMarginPercent вище
+  // резерву — решту місця лишаємо сонцю й нічному тарифу. Ціль — верхня межа: вище неї
+  // старт дав би «увімкнув → наступного тіку завершено → знову увімкнув»
+  const target = Number(cfg.targetSocPercent ?? ENERGY_DEFAULTS.targetSocPercent);
+  const triggerKWh = reserveKWh - ENERGY_DEFAULTS.immediateTriggerPercent / 100 * cap;
+  const enoughKWh = reserveKWh + ENERGY_DEFAULTS.immediateMarginPercent / 100 * cap;
+
+  if (!insideNightWindow) {
+    if (prev.immediate)
+      immediate = socPercent < target && energyAtNight < enoughKWh;
+    else
+      immediate = socPercent < target && energyAtNight < triggerKWh;
+  }
+
+  // Орієнтовно, на якому SOC заряд вимкнеться (сьогоднішній прогноз не зміниться)
+  const stopAt =
+    Math.min(target, Math.round(socPercent + (enoughKWh - energyAtNight) / cap * 100));
+
+  if (immediate && !prev.immediate) {
+    sendTelegram(
+      "🔌 *Заряд від мережі: негайно*\n" + TG_LINE + "\n" +
+      "🔋 Батарея: *" + socPercent.toFixed(0) + " %* · резерв " + reservePercent + " %\n" +
+      "📉 До " + pad2(nightStart) + ":00 без заряду ≈ " + pct_(energyAtNight, cap) + " % ⚠️\n" +
+      (sunRemainingKWh > 0 ? "☀️ Сонця ще сьогодні: " + sunRemainingKWh.toFixed(1) + " кВт·год\n" : "") +
+      TG_LINE + "\n" +
+      "→ Вимкну на ≈" + stopAt + " %. Немає мережі — увімкнеться, щойно з'явиться."
+    );
+  } else if (!immediate && prev.immediate) {
+    sendTelegram("✅ *Негайний заряд завершено* · батарея " + socPercent.toFixed(0) + " %");
+  }
+
+  // --- реле ---
+  // Усередині нічного вікна реле веде локальний scheduler.json на контролері;
+  // втручаємось лише коли негайний заряд закінчився вночі без нічного заряду
+  // або рішення про нічний заряд прийнято вже після початку ночі.
+
+  let controlValue = prev.controlValue || 0;
+
+  // Нічний заряд дійшов до потрібного рівня — вимикаємо реле. Розклад контролера вмикає
+  // реле лише на старті вікна (і вимикає в кінці), тож до ранку воно лишиться вимкненим
+  let stopNight = false;
+  if (!insideNightWindow) state.nightDone = false;
+  else if (state.nightCharge && !state.nightDone && !immediate && socPercent >= state.chargeTo) {
+    state.nightDone = true;
+    stopNight = true;
+  }
+
+  if (immediate)
+    controlValue = 1;
+  else if (!insideNightWindow)
+    controlValue = 0;
+  else if (stopNight || state.nightDone)
+    controlValue = 0;
+  else if (reportedNow)
+    controlValue = state.nightCharge ? 1 : 0;
+  else if (prev.immediate && !state.nightCharge)
+    controlValue = 0;
+
+  if (stopNight)
+    sendTelegram("🔋 *Нічний заряд завершено* · батарея " + socPercent.toFixed(0) + " % (потрібно було " +
+      state.chargeTo + " %)\nРешту місця лишаю сонцю.");
+
+  // Контролер читає payload.value.state (cloudsync.cpp), як і сторінка керування; голе
+  // число давало state = 0 — реле не вмикалось, а ack приходив «ok». Стан, збережений
+  // до виправлення (без controlPayload), вважаємо не відправленим: увімкнене — шлемо ще раз
+  const resendOld =
+    prev.controlPayload !== ENERGY_CONTROL_PAYLOAD && controlValue === 1;
+
+  if (controlValue !== prev.controlValue || resendOld || stopNight) {
+    queueControl(controllerId, cfg.controlKey, { state: controlValue });
+  }
+
+  // Години заряду від мережі — для калібрування: поки батарея бере енергію з
+  // мережі, інвертор бере менше сонця, і такі години прогнозу не вчать
+  const gridHours =
+    trackGridHours_(prev.gridHours, now,
+      controlValue === 1 || (insideNightWindow && state.nightCharge && !state.nightDone));
+
+  // Подія в розкладі одна; вмикаємо/вимикаємо її за рішенням. Звіряємо щотіку з
+  // тим, що реально в розкладі контролера (last_status): так прибираються й
+  // дублікати, і ручні зміни подію не ламають. Команда — лише коли щось не так
+  ensureNightChargeEvent(
+    controllerId, cfg, cfg.controlLabel, nightStart, nightEnd, state.nightCharge
+  );
+
+  // --- сьогоднішні генерація й споживання (картка) ---
+
+  if (ess) {
+    try {
+      const from = new Date(now);
+      from.setHours(0, 0, 0, 0);
+
+      const e = smartEssEnergy(from, new Date(), nightStart, nightEnd);
+
+      state.today = { date: todayStr, pvKWh: e.pvKWh, loadKWh: e.loadKWh, ts: Date.now() };
+    } catch (e) {
+      console.error("Енергоменеджер, SmartESS сьогодні: " + e);
+    }
+  }
+
+  const decision =
+    immediate ? "immediate" : state.nightCharge ? "night" : "solar";
+
+  const next = {
+    decision: decision,
+    immediate: immediate,
+    nightCharge: state.nightCharge,
+    chargeTo: state.chargeTo,
+    nightDone: state.nightDone,
+    controlValue: controlValue,
+    controlPayload: ENERGY_CONTROL_PAYLOAD,
+    nightEventPresent: state.nightCharge,
+    reportFor: state.reportFor,
+    report: state.report,
+    morningFor: state.morningFor,
+    updatedAt: new Date().toISOString(),
+    socPercent: socPercent,
+    runwayHours: energyNow / rates.dayKW,
+    forecastKWh: state.forecastKWh,
+    forecastRawKWh: state.forecastRawKWh,
+    forecastFor: state.forecastFor,
+    forecastCache: state.forecastCache,
+    forecastHistory: state.forecastHistory,
+    today: state.today,
+    gridHours: gridHours,
+    calibration: calib,
+    rates: rates
+  };
+
+  states[controllerId] = next;
+
+  saveEnergyStates(states);
+
+  publishEnergyDashboardStatus_(controllerId, cfg, decision, {
+    socPercent,
+    lowSoc: socPercent < reservePercent,
+    todayStr,
+    tomorrowStr
+  }, next);
+}
+
+const ENERGY_DECISION_ICONS = {
+  immediate: "fa-bolt",
+  night:     "fa-moon",
+  solar:     "fa-sun"
+};
+
+// Картка на дашборді: SOC (графік за натисканням), генерація й споживання
+// за сьогодні (SmartESS), прогноз сонця на сьогодні/завтра (з калібруванням).
+// calc === null — немає свіжого SOC (OFFLINE).
+function publishEnergyDashboardStatus_(controllerId, cfg, decision, calc, state) {
+  state = state || {};
+
+  const calib = state.calibration || null;
+  const days = (state.forecastCache && state.forecastCache.days) || {};
+
+  const kWh = v => (v === null || v === undefined ? "--" : v.toFixed(1));
+
+  const today = calc && state.today && state.today.date === calc.todayStr ? state.today : null;
+
+  // з годинного кешу, інакше з історії прогнозів (Open-Meteo не відповів)
+  const history = state.forecastHistory || {};
+  const forecastFor = date =>
+    days[date] ? calibratedKWh_(days[date], calib) :
+    history[date] && history[date].hourly ? calibratedKWh_(history[date], calib) :
+    history[date] && history[date].waKWh !== undefined
+      ? history[date].waKWh * ((calib && calib.k) || 1)
+      : null;
+
+  const meta = [
+    {
+      name: "SOC",
+      val: calc ? calc.socPercent.toFixed(0) : "--",
+      units: "%",
+      key: cfg.socKey
+    },
+    { name: "Генерація сьогодні", val: kWh(today && today.pvKWh), units: "кВт·год" },
+    { name: "Спожито сьогодні", val: kWh(today && today.loadKWh), units: "кВт·год" },
+    { name: "Прогноз генерації на сьогодні", val: kWh(calc && forecastFor(calc.todayStr)), units: "кВт·год" },
+    { name: "Прогноз генерації на завтра", val: kWh(calc && forecastFor(calc.tomorrowStr)), units: "кВт·год" }
+  ];
+
+  let status = "OK";
+
+  if (!calc)
+    status = "OFFLINE";
+  else if (decision === "immediate" || calc.lowSoc)
+    status = "WARN";
+
+  publishInstanceStatus(
+    ENERGY_APP_ID,
+    controllerId,
+    { id: "default", name: "Енергоменеджер", view: "card", unit: "%" },
+    {
+      online: !!calc,
+      value: calc ? calc.socPercent.toFixed(0) : "--",
+      status: status,
+      defaultIcon: ENERGY_DECISION_ICONS[decision] || "fa-bolt",
+      meta: meta
+    }
+  );
+}
+
+// --------------------------------------------------
+// Одноразове встановлення тригера (запустити вручну з редактора)
+// --------------------------------------------------
+
+function installEnergyManagerTrigger() {
+  removeEnergyManagerTrigger();
+
+  ScriptApp.newTrigger("energyManagerTick")
+    .timeBased()
+    .everyMinutes(15)
+    .create();
+}
+
+function removeEnergyManagerTrigger() {
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === "energyManagerTick") {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+}
+
+
+// ===== network.js =====
+function controllerPost_(e) {
+  try {
+    const data =
+      JSON.parse(e.postData.contents);
+
+    const props =
+      PropertiesService.getScriptProperties();
+
+    // ==================================================
+    // ЧАТ-ПОМІЧНИК (JSON-API, особистий ключ — у data.k)
+    // ==================================================
+
+    if (data.type === "assistant" || data.type === "assistant_confirm") {
+      return ContentService
+        .createTextOutput(
+          JSON.stringify(assistantApi_(data))
+        )
+        .setMimeType(
+          ContentService.MimeType.JSON
+        );
+    }
+
+    // ==================================================
+    // КОНСТРУКТОР ДОДАТКІВ (окремий проєкт, свій ключ у data.key) — customAppApi.js
+    // ==================================================
+
+    if (data.type === "custom_app_runner") {
+      return customAppRunnerApi_(data);
+    }
+
+    // ==================================================
+    // КЛЮЧ КОНТРОЛЕРА (?ck=…): знімки й ACK — лише з ним.
+    // Ключ генерує майстер «Налаштувати»; поки не задано — приймаємо без
+    // ключа (перехід: старі контролери ще не вміють його надсилати).
+    // ==================================================
+
+    if (!controllerKeyOk_(e)) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "error", message: "bad controller key" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // ==================================================
+    // ACK ВІД КОНТРОЛЕРА
+    // ==================================================
+
+    if (data.type === "ack") {
+      let queue =
+        JSON.parse(
+          props.getProperty("command_queue") || "[]"
+        );
+
+      const results =
+        data.results || [];
+
+      let removed = 0;
+
+      for (const ack of results) {
+        const idx =
+          queue.findIndex(
+            cmd => cmd.id === ack.id
+          );
+
+        if (idx < 0)
+          continue;
+
+        if (ack.status === "ok") {
+          queue.splice(idx, 1);
+          removed++;
+        }
+        else {
+          queue[idx].status = "error";
+          queue[idx].lastError =
+            ack.status;
+        }
+      }
+
+      props.setProperty(
+        "command_queue",
+        JSON.stringify(queue)
+      );
+
+      return ContentService
+        .createTextOutput(
+          JSON.stringify({
+            result: "ack_ok",
+            removed: removed
+          })
+        )
+        .setMimeType(
+          ContentService.MimeType.JSON
+        );
+    }
+
+    // ==================================================
+    // ТЕЛЕМЕТРІЯ
+    // ==================================================
+
+    const controllerId =
+      data.controllerId;
+
+    let controllers =
+      JSON.parse(
+        props.getProperty("last_status") || "[]"
+      );
+
+    const idx =
+      controllers.findIndex(
+        c => c.controllerId === controllerId
+      );
+
+    data.lastUpdate =
+      new Date().toISOString();
+
+    // Прогноз Open-Meteo, взятий контролером зі своєї IP (з Google Open-Meteo
+    // відповідає 429). У last_status його не кладемо: там ліміт ~9 КБ на значення
+    if (data.forecast) {
+      saveControllerForecast_(controllerId, data.forecast);
+      delete data.forecast;
+    }
+
+    if (idx >= 0) {
+      controllers[idx] = data;
+    }
+    else {
+      controllers.push(data);
+    }
+
+    props.setProperty(
+      "last_status",
+      JSON.stringify(controllers)
+    );
+
+    saveHistory(data);
+
+    // ==================================================
+    // ПОВЕРТАЄМО ЧЕРГУ КОМАНД
+    // ==================================================
+
+    const queue =
+      JSON.parse(
+        props.getProperty("command_queue") || "[]"
+      );
+
+    const pending =
+      queue.filter(
+        cmd =>
+          cmd.controllerId === controllerId &&
+          cmd.status === "pending"
+      );
+
+
+    if (pending.length == 0) {
+      return ContentService
+        .createTextOutput(
+          JSON.stringify({
+            result: "ok",
+            commands: []
+          })
+        )
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService
+      .createTextOutput(
+        JSON.stringify({
+          result: "ok",
+          commands: pending
+        })
+      )
+      .setMimeType(
+        ContentService.MimeType.JSON
+      );
+  }
+  catch (err) {
+    return ContentService
+      .createTextOutput(
+        JSON.stringify({
+          result: "error",
+          message: err.toString()
+        })
+      )
+      .setMimeType(
+        ContentService.MimeType.JSON
+      );
+  }
+}
+
+
+// ===== pages.js =====
+ function include(filename) {
+      return bundleTemplate_('common').getRawContent();;
+    }
+
+// Apps Script віддає сторінку у вкладеному iframe, і <meta name="viewport"> з самого HTML
+// браузер не бачить — без addMetaTag телефон малює сторінку як на ПК (980 px) і все дрібне.
+// Тому viewport — тут, для кожної сторінки
+const VIEWPORT = 'width=device-width, initial-scale=1';
+
+function page_(t, title, framed) {
+  const out = t.evaluate()
+    .setTitle(title)
+    .addMetaTag('viewport', VIEWPORT);
+  return framed
+    ? out.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+    : out;
+}
+
+function pagesPage_(e) {
+
+  const page = e.parameter.page || "main";
+  const controllerId = e.parameter.controllerId || "";
+
+  let t;
+
+  switch (page) {
+
+    case "scheduler":
+      t = bundleTemplate_('schedulerGoogle');
+      t.controllerId = controllerId;
+      return page_(t, 'Налаштування', true);
+
+    case "settings":
+      t = bundleTemplate_('settingsGoogle');
+      t.controllerId = controllerId;
+      return page_(t, 'Налаштування', true);
+
+    case "energy":
+      t = bundleTemplate_('energyGoogle');
+      t.controllerId = controllerId;
+      return page_(t, 'Енергоменеджер', true);
+
+    case "store":
+      t = bundleTemplate_('appStoreGoogle');
+      t.controllerId = controllerId;
+      t.APP_URL = pagesUrl_() || ScriptApp.getService().getUrl();
+      return page_(t, 'Магазин застосунків', true);
+
+    case "assistant":
+      t = bundleTemplate_('assistantGoogle');
+      return page_(t, 'Доступ до помічника', true);
+
+    case "chart":
+      t = bundleTemplate_('chart');
+      t.key = e.parameter.key || "";
+      t.label = e.parameter.label || "";
+      t.date = e.parameter.date || "today";
+      return page_(t, 'Графік', true);
+
+    default:
+      t = bundleTemplate_('indexGoogle');
+  }
+
+  t.APP_URL = pagesUrl_() || ScriptApp.getService().getUrl();
+
+  // головна — і так тримає масштаб скриптом fixMobileScale (indexGoogle.html)
+  return t.evaluate()
+    .setTitle('Статус системи')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');
+}
+
+
+// ===== pagesApi.js =====
+function serverGetWeatherConfig() {
+  
+  return getWeatherConfig();
+}
+
+function serverGetStatus() {
+ 
+  return getStatus();
+}
+
+function serverGetControllers(){
+ 
+ const data = getControllers();
+ return data;
+}
+
+function serverGetHistory(key,date){
+ 
+  return getHistory(
+      key,
+      date
+    );
+}
+
+function serverGetSchedulerData(id){
+ 
+ return getSchedulerData(id);
+}
+
+function serverqueueSaveScheduler(id,schedules){
+ 
+ return queueSaveScheduler(id,schedules);
+}
+
+function serverGetSettingsData(id){
+ 
+ return getSettingsData(id);
+}
+
+function serverqueueSaveSettings(id,settings){
+ 
+ return queueSaveSettings(id,settings);
+}
+
+
+function serverqueueControl(controllerId,control,settingsPayload){
+ 
+ return queueControl(controllerId,control,settingsPayload);
+}
+
+
+ function servertest(){
+
+  Logger.log(serverGetStatus());
+ }
+
+
+// ================== Енергоменеджер ==================
+
+function serverGetEnergyConfig(controllerId) {
+
+  return getEnergyConfig(controllerId);
+}
+
+function serverSaveEnergyConfig(controllerId, config) {
+
+  return saveEnergyConfig(controllerId, config);
+}
+
+function serverGetEnergyStatus(controllerId) {
+
+  return getEnergyStatus(controllerId);
+}
+
+function serverGetValuesList(controllerId) {
+
+  return getValuesList(controllerId);
+}
+
+function serverGetControlsListForEnergy(controllerId) {
+
+  return getControlsListForEnergy(controllerId);
+}
+
+// SmartESS: облікові дані лише записуються — назад повертається
+// тільки логін і прапорці «задано»
+function serverGetSmartEssInfo() {
+
+  return getSmartEssCredsInfo();
+}
+
+function serverSaveSmartEssCreds(update) {
+
+  return saveSmartEssCreds(update);
+}
+
+function serverDeleteSmartEssCreds() {
+
+  return deleteSmartEssCreds();
+}
+
+function serverTestSmartEss() {
+
+  return testSmartEssConnection();
+}
+
+// Доступи OAuth Apps Script визначає за кодом цього проєкту, а не бібліотеки:
+// без згадки UrlFetchApp запити SmartESS з бібліотеки падають
+// «You do not have permission to call UrlFetchApp.fetch». Google питає дозвіл
+// лише під функцію, що запускається, тож після появи нового доступу цю функцію
+// треба один раз запустити в редакторі (без «_» у кінці — інакше її не видно в списку).
+// Діагностика: які хмарні елементи лежать у cloud_status (лише id, назва,
+// іконка, вигляд) — запускати з редактора, результат у журналі виконання
+function debugCloudStatusItems() {
+
+  const items = getStatus()
+    .filter(c => c.controllerId === "cloud")
+    .flatMap(c => c.status || [])
+    .map(i => [i.id, i.label, i.icon, i.view, i.status].join(" | "));
+
+  Logger.log(items.join("\n"));
+}
+
+// Діагностика: коли востаннє вдався прогноз Open-Meteo (кеш картки й історія за датою)
+function debugForecastTimes() {
+
+  getControllers().forEach(c => {
+    const st = getEnergyStatus(c.id);
+    if (!st) return;
+
+    const fmt = ts => ts ? Utilities.formatDate(new Date(ts), "Europe/Kyiv", "dd.MM HH:mm") : "—";
+
+    Logger.log(c.id + ": кеш картки " + fmt(st.forecastCache && st.forecastCache.ts));
+
+    Object.keys(st.forecastHistory || {}).sort().forEach(d => {
+      const h = st.forecastHistory[d];
+      Logger.log("  " + d + ": оновлено " + fmt(h.ts) +
+        ", " + (h.kWh || 0).toFixed(1) + " кВт·год" +
+        (h.decisionKWh !== undefined ? ", рішення " + h.decisionKWh.toFixed(1) : ""));
+    });
+  });
+}
+
+function authorizeExternalRequests() {
+
+  UrlFetchApp.fetch("https://web.dessmonitor.com/");
+}
+
+// ================== Магазин застосунків ==================
+
+function serverGetStoreApps() {
+
+  return listStoreApps();
+}
+
+// Сторінка магазину — усе одним викликом замість ~14
+function serverGetStoreBundle(controllerId) {
+
+  return getStoreBundle(controllerId);
+}
+
+function serverGetStoreControllerData(controllerId) {
+
+  return getStoreControllerData(controllerId);
+}
+
+function serverGetAllAppInstances(controllerId) {
+
+  return getAllAppInstancesForController(controllerId);
+}
+
+function serverGetAppsFolderUrl() {
+
+  return getAppsFolderUrl();
+}
+
+// Republish усіх збережених інстансів на дешборд одразу, без
+// очікування власного тіка/наступного збереження кожного —
+// потрібно після оновлення форми item (нові поля з'являються лише
+// в тому, що republish-иться заново).
+function serverRefreshAllPublishedStatuses() {
+
+  refreshAllPublishedStatuses();
+
+  return { ok: true };
+}
+
+function serverGetAppInstances(appId, controllerId) {
+
+  return getAppInstances(appId, controllerId);
+}
+
+function serverSaveAppInstance(appId, controllerId, instance) {
+
+  return saveAppInstance(appId, controllerId, instance);
+}
+
+function serverDeleteAppInstance(appId, controllerId, instanceId) {
+
+  deleteAppInstance(appId, controllerId, instanceId);
+
+  return { ok: true };
+}
+
+// Список values/controls на контролер — уже узагальнений у
+// бібліотеці (лишився з "Energy"-назвою з історичних причин),
+// перевикористовуємо для генерик-форм магазину.
+function serverGetValuesListForStore(controllerId) {
+
+  return getValuesList(controllerId);
+}
+
+function serverGetControlsListForStore(controllerId) {
+
+  return getControlsListForEnergy(controllerId);
+}
+
+
+// ================== Чат-помічник: доступ ==================
+
+function serverAssistantGetConfig() {
+  return assistantGetConfig();
+}
+
+function serverAssistantSaveConfig(cfg) {
+  return assistantSaveConfig(cfg);
+}
+
+function serverAssistantListKeys() {
+  return assistantListKeys();
+}
+
+function serverAssistantAddKey(name) {
+  return assistantAddKey(name);
+}
+
+function serverAssistantRevokeKey(id) {
+  return assistantRevokeKey(id);
+}
+
+function serverAssistantGetLog() {
+  return assistantGetLog();
+}
+
+
+// ===== router.js =====
+// ============================================================
+// Допоміжне для входів, які тримає оболонка (shell/shell.js):
+// адреси двох розгортань і ключ контролера.
+//
+// Розгортань два (користувач створює вручну за підказками майстра):
+//   для контролера — «Усі» (без входу): doPost і сторінка чату за ?k=;
+//   для сторінок   — «Лише я» (вхід Google): сторінки доступу здалеку.
+// Адреси вставляє майстер у властивості — ScriptApp.getService().getUrl()
+// при двох розгортаннях неоднозначний.
+// ============================================================
+
+const DEPLOY_PROPS = {
+  controllerId: "deploy_controller_id",   // id розгортання для контролера
+  pagesId:      "deploy_pages_id"         // id розгортання для сторінок
+};
+
+function deploymentUrl_(propKey) {
+  const id = PropertiesService.getScriptProperties().getProperty(propKey);
+  return id ? "https://script.google.com/macros/s/" + id + "/exec" : "";
+}
+
+function controllerUrl_() { return deploymentUrl_(DEPLOY_PROPS.controllerId); }
+function pagesUrl_()      { return deploymentUrl_(DEPLOY_PROPS.pagesId); }
+
+// Ключ контролера: майстер генерує, у властивостях — лише SHA-256; контролер додає ?ck=<ключ>.
+// Поки ключ не задано — приймаємо без нього (старі контролери).
+const CONTROLLER_KEY_HASH_PROP = "controller_key_sha256";
+
+function sha256Hex_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(b => ((b + 256) % 256).toString(16).padStart(2, "0")).join("");
+}
+
+function controllerKeyOk_(e) {
+  const want = PropertiesService.getScriptProperties().getProperty(CONTROLLER_KEY_HASH_PROP);
+  if (!want) return true;
+  const got = (e && e.parameter && e.parameter.ck) || "";
+  return got.length > 0 && sha256Hex_(got) === want;
+}
+
+
+// ===== smartEss.js =====
+// ============================================================
+// SmartESS (DESS Monitor) — читання даних інверторів для
+// енергоменеджера: генерація PV і споживання будинку.
+//
+// Перенесено з savekw (Apps Script-версія smartESS-service), лише
+// читання: керування інверторами лишається на реле контролера.
+//
+// Облікові дані — окремі ключі Script Properties, НЕ конфіг
+// енергоменеджера: збереження його налаштувань їх не зачіпає.
+// Пароль сюди не потрапляє — сторінка хешує його в браузері (SHA-1),
+// а підпис входу DESS і так використовує лише sha1(пароль).
+// Назовні (на сторінку) віддаємо тільки логін і прапорці «задано».
+// ============================================================
+
+const SMARTESS_PROPS = {
+  user:       "smartess_user",
+  pwdSha1:    "smartess_pwd_sha1",
+  companyKey: "smartess_company_key",
+  url:        "smartess_url",
+  session:    "smartess_session"    // { token, secret, expiresAt } — поновлюється сам
+};
+
+const SMARTESS_DEFAULT_URL = "https://web.dessmonitor.com/public/";
+
+// --------------------------------------------------
+// Облікові дані
+// --------------------------------------------------
+
+function getSmartEssCredsInfo() {
+  const props = PropertiesService.getScriptProperties();
+
+  return {
+    user:          props.getProperty(SMARTESS_PROPS.user) || null,
+    hasPassword:   !!props.getProperty(SMARTESS_PROPS.pwdSha1),
+    hasCompanyKey: !!props.getProperty(SMARTESS_PROPS.companyKey),
+    url:           props.getProperty(SMARTESS_PROPS.url) || SMARTESS_DEFAULT_URL
+  };
+}
+
+// Порожнє поле — «не змінювати»: щоб змінити лише пароль, решту не вводять.
+function saveSmartEssCreds(update) {
+  update = update || {};
+
+  const props = PropertiesService.getScriptProperties();
+  const clean = v => (typeof v === "string" ? v.trim() : "");
+
+  const user = clean(update.user);
+  const pwdSha1 = clean(update.pwdSha1).toLowerCase();
+  const companyKey = clean(update.companyKey);
+  const url = clean(update.url);
+
+  if (pwdSha1 && !/^[0-9a-f]{40}$/.test(pwdSha1))
+    throw new Error("Некоректний хеш пароля");
+
+  if (url && !/^https:\/\//.test(url))
+    throw new Error("Адреса API має починатися з https://");
+
+  if (user) props.setProperty(SMARTESS_PROPS.user, user);
+  if (pwdSha1) props.setProperty(SMARTESS_PROPS.pwdSha1, pwdSha1);
+  if (companyKey) props.setProperty(SMARTESS_PROPS.companyKey, companyKey);
+  if (url) props.setProperty(SMARTESS_PROPS.url, url);
+
+  // нові облікові дані — стара сесія недійсна
+  props.deleteProperty(SMARTESS_PROPS.session);
+
+  return getSmartEssCredsInfo();
+}
+
+function deleteSmartEssCreds() {
+  const props = PropertiesService.getScriptProperties();
+
+  Object.keys(SMARTESS_PROPS).forEach(k => props.deleteProperty(SMARTESS_PROPS[k]));
+
+  return getSmartEssCredsInfo();
+}
+
+// --------------------------------------------------
+// Підпис і запити
+// --------------------------------------------------
+
+function smartEssSha1_(text) {
+  const raw =
+    Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_1,
+      text,
+      Utilities.Charset.UTF_8
+    );
+
+  // computeDigest повертає знакові байти (-128..127)
+  return raw
+    .map(b => ("0" + (b & 0xff).toString(16)).slice(-2))
+    .join("");
+}
+
+function smartEssBaseUrl_() {
+  return PropertiesService.getScriptProperties().getProperty(SMARTESS_PROPS.url) ||
+    SMARTESS_DEFAULT_URL;
+}
+
+function smartEssFetch_(url) {
+  const res = UrlFetchApp.fetch(url, { method: "get", muteHttpExceptions: true });
+
+  if (res.getResponseCode() !== 200)
+    return { err: -res.getResponseCode(), desc: "HTTP " + res.getResponseCode() };
+
+  try {
+    return JSON.parse(res.getContentText());
+  } catch (e) {
+    return { err: -1, desc: "Некоректна відповідь SmartESS" };
+  }
+}
+
+// Вхід: sign = sha1(salt + sha1(пароль) + action). Повертає сесію або кидає помилку.
+function smartEssAuth_() {
+  const props = PropertiesService.getScriptProperties();
+
+  const user = props.getProperty(SMARTESS_PROPS.user);
+  const pwdSha1 = props.getProperty(SMARTESS_PROPS.pwdSha1);
+  const companyKey = props.getProperty(SMARTESS_PROPS.companyKey);
+
+  if (!user || !pwdSha1 || !companyKey)
+    throw new Error("Облікові дані SmartESS не задано");
+
+  const action =
+    "&action=authSource&usr=" + user + "&source=1&company-key=" + companyKey;
+
+  const salt = String(Date.now());
+  const sign = smartEssSha1_(salt + pwdSha1 + action);
+
+  const response =
+    smartEssFetch_(smartEssBaseUrl_() + "?sign=" + sign + "&salt=" + salt + action);
+
+  if (response.err !== 0 || !response.dat)
+    throw new Error("Вхід у SmartESS: " + (response.desc || ("помилка " + response.err)));
+
+  const session = {
+    token: response.dat.token,
+    secret: response.dat.secret,
+    // expire — секунди життя токена; без нього вважаємо добу
+    expiresAt: Date.now() + (Number(response.dat.expire) || 86400) * 1000
+  };
+
+  props.setProperty(SMARTESS_PROPS.session, JSON.stringify(session));
+
+  return session;
+}
+
+function smartEssSession_() {
+  const json =
+    PropertiesService.getScriptProperties().getProperty(SMARTESS_PROPS.session);
+
+  if (json) {
+    try {
+      const s = JSON.parse(json);
+
+      // запас 10 хв, щоб токен не сплив посеред запиту
+      if (s.token && s.expiresAt > Date.now() + 600000)
+        return s;
+    } catch (e) {
+      // зіпсована сесія — просто увійдемо знову
+    }
+  }
+
+  return smartEssAuth_();
+}
+
+// Запит з токеном: sign = sha1(salt + secret + token + action).
+// Якщо сервер відхилив сесію — один повторний вхід і повтор запиту.
+function smartEssCall_(action) {
+  let session = smartEssSession_();
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const salt = String(Date.now());
+    const sign = smartEssSha1_(salt + session.secret + session.token + action);
+
+    const response =
+      smartEssFetch_(
+        smartEssBaseUrl_() +
+        "?sign=" + sign + "&salt=" + salt + "&token=" + session.token + action
+      );
+
+    if (response.err === 0 || attempt === 1)
+      return response;
+
+    session = smartEssAuth_();
+  }
+}
+
+function smartEssDeviceAction_(device) {
+  return "&pn=" + device.pn + "&sn=" + device.sn +
+    "&devcode=" + device.devcode + "&devaddr=" + device.devaddr;
+}
+
+// --------------------------------------------------
+// Дані
+// --------------------------------------------------
+
+// Усі інвертори облікового запису
+function smartEssListDevices() {
+  const response =
+    smartEssCall_("&action=webQueryDeviceEs&source=1&devtype=2304&page=0&pagesize=500");
+
+  if (response.err !== 0)
+    throw new Error("Список інверторів: " + (response.desc || ("помилка " + response.err)));
+
+  return ((response.dat && response.dat.device) || []).map(d => ({
+    pn: d.pn,
+    sn: d.sn,
+    devcode: d.devcode,
+    devaddr: d.devaddr,
+    alias: d.devalias || d.alias || d.pn,
+    status: d.status
+  }));
+}
+
+// Погодинний графік одного параметра за день (dateStr — YYYY-MM-DD)
+function smartEssDayChart(device, parameter, dateStr) {
+  return smartEssCall_(
+    "&action=querySPDeviceKeyParameterOneDay&source=1" +
+    smartEssDeviceAction_(device) +
+    "&i18n=en_US&parameter=" + parameter +
+    "&chartStatus=false&date=" + dateStr
+  );
+}
+
+// Поточні значення всіх параметрів пристрою (назви, одиниці)
+function smartEssLastData(device) {
+  return smartEssCall_(
+    "&action=queryDeviceLastData&source=1" +
+    smartEssDeviceAction_(device) +
+    "&i18n=en_US"
+  );
+}
+
+// --------------------------------------------------
+// Енергія за день — інтеграл денних графіків усіх інверторів
+// --------------------------------------------------
+
+const SMARTESS_PV_PARAM = "PV_OUTPUT_POWER";      // кВт, генерація панелей
+const SMARTESS_LOAD_PARAM = "LOAD_ACTIVE_POWER";  // кВт, навантаження на виході інвертора
+const SMARTESS_MAX_STEP_MS = 30 * 60 * 1000;      // точки ~раз на 10 хв; довший проміжок — пропуск даних
+const SMARTESS_MAX_GAP_H = 1;                     // пропусків більше — день неповний
+
+const SMARTESS_DEVICES_PROPERTY = "smartess_devices"; // { ts, devices } — список і зсуви годинників
+
+function smartEssConfigured() {
+  const info = getSmartEssCredsInfo();
+  return !!(info.user && info.hasPassword && info.hasCompanyKey);
+}
+
+function parseLocalTs_(s) {
+  // "2026-11-06 13:51:06" — місцевий час (часовий пояс скрипта — Europe/Kyiv)
+  return new Date(String(s).replace(" ", "T"));
+}
+
+function findTimestamp_(dat) {
+  let found = null;
+
+  const visit = node => {
+    if (found || !node || typeof node !== "object") return;
+
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+
+    if ((node.title || node.name || node.par) === "Timestamp" && node.val) {
+      found = node.val;
+      return;
+    }
+
+    Object.keys(node).forEach(k => visit(node[k]));
+  };
+
+  visit(dat);
+
+  return found;
+}
+
+// Годинник інвертора може бути зсунутий (у другого — на годину вперед),
+// а графіки DESS — у часі інвертора. Зсув = час останніх даних − зараз,
+// округлений до години (менше 45 хв вважаємо запізненням вивантаження).
+function smartEssClockOffsetH_(device) {
+  const last = smartEssLastData(device);
+
+  if (last.err !== 0)
+    return 0;
+
+  const ts = findTimestamp_(last.dat);
+
+  if (!ts)
+    return 0;
+
+  const diffH = (parseLocalTs_(ts).getTime() - Date.now()) / 3600000;
+
+  return Math.abs(diffH) < 0.75 ? 0 : Math.round(diffH);
+}
+
+// Список інверторів зі зсувами годинників — раз на добу
+function smartEssDevicesCached_() {
+  const props = PropertiesService.getScriptProperties();
+
+  try {
+    const cached = JSON.parse(props.getProperty(SMARTESS_DEVICES_PROPERTY) || "null");
+
+    if (cached && Date.now() - cached.ts < 24 * 3600000)
+      return cached.devices;
+  } catch (e) {
+    // перечитаємо
+  }
+
+  const devices =
+    smartEssListDevices().map(d =>
+      Object.assign(d, { offsetH: smartEssClockOffsetH_(d) })
+    );
+
+  props.setProperty(
+    SMARTESS_DEVICES_PROPERTY,
+    JSON.stringify({ ts: Date.now(), devices: devices })
+  );
+
+  return devices;
+}
+
+function ymdLocal_(d) {
+  return Utilities.formatDate(d, "Europe/Kyiv", "yyyy-MM-dd");
+}
+
+// Точки графіка параметра в реальному часі за [from, to).
+// З урахуванням зсуву годинника може знадобитися сусідня дата інвертора.
+function smartEssPoints_(device, parameter, from, to) {
+  const offsetMs = (device.offsetH || 0) * 3600000;
+
+  const dates = {};
+  dates[ymdLocal_(new Date(from.getTime() + offsetMs))] = true;
+  dates[ymdLocal_(new Date(to.getTime() - 1 + offsetMs))] = true;
+
+  const points = [];
+
+  Object.keys(dates).forEach(dateStr => {
+    const r = smartEssDayChart(device, parameter, dateStr);
+
+    if (r.err !== 0)
+      throw new Error(parameter + " " + dateStr + ": " + (r.desc || ("помилка " + r.err)));
+
+    ((r.dat && r.dat.detail) || []).forEach(p => {
+      const t = parseLocalTs_(p.ts).getTime() - offsetMs;
+
+      if (t >= from.getTime() && t < to.getTime())
+        points.push({ t: t, kw: Number(p.val) || 0 });
+    });
+  });
+
+  return points.sort((a, b) => a.t - b.t);
+}
+
+// Інтеграл кВт → кВт·год; окремо ніч/день за нічним тарифом контролера.
+// Кожен відрізок між точками — за значенням на його початку, не довше
+// SMARTESS_MAX_STEP_MS; решта — пропуск даних.
+// Погодинно (місцева година [h, h+1)): hourKWh — енергія, hourCover — скільки
+// годин із цієї години покрито даними (для погодинного калібрування прогнозу).
+function integratePoints_(points, from, to, nightStart, nightEnd) {
+  const res = {
+    kWh: 0, nightKWh: 0, dayKWh: 0, nightHours: 0, dayHours: 0, gapHours: 0,
+    hourKWh: new Array(24).fill(0),
+    hourCover: new Array(24).fill(0)
+  };
+
+  if (!points.length) {
+    res.gapHours = (to - from) / 3600000;
+    return res;
+  }
+
+  const lead = points[0].t - from.getTime();
+  if (lead > SMARTESS_MAX_STEP_MS) res.gapHours += lead / 3600000;
+
+  points.forEach((p, i) => {
+    const next = i + 1 < points.length ? points[i + 1].t : to.getTime();
+    const span = next - p.t;
+    const dtMs = Math.min(span, SMARTESS_MAX_STEP_MS);
+
+    if (span > SMARTESS_MAX_STEP_MS)
+      res.gapHours += (span - SMARTESS_MAX_STEP_MS) / 3600000;
+
+    const h = dtMs / 3600000;
+    const kWh = p.kw * h;
+    const start = new Date(p.t);
+    const hour = start.getHours() + start.getMinutes() / 60;
+
+    res.kWh += kWh;
+
+    if (isInsideWindow(hour, nightStart, nightEnd)) {
+      res.nightKWh += kWh;
+      res.nightHours += h;
+    } else {
+      res.dayKWh += kWh;
+      res.dayHours += h;
+    }
+
+    // відрізок може перетнути межу години — ділимо пропорційно
+    let t = p.t;
+    const end = p.t + dtMs;
+
+    while (t < end) {
+      const d = new Date(t);
+      const hourEnd = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours() + 1).getTime();
+      const partMs = Math.min(end, hourEnd) - t;
+
+      res.hourKWh[d.getHours()] += p.kw * partMs / 3600000;
+      res.hourCover[d.getHours()] += partMs / 3600000;
+      t += partMs;
+    }
+  });
+
+  return res;
+}
+
+// Підсумки за [from, to) по всіх інверторах: генерація, споживання
+// (усього, вночі, вдень), повнота. Кидає помилку, якщо SmartESS не відповів.
+// pvHourly — генерація всіх інверторів по годинах; pvCover — покриття години
+// даними (найменше серед інверторів: година повна, лише якщо повна в кожного).
+function smartEssEnergy(from, to, nightStart, nightEnd) {
+  const devices = smartEssDevicesCached_();
+
+  const total = {
+    pvKWh: 0,
+    loadKWh: 0,
+    nightKWh: 0,
+    dayKWh: 0,
+    nightHours: 0,
+    dayHours: 0,
+    pvHourly: new Array(24).fill(0),
+    pvCover: new Array(24).fill(devices.length ? 1 : 0),
+    complete: devices.length > 0,
+    gaps: []
+  };
+
+  devices.forEach(d => {
+    const pv = integratePoints_(smartEssPoints_(d, SMARTESS_PV_PARAM, from, to), from, to, nightStart, nightEnd);
+    const load = integratePoints_(smartEssPoints_(d, SMARTESS_LOAD_PARAM, from, to), from, to, nightStart, nightEnd);
+
+    total.pvKWh += pv.kWh;
+    total.loadKWh += load.kWh;
+    total.nightKWh += load.nightKWh;
+    total.dayKWh += load.dayKWh;
+
+    for (let h = 0; h < 24; h++) {
+      total.pvHourly[h] += pv.hourKWh[h];
+      total.pvCover[h] = Math.min(total.pvCover[h], pv.hourCover[h]);
+    }
+
+    // години — однакові для всіх інверторів, беремо найменше покриття
+    total.nightHours = total.nightHours ? Math.min(total.nightHours, load.nightHours) : load.nightHours;
+    total.dayHours = total.dayHours ? Math.min(total.dayHours, load.dayHours) : load.dayHours;
+
+    const gap = Math.max(pv.gapHours, load.gapHours);
+
+    if (gap > SMARTESS_MAX_GAP_H) {
+      total.complete = false;
+      total.gaps.push(d.alias + ": бракує " + gap.toFixed(1) + " год даних");
+    }
+  });
+
+  return total;
+}
+
+// --------------------------------------------------
+// Перевірка з'єднання (кнопка на сторінці енергоменеджера)
+// Повертає лише несекретне: інвертори й назви параметрів.
+// --------------------------------------------------
+
+function testSmartEssConnection() {
+  try {
+    const devices = smartEssListDevices();
+
+    const result = {
+      ok: true,
+      devices: devices.map(d => ({ alias: d.alias, pn: d.pn, status: d.status }))
+    };
+
+    // перевірка — завжди зі свіжим списком і зсувами годинників
+    PropertiesService.getScriptProperties().deleteProperty(SMARTESS_DEVICES_PROPERTY);
+
+    const cached = smartEssDevicesCached_();
+
+    result.devices.forEach(d => {
+      const c = cached.find(x => x.pn === d.pn);
+      d.offsetH = c ? c.offsetH : 0;
+    });
+
+    // сьогоднішні підсумки (межі ночі — стандартні 23–8, лише для показу)
+    const from = new Date();
+    from.setHours(0, 0, 0, 0);
+
+    const e = smartEssEnergy(from, new Date(), 23, 8);
+
+    result.today =
+      "генерація " + e.pvKWh.toFixed(2) + " кВт·год, споживання " + e.loadKWh.toFixed(2) +
+      " кВт·год (ніч " + e.nightKWh.toFixed(2) + ", день " + e.dayKWh.toFixed(2) + ")" +
+      (e.gaps.length ? "; " + e.gaps.join("; ") : "");
+
+    return result;
+
+  } catch (e) {
+    return { ok: false, error: String(e.message || e) };
+  }
+}
+
+
+
+// ===== telegram.js =====
+// Сповіщення в Telegram. Чатів може бути кілька: властивість telegram_chat — ID через кому
+// (майстер «Налаштувати», крок «Telegram»; старий запис з одним ID працює як і раніше).
+function telegramChatIds_() {
+  return String(PropertiesService.getScriptProperties().getProperty("telegram_chat") || "")
+    .split(",").map(s => s.trim()).filter(Boolean);
+}
+
+function sendTelegram(text)
+{
+  const token = PropertiesService
+      .getScriptProperties()
+      .getProperty("telegram_token");
+
+  const chats = telegramChatIds_();
+
+  if (!token || !chats.length)
+    return;
+
+  chats.forEach(chatId =>
+    UrlFetchApp.fetch(
+      "https://api.telegram.org/bot" +
+      token +
+      "/sendMessage",
+      {
+        method: "post",
+        payload:
+        {
+          chat_id: chatId,
+          text: text,
+          parse_mode: "Markdown"
+        },
+        muteHttpExceptions: true
+      }
+    ));
+}
+
+
+// ===== watchdog.js =====
+const WATCHDOG_TIMEOUT_MIN = 10;
+function watchdog()
+{
+  const props =
+    PropertiesService.getScriptProperties();
+
+  const controllers =
+    JSON.parse(
+      props.getProperty("last_status") || "[]"
+    );
+
+  const alerts =
+    JSON.parse(
+      props.getProperty("watchdog_alerts") || "{}"
+    );
+
+  const now = Date.now();
+
+  controllers.forEach(c =>
+  {
+    if (!c.lastUpdate)
+      return;
+
+    const last =
+      new Date(c.lastUpdate).getTime();
+
+    const offline =
+      (now - last) >
+      WATCHDOG_TIMEOUT_MIN * 60 * 1000;
+
+    const id =
+      c.controllerId;
+
+    const name =
+      c.name || id;
+
+    //--------------------------------------------------
+    // OFFLINE
+    //--------------------------------------------------
+
+    if (offline)
+    {
+      if (!alerts[id])
+      {
+        sendTelegram(
+          "❌ Контролер *" +
+          name +
+          "* не виходить на зв'язок більше " +
+          WATCHDOG_TIMEOUT_MIN +
+          " хв."
+        );
+
+        alerts[id] = true;
+      }
+    }
+
+    //--------------------------------------------------
+    // ONLINE AGAIN
+    //--------------------------------------------------
+
+    else
+    {
+      if (alerts[id])
+      {
+        sendTelegram(
+          "✅ Контролер *" +
+          name +
+          "* знову онлайн."
+        );
+
+        delete alerts[id];
+      }
+    }
+  });
+
+  props.setProperty(
+    "watchdog_alerts",
+    JSON.stringify(alerts)
+  );
+}
