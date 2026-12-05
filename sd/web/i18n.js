@@ -1,5 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Kirill Zakharenkov, Mykhailo Virych
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (c) 2026 Kirill Zakharenkov
 // ============================================================
 // Мова сторінок контролера.
 //
@@ -28,15 +28,19 @@
   if (local && local !== "uk") document.documentElement.classList.add("i18n-wait");
   var st = document.createElement("style");
   st.textContent = "html.i18n-wait body{visibility:hidden}" +
-    ".i18n-switch{margin-left:auto;display:inline-flex;gap:2px;font-size:13px}" +
-    ".i18n-switch button{background:transparent;border:1px solid rgba(255,255,255,.45);color:inherit;" +
-    "padding:2px 7px;border-radius:6px;cursor:pointer;font:inherit;line-height:1.4;margin:0}" +
-    ".i18n-switch button[aria-pressed=true]{background:rgba(255,255,255,.25)}" +
-    ".i18n-switch.i18n-float{position:fixed;top:8px;right:10px;z-index:9999;margin:0;color:#fff;" +
-    "background:rgba(0,0,0,.55);padding:3px;border-radius:8px}" +
-    ".i18n-switch.i18n-inline{float:right;font-size:12px;font-weight:normal}" +
-    ".i18n-switch.i18n-inline button{border-color:rgba(0,0,0,.3)}" +
-    ".i18n-switch.i18n-inline button[aria-pressed=true]{background:rgba(0,0,0,.12)}";
+    // кнопки під палець: не менше 44 пікселів заввишки (рекомендація для сенсорних екранів)
+    ".i18n-switch{margin-left:auto;display:inline-flex;gap:4px;font-size:16px;font-weight:600;flex:none}" +
+    ".i18n-switch button{background:transparent;border:1px solid rgba(255,255,255,.55);color:inherit;" +
+    "min-width:48px;min-height:44px;padding:0 12px;border-radius:9px;cursor:pointer;font:inherit;line-height:1;" +
+    "margin:0;width:auto;touch-action:manipulation}" +
+    ".i18n-switch button[aria-pressed=true]{background:#fff;color:#00796b;border-color:#fff}" +
+    // без шапки — у рядку з заголовком сторінки (data-i18n-slot), щоб не накривати дату
+    ".i18n-switch.i18n-slot{color:#fff;background:rgba(0,0,0,.6);padding:4px;border-radius:12px}" +
+    ".i18n-switch.i18n-float{position:fixed;top:6px;right:8px;z-index:9999;margin:0;color:#fff;" +
+    "background:rgba(0,0,0,.6);padding:4px;border-radius:12px}" +
+    ".i18n-switch.i18n-inline{float:right;font-size:14px}" +
+    ".i18n-switch.i18n-inline button{border-color:rgba(0,0,0,.3);min-height:40px;min-width:44px}" +
+    ".i18n-switch.i18n-inline button[aria-pressed=true]{background:#00796b;color:#fff;border-color:#00796b}";
   document.head.appendChild(st);
 
   function esc(s) { return s.replace(/[.*+?^$()|[\]\\]/g, "\\$&"); }
@@ -60,7 +64,7 @@
   function tr(s) {
     if (lang === "uk" || !s) return s;
     var m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    var core = m[2];
+    var core = m[2].replace(/\s+/g, " ");   // абзац у HTML буває розбитий на рядки — ключ словника в один рядок
     if (!core || !/[А-ЯҐЄІЇа-яґєії]/.test(core)) return s;
     var out = exact[core];
     if (out === undefined) {
@@ -129,12 +133,13 @@
       fillSwitch(box);
     });
     if (document.querySelector(".i18n-switch:not(.i18n-inline)")) return;
-    // у шапці сторінки; де шапки немає (головна) — у правому верхньому куті
+    // у шапці сторінки; на головній — у рядку заголовка (data-i18n-slot); інакше — у правому верхньому куті
     var header = document.querySelector("header");
+    var slot = header ? null : document.querySelector("[data-i18n-slot]");
     var box = document.createElement("span");
-    box.className = header ? "i18n-switch" : "i18n-switch i18n-float";
+    box.className = header ? "i18n-switch" : slot ? "i18n-switch i18n-slot" : "i18n-switch i18n-float";
     fillSwitch(box);
-    (header || document.body).appendChild(box);
+    (header || slot || document.body).appendChild(box);
   }
 
   function setLang(l) {

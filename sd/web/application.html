@@ -5,8 +5,11 @@
 <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Застосунки</title>
-<link rel="icon" type="image/png" sizes="32x32"
-      href="https://cdn-icons-png.flaticon.com/512/1946/1946488.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="theme-color" content="#24594A">
 <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="common.css">
@@ -1454,24 +1457,27 @@ function generateAlertId() {
 }
 
 // ===== ПОГОДНА КОМПЕНСАЦІЯ (лише thermostat) =====
-// Уставка росте з морозом: у мороз сухіше повітря й холодніші стіни.
+// Задана температура росте з морозом: у мороз сухіше повітря й холодніші стіни.
 // Формула та сама, що в прошивці (appthermostat.cpp), — тут лише попередній перегляд.
+// base / nbase — задана температура вдень / вночі при вулиці +10° і тепліше;
+// морозна надбавка додається до обох (до 1.1.92 ніч задавалась зниженням night).
 const WEATHER_DEFAULTS = {
-  on: false, out: 0, base: 20.0, k: 0.045,
-  night: 1.5, nmin: 17.0, max: 22.5, hyst: 0.3
+  on: false, out: 0, base: 20.0, nbase: 18.5, k: 0.045,
+  max: 22.5, hyst: 0.3
 };
 const WEATHER_REF_OUT = 10;
 const WEATHER_SPAN = 30;
 
-function weatherDaySet(w, tout) {
+function weatherAdd(w, tout) {
   const cold = Math.min(Math.max(WEATHER_REF_OUT - tout, 0), WEATHER_SPAN);
-  return Math.min(w.base + w.k * cold, w.max);
+  return Math.round(w.k * cold * 10) / 10;
 }
 
 function weatherPreviewText(w) {
   return [10, 0, -10, -20].map(t => {
-    const day = weatherDaySet(w, t);
-    const night = Math.min(Math.max(day - w.night, w.nmin), day);
+    const add = weatherAdd(w, t);
+    const day = Math.min(w.base + add, w.max);
+    const night = Math.min(w.nbase + add, w.max);
     const tt = t > 0 ? '+' + t : String(t);
     return `${tt}°: день ${day.toFixed(1)}, ніч ${night.toFixed(1)}`;
   }).join(' · ');
@@ -1489,6 +1495,10 @@ function buildWeatherSettings(card, appId, existingApp = null) {
     return;
 
   const w = { ...WEATHER_DEFAULTS, ...(existingApp?.weather || {}) };
+
+  // збережено до 1.1.92 — нічна задана температура = денна − зниження
+  if (existingApp?.weather && existingApp.weather.nbase === undefined)
+    w.nbase = Math.round((w.base - (existingApp.weather.night ?? 1.5)) * 10) / 10;
 
   const row = document.createElement('div');
   row.className = 'ud-field';
@@ -1521,13 +1531,12 @@ function buildWeatherSettings(card, appId, existingApp = null) {
         <select data-weather="out"></select>
       </div>
 
-      ${num('base', 'Базова уставка, °C (вулиця +10° і тепліше)', '0.1')}
+      ${num('base', 'Задана температура вдень, °C (вулиця +10° і тепліше)', '0.1')}
+      ${num('nbase', 'Задана температура вночі, °C (вулиця +10° і тепліше)', '0.1')}
       ${num('k', 'Надбавка на 1° морозу, °C', '0.005',
             '0,045 — кімнати, що остигають повільно; 0,08 — кутові, з великими вікнами; кухня 0,05')}
-      ${num('night', 'Нічне зниження, °C', '0.1')}
-      ${num('nmin', 'Мінімальна нічна уставка, °C', '0.1')}
-      ${num('max', 'Максимальна уставка, °C', '0.1')}
-      ${num('hyst', 'Гістерезис ±, °C', '0.1', 'Межі = уставка ∓ гістерезис')}
+      ${num('max', 'Максимальна задана температура, °C', '0.1')}
+      ${num('hyst', 'Гістерезис ±, °C', '0.1', 'Межі = задана температура ∓ гістерезис')}
 
       <div class="weather-preview"></div>
     </div>
@@ -1565,7 +1574,7 @@ function buildWeatherSettings(card, appId, existingApp = null) {
     body.classList.toggle('weather-off', !cur.on);
     userDefined.classList.toggle('weather-auto', cur.on);
     sel.required = cur.on;
-    preview.textContent = 'Уставки при вулиці ' + weatherPreviewText(cur);
+    preview.textContent = 'Задана температура при вулиці ' + weatherPreviewText(cur);
   };
 
   row.querySelectorAll('[data-weather]').forEach(el => {

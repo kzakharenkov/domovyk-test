@@ -2,16 +2,46 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+<script>
+// Черга запитів до контролерів (2026-11-29): сторінка одночасно тягнула статику, статус, налаштування,
+// погоду — ESP32 на кожне з'єднання бере буфери, heap дробився, і контролер «глух». Тепер до кожного
+// контролера (адреса в локальній мережі або сама сторінка) — не більше одного запиту за раз: наступний
+// стартує, коли попередній отримано повністю (разом із тілом). CDN і зовнішні сервіси — без черги.
+(function () {
+  const origFetch = window.fetch.bind(window);
+  const chains = {};
+  const isController = h =>
+    h === location.host || /\.local(:\d+)?$/.test(h) ||
+    /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(h);
+  window.fetch = function (input, init) {
+    let url;
+    try { url = new URL(typeof input === 'string' ? input : input.url, location.href); }
+    catch (e) { return origFetch(input, init); }
+    if (!isController(url.host)) return origFetch(input, init);
+    const key = url.host;
+    const run = () => (init && init.signal && init.signal.aborted)
+      ? Promise.reject(new DOMException('Aborted', 'AbortError'))
+      : origFetch(input, init);
+    const p = (chains[key] || Promise.resolve()).then(run, run);
+    // черга рухається, коли відповідь дочитано (або запит не вдався)
+    chains[key] = p.then(r => r.clone().arrayBuffer()).catch(() => {});
+    return p;
+  };
+})();
+</script>
 <script src="i18n.js"></script>
-  <title>Статус системи</title>
+  <title>Домовик</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 	
   />
-	<link rel="icon" type="image/png" sizes="32x32"
-      href="https://cdn-icons-png.flaticon.com/512/1946/1946488.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="theme-color" content="#24594A">
   <link rel="stylesheet" href="common.css">
   <style>
     body {
@@ -24,6 +54,9 @@
       text-align: center;
       color: inherit;
     }
+    /* заголовок і перемикач мови в одному рядку: перемикач не накриває дату */
+    .title-row { display: flex; align-items: center; gap: 8px; padding-right: 8px; }
+    .title-row h1 { flex: 1; min-width: 0; }
 
     /* ===== STATUS BAR ===== */
 .status-bar {
@@ -628,7 +661,7 @@
 
 <body>
 
-<h1 id="pageTitle">Поточний стан</h1>
+<div class="title-row"><h1 id="pageTitle">Поточний стан</h1><span data-i18n-slot></span></div>
 <div class="status-bar" id="statusBar"></div>
 <div id="tooltip" class="tooltip hidden"></div>	
 <!-- ===== WEATHER PANEL ===== -->
@@ -932,6 +965,16 @@ const localControllerIp =
 	
 
 
+// Контролер, з якого відкрито сторінку, стоїть у списку під IP або під ім'ям (host → host.local):
+// відкрили через domovyk.local — його запис з IP теж «свій», інакше сторінка опитувала б його двічі
+// і входила б на нього вдруге, анулюючи власний токен (2026-11-29: основний вичерпав пам'ять)
+function isSelfController(ctrl)
+{
+    const h = location.hostname.toLowerCase();
+    return ctrl.ip === h ||
+           (!!ctrl.host && (ctrl.host + '.local').toLowerCase() === h);
+}
+
 async function loadControllers()
 {
     try
@@ -1082,7 +1125,7 @@ const metaHtml = (item.meta || []).map(m => {
       </div>
 
       <div class="app-meta-value">
-        ${m.val} ${m.units || ''}
+        ${m.val} <span>${m.units || ''}</span>
       </div>
 
     </div>
@@ -1170,7 +1213,7 @@ const metaHtml = (item.meta || []).map(m => {
         <i class="fas ${item.icon}"></i>
         <span>
           ${item.value ?? '-'}
-          ${item.unit || ''}
+          <span>${item.unit || ''}</span>
         </span>
       `;
 
@@ -1296,7 +1339,7 @@ function updateOutdoorSensor() {
           <i class="fas ${item.icon || 'fa-circle'}"></i>
           <span>
             ${Number(item.value).toFixed(1) ?? '--'}
-            ${item.unit || ''}
+            <span>${item.unit || ''}</span>
           </span>
         </span>
       `;
@@ -1838,7 +1881,7 @@ await Promise.allSettled(
     {
         if (
             !ctrl.ip ||
-            ctrl.ip === localControllerIp
+            isSelfController(ctrl)
         )
             return;
 
@@ -2106,6 +2149,11 @@ let lastRenderSig = '';
 
 async function loadStatusBar()
 {
+    // вкладка прихована (згорнута, інша вкладка, телефон заблоковано) — контролер не опитуємо;
+    // повернулись — оновлюємо одразу (visibilitychange нижче)
+    if (document.hidden)
+        return;
+
     // попереднє опитування ще триває — друге не накладаємо,
     // інакше обидва допишуть свої результати й іконки подвояться
     if (statusLoading)
@@ -2134,7 +2182,7 @@ async function loadStatusBar()
         {
             if (
                 !ctrl.ip ||
-                ctrl.ip === localControllerIp
+                isSelfController(ctrl)
             )
                 return;
 
@@ -2500,6 +2548,7 @@ await loadStatusBar();
 await loadWeather();
 
 setInterval(loadStatusBar, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStatusBar(); });
  
 }
 

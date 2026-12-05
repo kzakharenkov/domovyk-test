@@ -118,6 +118,11 @@
 }
 
 </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="theme-color" content="#24594A">
 </head>
 <body>
 
@@ -624,15 +629,10 @@ async function saveSchedulesToServer() {
 
 function formatDays(days) {
 
-  const map = {
-    1:'Пн',
-    2:'Вт',
-    3:'Ср',
-    4:'Чт',
-    5:'Пт',
-    6:'Сб',
-    0:'Нд'
-  };
+  // «Вт» у словнику перекладу — це ват (W), тож дні тижня — мовою сторінки тут, а не словником
+  const map = document.documentElement.lang === 'en'
+    ? { 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat', 0: 'Sun' }
+    : { 1: 'Пн', 2: 'Вт', 3: 'Ср', 4: 'Чт', 5: 'Пт', 6: 'Сб', 0: 'Нд' };
 
   return days.map(d => map[d]).join(', ');
 }

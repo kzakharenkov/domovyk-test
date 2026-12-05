@@ -52,6 +52,11 @@ button {
 #pinInput { padding-right: 40px; }
 </style>
 
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="theme-color" content="#24594A">
 </head>
 
 <body>
@@ -135,12 +140,7 @@ button {
     <input id="go_key">
   </div>
 
- <h3>Weather</h3>
 
-  <div class="field">
-    <label>Token</label>
-    <input id="w_token">
-  </div>
 
   <button onclick="saveSecuritySettingsUI()">
     Зберегти
@@ -218,6 +218,7 @@ let securityToken = null;
 
 let securityUnlocked = false;
 let uiToken = null;
+let afterPin = null;   // що зробити після входу за PIN (збереження налаштувань)
 
 const tooltip = document.getElementById('tooltip');
 let tooltipTimer = null;
@@ -278,6 +279,9 @@ function renderControllers(list)
 
     row.className =
       'controller-row';
+
+    // ім'я в мережі — контролер дописує сам, коли знаходить інші контролери (mDNS)
+    row.dataset.host = ctrl.host || '';
 
     row.innerHTML = `
       <input
@@ -353,10 +357,9 @@ rows.forEach(row => {
   if (!name || !ip)
     return;
 
-  controllers.push({
-    name,
-    ip
-  });
+  const ctrl = { name, ip };
+  if (row.dataset.host) ctrl.host = row.dataset.host;
+  controllers.push(ctrl);
 });
 
   const url =
@@ -427,6 +430,14 @@ async function submitPin()
 
         closePinModal();
 
+        // вхід просило збереження налаштувань — зберігаємо, картку безпеки не відкриваємо
+        if (afterPin) {
+            const next = afterPin;
+            afterPin = null;
+            await next();
+            return;
+        }
+
         document
             .getElementById('securityCard')
             .style.display = 'block';
@@ -456,6 +467,7 @@ async function loadSettings() {
 
 function requestSecurityAccess()
 {
+     afterPin = null;   // вхід — для картки безпеки, не для збереження
      openPinModal(null);
 }
 
@@ -489,8 +501,6 @@ console.log("Load security settings");
 	document.getElementById('go_key').value =
         cfg.Google?.key || '';
 		
-	document.getElementById('w_token').value =
-        cfg.weather?.token || '';
 		
 }
 async function saveSecuritySettingsUI()
@@ -529,12 +539,6 @@ async function saveSecuritySettingsUI()
 
             key:
                 document.getElementById('go_key').value
-        },
-		weather:
-        {
-           
-            token:
-                document.getElementById('w_token').value
         }
     };
 
@@ -641,7 +645,14 @@ async function saveSettings() {
     }
   });
 
-  const res = await fetch('/api/settings', {
+  // Зберігати налаштування можна лише після входу за PIN
+  if (!uiToken) {
+    afterPin = saveSettings;
+    openPinModal();
+    return;
+  }
+
+  const res = await fetch(`/api/settings?token=${encodeURIComponent(uiToken)}`, {
 
     method:'POST',
 
@@ -653,6 +664,14 @@ async function saveSettings() {
       settings
     })
   });
+
+  if (res.status === 401 || res.status === 403) {
+    // токен застарів (вхід з іншої сторінки чи перезапуск) — ще раз PIN і збереження
+    uiToken = null;
+    afterPin = saveSettings;
+    openPinModal();
+    return;
+  }
 
   if (res.ok)
     document.getElementById('status').textContent =

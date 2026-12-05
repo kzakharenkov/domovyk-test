@@ -5,8 +5,11 @@
 <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Пристрої</title>
-<link rel="icon" type="image/png" sizes="32x32"
-      href="https://cdn-icons-png.flaticon.com/512/1946/1946488.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="theme-color" content="#24594A">
 <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="common.css">
@@ -568,15 +571,15 @@ function linkHtml(l, via) {
 
   if (l.rssi !== undefined) {
     const cls = l.avg >= -67 ? 'good' : l.avg >= -80 ? 'mid' : 'bad';
-    parts.push(`<span class="${cls}">${l.rssi} дБм</span> (сер. ${l.avg}, мін. ${l.min})`);
+    parts.push(`<span class="${cls}">${l.rssi} дБм</span> <span>(сер. ${l.avg}, мін. ${l.min})</span>`);
   } else if (via > 0) {
-    parts.push(`рівень — у ретранслятора (вузол ${via})`);
+    parts.push(`<span>рівень — у ретранслятора (вузол ${via})</span>`);
   }
 
   const ago = [l.seen, l.answered].filter(x => x !== null && x !== undefined);
-  if (ago.length) parts.push('чути ' + fmtAgo(Math.min(...ago)));
+  if (ago.length) parts.push('<span>чути ' + fmtAgo(Math.min(...ago)) + '</span>');
 
-  if (l.polls) parts.push(`без відповіді ${l.miss} з ${l.polls} опитувань`);
+  if (l.polls) parts.push(`<span>без відповіді ${l.miss} з ${l.polls} опитувань</span>`);
 
   return '📶 ' + parts.join(' · ');
 }

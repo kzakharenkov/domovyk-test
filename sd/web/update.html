@@ -85,6 +85,11 @@ button:disabled { background: #aaa; }
 
 .hint { font-size: .85em; color: #666; margin-top: 8px; }
 </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="theme-color" content="#24594A">
 </head>
 
 <body>
@@ -134,6 +139,19 @@ button:disabled { background: #aaa; }
   <div class="hint">
     Вузол, що спить (датчик кота), отримає команду, коли прокинеться.
     Спершу «Опитати» — контролер дізнається варіант і вільне місце у flash.
+  </div>
+</div>
+
+<div class="panel">
+  <h3><i class="fas fa-microphone"></i> Клавдія (голосовий помічник)</h3>
+  <div id="voiceInfo" class="hint">Увійдіть, щоб побачити стан Клавдії.</div>
+  <input type="file" id="voiceFw" accept=".bin" disabled>
+  <button id="voiceUploadBtn" onclick="uploadVoiceFw()" disabled>Завантажити прошивку</button>
+  <button id="voiceGoBtn" onclick="voiceGo()" disabled>Оновити Клавдію</button>
+  <button id="voiceCancelBtn" class="btn-secondary" onclick="voiceCancel()" disabled>Скасувати</button>
+  <div class="hint">
+    Файл — voicenode.bin зі збірки voicenode. Клавдія раз на хвилину питає контролер, тож оновлення
+    почнеться протягом хвилини після натискання. Якщо новий образ не запуститься, вона сама повернеться до старого.
   </div>
 </div>
 
@@ -204,8 +222,10 @@ function startSession(token) {
   document.getElementById('uploadBtn').disabled = false;
   document.getElementById('cancelBtn').disabled = false;
 
+  setVoiceEnabled(true);
   refreshNodes(true);
-  if (!statusTimer) statusTimer = setInterval(refreshNodes, 4000);
+  refreshVoice();
+  if (!statusTimer) statusTimer = setInterval(() => { refreshNodes(); refreshVoice(); }, 4000);
 }
 
 // Контролер тримає один токен UI на всіх: вхід з іншої сторінки робить наш недійсним
@@ -217,6 +237,7 @@ function endSession() {
   document.getElementById('firmware').disabled = true;
   document.getElementById('uploadBtn').disabled = true;
   document.getElementById('cancelBtn').disabled = true;
+  setVoiceEnabled(false);
   document.getElementById('nodes').className = 'hint';
   document.getElementById('nodes').dataset.ids = '';
   document.getElementById('nodes').textContent =
@@ -436,6 +457,74 @@ async function updateNode(id) {
     input.value = '';
     showToast('Прошивку прийнято, чекаємо вузол');
     refreshNodes(true);
+  }
+}
+
+/* ===== OTA Клавдії ===== */
+const VOICE_BTNS = ['voiceFw', 'voiceUploadBtn', 'voiceGoBtn', 'voiceCancelBtn'];
+const VOICE_STATE = { idle: 'чекає', dl: 'завантажує', ok: 'образ записано, перезапуск', err: 'помилка' };
+
+function setVoiceEnabled(on) {
+  VOICE_BTNS.forEach(id => document.getElementById(id).disabled = !on);
+}
+
+async function refreshVoice() {
+  if (!uiToken) return;
+  try {
+    const r = await fetch(`/api/voice/fw/status?token=${encodeURIComponent(uiToken)}`);
+    if (r.status === 401 || r.status === 403) { endSession(); return; }
+    if (!r.ok) return;
+    const d = await r.json();
+    const lines = [];
+    lines.push(d.file
+      ? `На контролері: версія <b>${esc(d.file.version)}</b>, ${Math.round(d.file.size / 1024)} КБ`
+      : 'На контролері прошивки Клавдії ще немає.');
+    if (!d.node) lines.push('Клавдія ще не зверталась до контролера (з моменту його старту).');
+    else {
+      const n = d.node;
+      const ago = n.ago < 120 ? `${n.ago} с тому` : `${Math.round(n.ago / 60)} хв тому`;
+      let st = VOICE_STATE[n.state] || esc(n.state);
+      if (n.state === 'dl' && n.p >= 0) st += ` ${n.p}%`;
+      if (n.state === 'err' && n.err) st += `: ${esc(n.err)}`;
+      lines.push(`Клавдія (${esc(n.ip)}): версія <b>${esc(n.version)}</b>, ${st}, на зв'язку ${ago}`);
+      if (d.file && n.version === d.file.version && !d.go) lines.push('✓ Клавдія на версії з контролера.');
+    }
+    if (d.go) lines.push('⏳ Оновлення запитано — Клавдія забере його протягом хвилини.');
+    const box = document.getElementById('voiceInfo');
+    box.className = '';
+    box.innerHTML = lines.join('<br>');
+    document.getElementById('voiceGoBtn').disabled = !d.file || d.go;
+    document.getElementById('voiceCancelBtn').disabled = !d.go;
+  } catch { /* наступне оновлення за таймером */ }
+}
+
+async function uploadVoiceFw() {
+  const input = document.getElementById('voiceFw');
+  const file = input.files[0];
+  if (!file) { showToast("Оберіть файл прошивки", true); return; }
+  const formData = new FormData();
+  formData.append("firmware", file);
+  const t = encodeURIComponent(uiToken);
+  if (await nodeRequest(`/api/voice/fw/upload?token=${t}`, { method: 'POST', body: formData })) {
+    input.value = '';
+    showToast('Прошивку Клавдії збережено на контролері');
+    refreshVoice();
+  }
+}
+
+async function voiceGo() {
+  const t = encodeURIComponent(uiToken);
+  if (await nodeRequest(`/api/voice/fw/start?token=${t}`, { method: 'POST' })) {
+    showToast('Оновлення запитано');
+    refreshVoice();
+  }
+}
+
+async function voiceCancel() {
+  const t = encodeURIComponent(uiToken);
+  if (await nodeRequest(`/api/voice/fw/cancel?token=${t}`, { method: 'POST' })) {
+    showToast('Запит скасовано');
+    refreshVoice();
   }
 }
 
