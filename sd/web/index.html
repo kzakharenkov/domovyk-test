@@ -32,11 +32,7 @@
 <script src="i18n.js"></script>
   <title>Домовик</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-	
-  />
+  <link rel="stylesheet" href="fa.css">
 	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -351,6 +347,11 @@
 }
 
 .footer-update-btn .lbl, .danger-btn .lbl { display: none; margin-left: 6px; font-size: 13px; }
+/* червона батарейка на «Пристроях»: у скількох датчиків батарея нижче порогу (/api/info → battLow) */
+#provBtn { position: relative; }
+.batt-badge { position: absolute; top: -8px; right: -10px; display: none; align-items: center; gap: 2px;
+  background: #d32f2f; color: #fff; border: 2px solid #fff; border-radius: 10px; padding: 1px 5px 1px 4px;
+  font-size: 11px; font-weight: 700; line-height: 1.2; }
 @media (min-width: 1000px) { .footer-update-btn .lbl, .danger-btn .lbl { display: inline; } }
 .footer-update-btn i {
   font-size: 0.9em;
@@ -655,8 +656,9 @@
     text-align: right;
 }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+  <!-- графіки — з контролера, не з CDN: без інтернету скрипт із CDN у <head> не давав показати сторінку -->
+  <script src="chart.min.js" defer></script>
+  <script src="chart-adapter.min.js" defer></script>
 </head>
 
 <body>
@@ -699,6 +701,25 @@
     <h3 id="appModalTitle"></h3>
 
     <div id="appModalUserDefined"></div>
+
+    <!-- термостат: задана вдень / вночі (поле base є лише в статусі термостата на прошивці з 2.0.1) -->
+    <div id="appModalThermo" style="display:none">
+      <div class="ud-setting">
+        <label>Задана вдень, °C</label>
+        <input type="number" min="5" max="30" step="0.5" id="appModalBase">
+      </div>
+      <div class="ud-setting">
+        <label>Задана вночі, °C</label>
+        <input type="number" min="5" max="30" step="0.5" id="appModalNbase">
+      </div>
+      <div style="font-size:.8em; opacity:.7; text-align:left">5 °C — не гріти. Межі — задана ∓ гістерезис (у налаштуваннях застосунку).</div>
+      <div class="modal-actions" style="margin-top:8px">
+        <button class="btn-settings" id="appModalThermoSave">
+          <i class="fas fa-floppy-disk"></i>
+          Зберегти задану
+        </button>
+      </div>
+    </div>
 
     <div style="height:14px"></div>
 
@@ -773,8 +794,8 @@
 	<!-- ===== Планувальник ===== -->
 	</button>
   
-    <button class="footer-update-btn" id="sdBtn" onclick="goToSD()" title="Файли на SD-картці">
-      <i class="fas fa-sd-card"></i><span class="lbl">Файли</span>
+    <button class="footer-update-btn" id="sdBtn" onclick="goToSD()" title="Файли контролера">
+      <i class="fas fa-folder-open"></i><span class="lbl">Файли</span>
      <!-- =====  SD картка===== -->
     </button>
 
@@ -793,7 +814,7 @@
 	</button>
 	
 	<button class="footer-update-btn" id="provBtn" onclick="goToProvision()" title="Пристрої: додавання й стан зв'язку">
-	<i class="fas fa-sitemap"></i><span class="lbl">Пристрої</span>	
+	<i class="fas fa-sitemap"></i><span class="lbl">Пристрої</span><span class="batt-badge" id="battBadge"><i class="fas fa-battery-quarter"></i><span id="battBadgeN"></span></span>	
 	<!-- =====<i class="fas fa-wifi"></i>	===== -->
 	<!-- =====Пристрої ===== -->
 	</button>
@@ -1117,7 +1138,7 @@ const metaHtml = (item.meta || []).map(m => {
   return `
     <div class="app-meta-item ${clickable ? 'clickable' : ''}"
          ${clickable
-           ? `onclick="event.stopPropagation(); openChart(${m.key}, '${m.name}')"`
+           ? `onclick="event.stopPropagation(); openChart(${m.key}, '${m.name}', '${item.controllerIp || ''}')"`
            : ''}>
 
       <div class="app-meta-name" title="${m.name}">
@@ -1233,10 +1254,12 @@ const metaHtml = (item.meta || []).map(m => {
     bar.appendChild(el);
   });
 }
-function openChart(key, label) {
+function openChart(key, label, ip) {
   const params = new URLSearchParams();
 
   params.set('key', key);
+  // застосунок іншого контролера — історія там (chart.html питає http://<ip>/api/apps/history)
+  if (ip && ip !== localControllerIp) params.set('host', ip);
   params.set('label', label);
   params.set('date', 'today'); // 👈 завжди так для старту
 
@@ -1422,6 +1445,14 @@ function openAppModal(app) {
 
     container.appendChild(row);
   });
+
+  // ===== ТЕРМОСТАТ: ЗАДАНА =====
+  const thermoBox = document.getElementById('appModalThermo');
+  thermoBox.style.display = app.base !== undefined ? 'block' : 'none';
+  if (app.base !== undefined) {
+    document.getElementById('appModalBase').value = Number(app.base).toFixed(1);
+    document.getElementById('appModalNbase').value = Number(app.nbase).toFixed(1);
+  }
 
   // ===== ПРОВІТРЮВАННЯ =====
   // поле airing (секунд до кінця) віддає лише термостат
@@ -1718,6 +1749,49 @@ await fetch(
     showTooltip('Помилка');
   }
 };
+document.getElementById('appModalThermoSave').onclick =
+async () => {
+
+  if (!pendingApp)
+    return;
+
+  const base = parseFloat(document.getElementById('appModalBase').value);
+  const nbase = parseFloat(document.getElementById('appModalNbase').value);
+
+  if (isNaN(base) || isNaN(nbase) || base < 5 || base > 30 || nbase < 5 || nbase > 30) {
+    showTooltip('Задана — від 5 до 30 °C');
+    return;
+  }
+
+  const baseUrl =
+    pendingApp.controllerIp &&
+    pendingApp.controllerIp !== localControllerIp
+      ? `http://${pendingApp.controllerIp}`
+      : '';
+
+  try {
+
+    const res = await fetch(`${baseUrl}/api/settings/set`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: pendingApp.id, base, nbase })
+    });
+
+    showTooltip(res.ok ? 'Задану збережено' : 'Не збережено (' + res.status + ')');
+
+    if (res.ok) {
+      closeAppModal();
+      loadStatusBar();
+    }
+
+  } catch(e) {
+
+    console.error(e);
+
+    showTooltip('Помилка');
+  }
+};
+
 document.getElementById('appModalOff').onclick =
 async () => {
 
@@ -2530,6 +2604,19 @@ document.querySelectorAll('#setupPinModal .pin-toggle').forEach(t => t.addEventL
   inp.focus();
 }));
 
+// Червона батарейка на кнопці «Пристрої»: датчики з батареєю нижче порогу (1.1.98)
+function showBattBadge(n)
+{
+  const b = document.getElementById('battBadge');
+  if (!b) return;
+  n = n || 0;
+  b.style.display = n ? 'inline-flex' : 'none';
+  document.getElementById('battBadgeN').textContent = n;
+  document.getElementById('provBtn').title = n
+    ? 'Пристрої: сідає батарея — ' + n
+    : "Пристрої: додавання й стан зв'язку";
+}
+
 async function init()
 {
 
@@ -2540,6 +2627,8 @@ const d = await fetch('/api/info').then(r => r.json());
 
 document.getElementById('deviceIp').textContent = d.ip;
 document.getElementById('fwVersion').textContent = d.version + " " + d.build;
+showBattBadge(d.battLow);
+setInterval(() => fetch('/api/info').then(r => r.json()).then(j => showBattBadge(j.battLow)).catch(() => {}), 60000);
 LAT = d.lat;
 LON = d.lon;
 

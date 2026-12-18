@@ -13,6 +13,63 @@
 // Мова: вибір у цьому браузері (localStorage) → налаштування контролера (/api/info → lang) → uk.
 // Перемикач UA / EN — у шапці кожної сторінки (додається сам).
 // ============================================================
+
+// Повтор GET-запитів на 503. Контролер відповідає 503, коли на мить бракує пам'яті (LOW_MEMORY — поки
+// віддаються файли сторінки) або черга зайнята (BUSY); через секунду-дві той самий запит проходить.
+// Без повтору сторінка ламалась на першому ж r.json() і показувалась порожньою (застосунки, 2026-12-06).
+// Файл підключають усі сторінки першим — тож повтор діє скрізь. POST тощо не повторюємо.
+(function () {
+  if (!window.fetch || window.fetch.retry503) return;
+  var orig = window.fetch.bind(window);
+  var DELAYS = [500, 1000, 2000, 3000];   // разом до 6,5 с
+  var f = function (input, init) {
+    var method = (init && init.method) || (input && input.method) || "GET";
+    if (String(method).toUpperCase() !== "GET") return orig(input, init);
+    var i = 0;
+    var attempt = function () {
+      return orig(input, init).then(function (r) {
+        if (r.status !== 503 || i >= DELAYS.length) return r;
+        return new Promise(function (res) { setTimeout(res, DELAYS[i++]); }).then(attempt);
+      });
+    };
+    return attempt();
+  };
+  f.retry503 = true;
+  window.fetch = f;
+})();
+
+// Підтвердження у стилі сторінок замість системного confirm() (видалення застосунку, пристрою тощо).
+// uiConfirm(текст, напис кнопки, заголовок) → Promise<true|false>. Стилі — .modal-backdrop / .modal у common.css;
+// тексти перекладає MutationObserver нижче, як і решту сторінки. Esc або клік повз вікно — «ні»
+window.uiConfirm = function (text, okText, title) {
+  return new Promise(function (resolve) {
+    var bd = document.createElement("div");
+    bd.className = "modal-backdrop show";
+    bd.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><h3></h3><p></p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-secondary">Скасувати</button>' +
+      '<button type="button" class="btn btn-danger"></button></div></div>';
+    bd.querySelector("h3").textContent = title || "Підтвердіть";
+    bd.querySelector("p").textContent = text;
+    var btns = bd.querySelectorAll("button");
+    btns[1].textContent = okText || "Видалити";
+    var done = false;
+    var close = function (v) {
+      if (done) return;
+      done = true;
+      document.removeEventListener("keydown", key);
+      bd.remove();
+      resolve(v);
+    };
+    var key = function (e) { if (e.key === "Escape") close(false); };   // Enter — кнопка у фокусі
+    btns[0].onclick = function () { close(false); };
+    btns[1].onclick = function () { close(true); };
+    bd.addEventListener("click", function (e) { if (e.target === bd) close(false); });
+    document.addEventListener("keydown", key);
+    document.body.appendChild(bd);
+    btns[0].focus();   // за замовчуванням — «Скасувати»: випадковий Enter нічого не видаляє
+  });
+};
+
 (function () {
   var STORE = "domovyk-lang";
   var LANGS = ["uk", "en"];
@@ -78,8 +135,10 @@
     }
     return out === undefined ? s : m[1] + out + m[3];
   }
+  // для значень полів вводу (їх MutationObserver не бачить), напр. назва іконки у вікні вибору
+  window.i18nTr = tr;
 
-  var ATTRS = ["placeholder", "title", "alt", "aria-label"];
+  var ATTRS =["placeholder", "title", "alt", "aria-label", "label"];
 
   function skip(el) { return el && el.closest && el.closest("[data-i18n-skip],script,style,textarea,code,pre"); }
 

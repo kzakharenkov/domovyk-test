@@ -35,6 +35,18 @@
       "name": "Часовий пояс (POSIX TZ)",
       "type": "text",
       "value": "EET-2EEST,M3.5.0/3,M10.5.0/4"
+    },
+    {
+      "id": 8,
+      "name": "Гучність сповіщень, %",
+      "type": "number",
+      "value": 80
+    },
+    {
+      "id": 9,
+      "name": "Гучність уночі, %",
+      "type": "number",
+      "value": 30
     }
   ]
 }
